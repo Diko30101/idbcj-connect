@@ -211,7 +211,7 @@ export function AttendanceRecordForm({  localId,
           {members.map((m) => {
             const isShown = words.length === 0 || words.every((w) => norm(m.full_name ?? "").includes(w));
             return (
-              <li key={m.id} hidden={!isShown} className="border-b border-gray-100">
+              <li key={m.id} hidden={!isShown} className="border-b border-white/50">
                 <input type="hidden" name="all" value={m.id} />
                 <label className="flex cursor-pointer items-center gap-3 py-2.5">
                   <input
@@ -313,7 +313,7 @@ export function AttendanceRecordForm({  localId,
                 aria-label="Hanapin ang pangalan sa roster"
               />
               {(otherSearching || otherResults.length > 0) && (
-                <div className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg">
+                <div className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-lg border border-white/60 bg-white/85 shadow-lg backdrop-blur-xl">
                   {otherSearching && <div className="px-3 py-2 text-sm text-gray-400">Hinahanap…</div>}
                   {!otherSearching && otherResults.length === 0 && (
                     <div className="px-3 py-2 text-sm text-gray-400">Walang nahanap sa roster ng local na ito.</div>
@@ -359,7 +359,7 @@ export function AttendanceRecordForm({  localId,
         )}
       </div>
 
-      <div className="sticky bottom-0 -mx-5 -mb-5 mt-4 border-t border-gray-100 bg-white/95 px-5 py-3">
+      <div className="sticky bottom-0 -mx-5 -mb-5 mt-4 border-t border-white/50 bg-white/95 px-5 py-3">
         <button type="submit" className={btnCls}>
           I-save bilang draft ({checked.size + totalGuests})
         </button>

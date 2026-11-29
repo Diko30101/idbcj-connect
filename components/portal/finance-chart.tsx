@@ -137,7 +137,7 @@ export function FinanceChart({ year, months, categories, categoryLabel, values }
 
           {hover && (
             <div
-              className="pointer-events-none absolute z-10 min-w-[160px] -translate-x-1/2 -translate-y-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-xs shadow-lg"
+              className="pointer-events-none absolute z-10 min-w-[160px] -translate-x-1/2 -translate-y-full rounded-lg border border-white/60 bg-white/90 px-3 py-2 text-xs shadow-lg backdrop-blur-xl"
               style={{
                 left: `${(hover.x / W) * 100}%`,
                 top: `${(Math.max(hover.y - 10, padT) / H) * 100}%`,
@@ -161,7 +161,7 @@ export function FinanceChart({ year, months, categories, categoryLabel, values }
                     </div>
                   );
                 })}
-                <div className="mt-1 flex items-center justify-between gap-3 border-t border-gray-100 pt-1 font-semibold text-gray-900">
+                <div className="mt-1 flex items-center justify-between gap-3 border-t border-white/50 pt-1 font-semibold text-gray-900">
                   <span>Total</span>
                   <span>{fmtPeso(monthTotal(hover.mm))}</span>
                 </div>

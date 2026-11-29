@@ -184,7 +184,7 @@ export function AttendanceList({
       {/* Itinatago lang (hindi inaalis) ang hindi tugma, kaya kasama pa rin sila sa isasave */}
       <ul className="grid gap-x-6 sm:grid-cols-2">
         {members.map((m) => (
-          <li key={m.id} hidden={!isShown(m)} className="border-b border-gray-100">
+          <li key={m.id} hidden={!isShown(m)} className="border-b border-white/50">
             <input type="hidden" name="all" value={m.id} />
             <label className="flex cursor-pointer items-center gap-3 py-3">
               <input
@@ -202,7 +202,7 @@ export function AttendanceList({
         ))}
       </ul>
 
-      <div className="sticky bottom-0 -mx-5 -mb-5 mt-4 border-t border-gray-100 bg-white/95 px-5 py-3">
+      <div className="sticky bottom-0 -mx-5 -mb-5 mt-4 border-t border-white/50 bg-white/85 px-5 py-3 backdrop-blur-xl">
         <button type="submit" className={btnCls}>
           Save Attendance ({checked.size})
         </button>

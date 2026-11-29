@@ -469,7 +469,7 @@ export default async function PortalHome({
       {/* Welcome banner — istilo mula sa aprubadong sidebar mockup */}
       <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+          <h1 className="font-serif text-3xl font-bold tracking-tight text-[#083e31]">
             Welcome, {profile.full_name || "Member"}
           </h1>
           <p className="mt-1 text-[15px] text-gray-500">Maligayang pagdating sa IDBCJ Connect.</p>
@@ -498,19 +498,19 @@ export default async function PortalHome({
                 <FinanceCategoryPie year={financeYear} title="Koleksyon ayon sa kategorya" slices={pieSlices} />
               </div>
               <div className="grid flex-1 grid-cols-2 gap-3">
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-emerald-700">{fmtPeso(financeIncome)}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Pumasok</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-red-700">{fmtPeso(financeExpense)}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Lumabas</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-blue-700">{fmtPeso(financeIncome - financeExpense)}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Balanse</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-emerald-800">{stat("active")}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Active na kaanib</div>
               </div>
@@ -520,7 +520,7 @@ export default async function PortalHome({
             <h3 className="mb-2 text-sm font-bold text-gray-900">
               Paghahambing sa nakaraang buwan ({prevMonthLabel})
             </h3>
-            <div className="mb-5 divide-y divide-gray-100 rounded-xl border border-gray-200">
+            <div className="mb-5 glass-panel divide-y divide-white/50">
               {FINANCE_CATEGORIES.map((c) => {
                 const cur = catMonth.get(`${curMM}_${c}`) ?? 0;
                 const prev = prevYear === financeYear ? (catMonth.get(`${prevMM}_${c}`) ?? 0) : null;
@@ -536,7 +536,7 @@ export default async function PortalHome({
                       ) : (
                         <span
                           className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                            diff! > 0 ? "bg-emerald-100 text-emerald-800" : diff! < 0 ? "bg-red-100 text-red-800" : "bg-gray-100 text-gray-600"
+                            diff! > 0 ? "bg-emerald-100/80 text-emerald-800" : diff! < 0 ? "bg-red-100/80 text-red-800" : "bg-white/60 text-gray-600"
                           }`}
                         >
                           {diff! > 0 ? "+" : ""}{fmtPeso(diff!)}{" "}({pct! > 0 ? "+" : ""}{pct!.toFixed(1)}%)
@@ -553,10 +553,10 @@ export default async function PortalHome({
             {trackerRows.length === 0 ? (
               <Empty>Wala pang local na naitala.</Empty>
             ) : (
-              <div className="mb-5 overflow-x-auto rounded-xl border border-gray-200">
+              <div className="mb-5 glass-panel overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <tr className="bg-white/50 text-left text-xs uppercase tracking-wide text-gray-500">
                       <th className="px-4 py-2">Local</th>
                       {weekCols.map((w) => (
                         <th key={w} className="px-2 py-2 text-center">L{w}</th>
@@ -564,7 +564,7 @@ export default async function PortalHome({
                       <th className="px-4 py-2 text-right">Kabuuan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/50">
                     {trackerRows.map((r) => (
                       <tr key={r.name}>
                         <td className="px-4 py-2 font-medium text-gray-900">{r.name}</td>
@@ -589,10 +589,10 @@ export default async function PortalHome({
             {localRows.length === 0 ? (
               <Empty>Wala pang naitatalang koleksyon para sa {financeYear}.</Empty>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-gray-200">
+              <div className="glass-panel overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <tr className="bg-white/50 text-left text-xs uppercase tracking-wide text-gray-500">
                       <th className="px-4 py-2">Local</th>
                       {FINANCE_CATEGORIES.map((c) => (
                         <th key={c} className="px-4 py-2 text-right">
@@ -602,7 +602,7 @@ export default async function PortalHome({
                       <th className="px-4 py-2 text-right">Kabuuan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/50">
                     {localRows.map((r) => (
                       <tr key={r.name}>
                         <td className="px-4 py-2 font-medium text-gray-900">{r.name}</td>
@@ -634,15 +634,15 @@ export default async function PortalHome({
         <section className="mb-6">
           <Panel title="Attendance — Huling Pagtitipon" subtitle={fmtDate(attMaxDate)}>
             <div className="mb-5 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4">
                 <div className="text-2xl font-bold text-emerald-800">{attPresent}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Dumalo</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4">
                 <div className="text-2xl font-bold text-emerald-800">{attLocalsRecorded}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Local na naitala</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4">
                 <div className="text-2xl font-bold text-emerald-800">{attTrend.length > 0 ? attTrend[attTrend.length - 1].count : 0}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Ngayong linggo</div>
               </div>
@@ -679,7 +679,7 @@ export default async function PortalHome({
         {(ann.data ?? []).length === 0 ? (
           <Empty>Wala pang anunsyo.</Empty>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-white/50">
             {(ann.data as any[]).map((a) => (
               <li key={a.id} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex items-center justify-between gap-2">
@@ -739,7 +739,7 @@ export default async function PortalHome({
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-gray-200 pt-3">
+            <div className="mt-3 flex items-center justify-between border-t border-white/50 pt-3">
               <span className="text-sm font-semibold text-gray-800">KABUUAN</span>
               <span className="text-base font-bold text-emerald-800">{fmtPeso(balancesTotal)}</span>
             </div>
@@ -784,7 +784,7 @@ export default async function PortalHome({
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-center text-sm font-medium text-emerald-800 hover:border-emerald-300 hover:bg-emerald-50"
+                  className="rounded-lg border border-white/60 bg-white/60 px-3 py-2 text-center text-sm font-medium text-emerald-800 backdrop-blur-sm hover:border-emerald-300 hover:bg-emerald-100/70"
                 >
                   {label}
                 </Link>
@@ -900,19 +900,19 @@ export default async function PortalHome({
         <section className="mb-6">
           <Panel title="💰 Tulong Financial — Buod" subtitle="Pangkalahatang tanaw ng mga hiram at bayad">
             <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-amber-700">{fmtPeso(tulongTotalLent)}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Kabuuang Ipinahiram</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-emerald-700">{fmtPeso(tulongTotalPaid)}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Kabuuang Nabayaran</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-red-700">{fmtPeso(tulongTotalLent - tulongTotalPaid)}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Balanseng Natitira</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
+              <div className="glass-panel glass-panel-hover p-4 text-center">
                 <div className="text-2xl font-bold text-blue-700">{tulongActiveBorrowers}</div>
                 <div className="text-xs font-medium uppercase tracking-wide text-gray-500">May Hiram Pa</div>
               </div>
@@ -921,23 +921,23 @@ export default async function PortalHome({
             {tulongRecent.length === 0 ? (
               <Empty>Wala pang transaksyon.</Empty>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-gray-200">
+              <div className="glass-panel overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <tr className="bg-white/50 text-left text-xs uppercase tracking-wide text-gray-500">
                       <th className="px-4 py-2">Petsa</th>
                       <th className="px-4 py-2">Kaanib</th>
                       <th className="px-4 py-2">Uri</th>
                       <th className="px-4 py-2 text-right">Halaga</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/50">
                     {tulongRecent.map((t, i) => (
                       <tr key={i}>
                         <td className="px-4 py-2 text-gray-700">{fmtDate(t.date)}</td>
                         <td className="px-4 py-2 font-medium text-gray-900">{t.name}</td>
                         <td className="px-4 py-2">
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${t.kind === "hiram" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${t.kind === "hiram" ? "bg-amber-100 text-amber-800" : "bg-emerald-100/80 text-emerald-800"}`}>
                             {t.kind === "hiram" ? "Hiram" : "Bayad"}
                           </span>
                         </td>

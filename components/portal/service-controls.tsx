@@ -18,7 +18,7 @@ export function ServiceControls({
 
   if (editing) {
     return (
-      <form action={updateService} className="grid gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:grid-cols-3">
+      <form action={updateService} className="glass-panel grid gap-3 p-4 sm:grid-cols-3">
         <input type="hidden" name="id" value={service.id} />
         <Field label="Petsa">
           <input type="date" name="service_date" defaultValue={service.service_date.slice(0, 10)} required className={inputCls} />

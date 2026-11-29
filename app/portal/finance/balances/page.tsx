@@ -68,7 +68,7 @@ export default async function BalancesPage({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                     <th className="py-2 pr-3">Pinagmulan</th>
                     <th className="py-2 pr-3 text-right">Huling Balanse</th>
                     <th className="py-2 pr-3">Hanggang</th>
@@ -77,7 +77,7 @@ export default async function BalancesPage({
                 </thead>
                 <tbody>
                   {current.map((r) => (
-                    <tr key={r.account_key} className="border-b border-gray-100">
+                    <tr key={r.account_key} className="border-b border-white/50">
                       <td className="py-2 pr-3 font-medium text-gray-800">{r.account_label}</td>
                       <td className="py-2 pr-3 text-right text-gray-700">{fmtPeso(r.balance)}</td>
                       <td className="py-2 pr-3 text-gray-700">{fmtDate(r.as_of)}</td>
@@ -115,7 +115,7 @@ export default async function BalancesPage({
               {historyDays.map(([day, dayRows]) => {
                 const dayTotal = dayRows.reduce((s, r) => s + r.balance, 0);
                 return (
-                  <div key={day} className="rounded-lg border border-gray-200 p-3">
+                  <div key={day} className="rounded-lg border border-white/50 bg-white/50 p-3 backdrop-blur-sm">
                     <div className="mb-2 flex items-center justify-between text-sm">
                       <span className="font-semibold text-gray-800">{fmtDate(day)}</span>
                       <span className="font-semibold text-emerald-800">{fmtPeso(dayTotal)}</span>

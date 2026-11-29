@@ -71,7 +71,7 @@ export function FinanceSummaryPie({ year, income, expense }: Props) {
               <span className="font-medium text-gray-900">{fmtPeso(expense)}</span>
             </div>
             <div
-              className={`flex items-center justify-between gap-3 border-t border-gray-100 pt-2 font-semibold ${
+              className={`flex items-center justify-between gap-3 border-t border-white/50 pt-2 font-semibold ${
                 balance >= 0 ? "text-blue-700" : "text-amber-700"
               }`}
             >

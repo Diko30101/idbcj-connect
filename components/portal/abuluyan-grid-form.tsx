@@ -80,7 +80,7 @@ export function AbuluyanGridForm({
       <input type="hidden" name="buwan" value={buwan} />
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
 
-      <div className="flex flex-wrap gap-x-8 gap-y-1 rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm">
+      <div className="flex flex-wrap gap-x-8 gap-y-1 rounded-md border border-white/50 bg-white/50 px-3 py-2 text-sm backdrop-blur-sm">
         <div>
           <span className="font-semibold uppercase tracking-wide text-gray-600">Lokal:</span>{" "}
           <span className="font-medium text-gray-900">{localName}</span>
@@ -150,7 +150,7 @@ export function AbuluyanGridForm({
               );
             })}
             <tr>
-              <td className={`${td} bg-gray-50 font-semibold`} colSpan={2}>
+              <td className={`${td} bg-white/50 font-semibold`} colSpan={2}>
                 TOTAL
               </td>
               <td className="border border-gray-200 bg-emerald-100 px-2 py-1 text-right text-sm font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]">

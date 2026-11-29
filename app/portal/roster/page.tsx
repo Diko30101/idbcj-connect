@@ -94,35 +94,35 @@ export default async function RosterPage({
       )}
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div className="glass-panel glass-panel-hover p-5">
           <p className="text-2xl font-bold text-gray-900">{total}</p>
           <p className="mt-1 text-sm text-gray-500">Kabuuang miyembro</p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div className="glass-panel glass-panel-hover p-5">
           <p className="text-2xl font-bold text-gray-900">{activeCount}</p>
           <p className="mt-1 text-sm text-gray-500">
             Aktibo <span className="font-semibold text-emerald-600">{activePct}%</span>
           </p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div className="glass-panel glass-panel-hover p-5">
           <p className="text-2xl font-bold text-gray-900">{locals.length}</p>
           <p className="mt-1 text-sm text-gray-500">Mga locale</p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <div className="glass-panel glass-panel-hover p-5">
           <p className="text-2xl font-bold text-gray-900">{newCount}</p>
           <p className="mt-1 text-sm text-gray-500">Bagong miyembro ngayong buwan</p>
         </div>
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between gap-3 border-b border-gray-100 bg-gray-50 px-5 py-3">
+      <section className="glass-panel overflow-hidden">
+        <div className="flex items-center justify-between gap-3 border-b border-white/50 bg-white/50 px-5 py-3">
           <h2 className="font-semibold text-gray-800">Listahan ng miyembro</h2>
           <span className="text-xs text-gray-400">
             {latestCreated ? `Huling idinagdag: ${fmtDate(latestCreated)}` : `${members.length} na tala`}
           </span>
         </div>
 
-        <form method="get" className="flex flex-wrap items-end gap-2 border-b border-gray-100 px-5 py-4">
+        <form method="get" className="flex flex-wrap items-end gap-2 border-b border-white/50 px-5 py-4">
           <label className="relative min-w-52 flex-1">
             <svg
               viewBox="0 0 24 24"
@@ -186,14 +186,14 @@ export default async function RosterPage({
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100 bg-gray-50 text-left text-xs uppercase tracking-wider text-gray-400">
+                  <tr className="border-b border-white/50 bg-white/50 text-left text-xs uppercase tracking-wider text-gray-500">
                     <th className="px-5 py-3 font-semibold">Pangalan</th>
                     <th className="px-5 py-3 font-semibold">Locale</th>
                     <th className="px-5 py-3 font-semibold">Katayuan</th>
                     <th className="px-5 py-3 text-right font-semibold">Mga Aksyon</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-white/50">
                   {members.map((m, i) => (
                     <RosterTableRow
                       key={m.id}
@@ -207,7 +207,7 @@ export default async function RosterPage({
                 </tbody>
               </table>
             </div>
-            <div className="divide-y divide-gray-100 md:hidden">
+            <div className="divide-y divide-white/50 md:hidden">
               {members.map((m, i) => (
                 <RosterMemberCard
                   key={m.id}
@@ -219,7 +219,7 @@ export default async function RosterPage({
                 />
               ))}
             </div>
-            <p className="border-t border-gray-100 px-5 py-3 text-xs text-gray-400">
+            <p className="border-t border-white/50 px-5 py-3 text-xs text-gray-400">
               {members.length} na kaanib{local || status || q || pending ? " (may filter)" : ""}.
             </p>
           </>

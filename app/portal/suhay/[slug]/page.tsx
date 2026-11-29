@@ -57,7 +57,7 @@ export default async function SuhayPage({
         </div>
       )}
 
-      <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
+      <div className="glass-panel p-5 sm:p-7">
         <div
           className="suhay-content"
           dangerouslySetInnerHTML={{ __html: html }}

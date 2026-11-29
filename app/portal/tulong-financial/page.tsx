@@ -129,7 +129,7 @@ export default async function PortalTulongFinancialPage({
           {requests.length === 0 ? (
             <Empty>Wala ka pang kahilingan ng hiram.</Empty>
           ) : (
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-white/50">
               {requests.map((r) => {
                 const st = REQUEST_STATUS[r.status] ?? REQUEST_STATUS.pending;
                 return (
@@ -158,7 +158,7 @@ export default async function PortalTulongFinancialPage({
           {loans.length === 0 ? (
             <Empty>Wala ka pang hiram.</Empty>
           ) : (
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-white/50">
               {loans.map((l) => {
                 const st = statusOf(l.amount, l.paid);
                 return (

@@ -233,7 +233,7 @@ export function RosterTableRow({ member, localName, isAdmin, path, index }: Rost
   const confirmed = member.confirmed_at !== null;
   return (
     <>
-      <tr className="transition-colors hover:bg-gray-50">
+      <tr className="transition-colors hover:bg-white/60">
         <td className="px-5 py-3.5">
           <div className="flex items-center gap-3">
             <MemberAvatar name={member.full_name} index={index} />

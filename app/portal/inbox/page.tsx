@@ -55,7 +55,7 @@ export default async function InboxPage({
         {list.length === 0 ? (
           <Empty>Wala pang liham.</Empty>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-white/50">
             {list.map((l) => {
               const readAt = myMap.has(l.id) ? myMap.get(l.id) : undefined;
               const unread = myMap.has(l.id) && !readAt;

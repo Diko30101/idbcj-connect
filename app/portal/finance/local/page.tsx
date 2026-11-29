@@ -55,7 +55,7 @@ function GiverTable({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                 <th className="py-2 pr-3">Kaanib</th>
                 <th className="py-2 pr-3">{extraHeader}</th>
                 <th className="py-2 pr-3">Petsa</th>
@@ -64,7 +64,7 @@ function GiverTable({
             </thead>
             <tbody>
               {rows.map((r, i) => (
-                <tr key={`${r.memberId}-${r.date}-${i}`} className="border-b border-gray-100">
+                <tr key={`${r.memberId}-${r.date}-${i}`} className="border-b border-white/50">
                   <td className="py-2 pr-3 font-medium text-gray-800">
                     {names[r.memberId] ?? "(hindi mabasa ang pangalan)"}
                   </td>
@@ -209,7 +209,7 @@ export default async function LocalFinancePage({
         <Panel title={`Buod · ${monthLabel(month)}`}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {FINANCE_CATEGORIES.map((c) => (
-              <div key={c} className="rounded-xl border border-gray-100 bg-slate-50 p-4">
+              <div key={c} className="rounded-xl border border-white/50 bg-white/50 p-4 backdrop-blur-sm">
                 <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                   {FINANCE_CATEGORY_LABEL[c]}
                 </div>
@@ -235,7 +235,7 @@ export default async function LocalFinancePage({
             <button className={btnGhostCls}>Ipakita</button>
           </form>
 
-          <div className="mb-6 rounded-xl border border-gray-100 bg-white p-4">
+          <div className="mb-6 glass-panel p-4">
             <FinanceChart
               year={year}
               months={months12}
@@ -248,7 +248,7 @@ export default async function LocalFinancePage({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                   <th className="py-2 pr-3">Buwan</th>
                   {FINANCE_CATEGORIES.map((c) => (
                     <th key={c} className="py-2 pr-3">
@@ -260,7 +260,7 @@ export default async function LocalFinancePage({
               </thead>
               <tbody>
                 {months12.map((m) => (
-                  <tr key={m} className="border-b border-gray-100">
+                  <tr key={m} className="border-b border-white/50">
                     <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${m}`)}</td>
                     {FINANCE_CATEGORIES.map((c) => (
                       <td key={c} className="py-2 pr-3 text-gray-700">

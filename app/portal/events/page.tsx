@@ -36,7 +36,7 @@ export default async function EventsAdminPage({
             {list.length === 0 ? (
               <Empty>Wala pang naka-tala na special event.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {list.map((e) => (
                   <li key={e.id} className="py-3 first:pt-0 last:pb-0">
                     <Link href={`/portal/events/${e.id}`} className="flex items-start justify-between gap-2 hover:underline">

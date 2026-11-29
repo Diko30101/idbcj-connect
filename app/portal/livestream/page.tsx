@@ -140,7 +140,7 @@ export default async function PortalLivestreamPage() {
         </p>
       )}
       {isAdmin && (
-        <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="mt-8 glass-panel p-4">
           <h2 className="text-sm font-bold text-slate-800">
             Online Attendance ngayong araw ({todayAttendance.length})
           </h2>
@@ -162,7 +162,7 @@ export default async function PortalLivestreamPage() {
       )}
       {isAdmin && (
         <form action={saveLivestreamSettings}
-          className="mt-8 rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-4">
+          className="mt-8 glass-panel p-4 space-y-4">
           <h2 className="text-sm font-bold text-slate-800">Admin: Livestream Settings</h2>
           <div>
             <label className="text-xs font-semibold text-slate-600">YouTube Channel ID</label>

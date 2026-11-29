@@ -49,7 +49,7 @@ export default async function MinistriesPage({
                 <Link
                   key={m.id}
                   href={`/portal/ministries/${m.id}`}
-                  className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
+                  className="glass-panel glass-panel-hover p-5 hover:border-emerald-300"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h2 className="font-semibold text-gray-900">{m.name}</h2>

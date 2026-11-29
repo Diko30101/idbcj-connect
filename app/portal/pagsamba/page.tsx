@@ -67,7 +67,7 @@ export default async function PagsambaPage({
               const week = i + 1;
               const topic = topicByWeek.get(week);
               return (
-                <li key={week} className="border-b border-gray-100 pb-3 last:border-0 last:pb-0">
+                <li key={week} className="border-b border-white/50 pb-3 last:border-0 last:pb-0">
                   <p className="text-xs font-medium text-gray-400">
                     Linggo {week} · {fmtDate(date)}
                   </p>

@@ -18,7 +18,7 @@ export function BalanceUpdateForm({ current }: { current: BalanceSnapshot[] }) {
         <form
           key={r.account_key}
           action={saveBalanceSnapshot}
-          className="grid gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end"
+          className="glass-panel grid gap-3 p-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end"
         >
           <input type="hidden" name="account_key" value={r.account_key} />
           <input type="hidden" name="account_label" value={r.account_label} />

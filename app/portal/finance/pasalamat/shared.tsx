@@ -69,8 +69,8 @@ export function PasalamatTabs({ active, buwan, localId }: { active: string; buwa
           href={`${t.href}${q}`}
           className={`rounded-full border px-3 py-1 text-sm font-medium ${
             t.href === active
-              ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-              : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm"
+              : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90"
           }`}
         >
           {t.label}
@@ -102,8 +102,8 @@ export function PasalamatLocalSwitcher({
           href={pagePath(buwan, l.id)}
           className={`rounded-full border px-3 py-1 text-sm font-medium ${
             l.id === selected?.id
-              ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-              : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm"
+              : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90"
           }`}
         >
           {l.name}

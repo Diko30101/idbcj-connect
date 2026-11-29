@@ -120,7 +120,7 @@ export function AbuluyanList({
           </button>
         </form>
       )}
-    <div className="divide-y divide-gray-100">
+    <div className="divide-y divide-white/50">
       {records.map((r) => {
         const isReplacement = r.replaces_id !== null;
         const canEdit = r.status === "draft" && (mode === "church" || !isReplacement);

@@ -130,3 +130,89 @@
   margin: 0.7em 0;
   list-style: revert;
 }
+
+/* ---- IDBCJ portal — glass dashboard theme (Nov 29, 2026) ----
+   Frosted-glass cards over an emerald/gold aurora background.
+   Visual only: no layout, spacing, or behavior changes. */
+@layer components {
+  /* Aurora page background for the whole portal. */
+  .portal-bg {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(16 185 129 / 0.3), transparent 60%),
+      radial-gradient(48rem 26rem at -10% 18%, rgb(237 161 0 / 0.22), transparent 55%),
+      radial-gradient(42rem 30rem at 50% 110%, rgb(7 95 71 / 0.28), transparent 60%),
+      linear-gradient(180deg, #f3fbf6 0%, #e9f6ef 45%, #eef7f2 100%);
+    background-attachment: fixed;
+  }
+  .dark .portal-bg {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(16 185 129 / 0.18), transparent 60%),
+      radial-gradient(48rem 26rem at -10% 18%, rgb(237 161 0 / 0.12), transparent 55%),
+      linear-gradient(180deg, #06110d 0%, #08231a 55%, #06110d 100%);
+    background-attachment: fixed;
+  }
+
+  /* Frosted-glass card — replaces solid white cards portal-wide. */
+  .glass-panel {
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.55));
+    box-shadow:
+      0 10px 30px rgb(8 62 49 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.7);
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  }
+  .dark .glass-panel {
+    border-color: rgb(255 255 255 / 0.14);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.05));
+    box-shadow:
+      0 10px 30px rgb(0 0 0 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  /* Subtle lift for clickable glass cards (stat cards, ministry cards). */
+  .glass-panel-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .glass-panel-hover:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 36px rgb(8 62 49 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.7);
+  }
+
+  /* Frosted top bar. */
+  .glass-topbar {
+    border-bottom: 1px solid rgb(255 255 255 / 0.55);
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  }
+  .dark .glass-topbar {
+    border-bottom-color: rgb(255 255 255 / 0.12);
+    background: rgb(6 17 13 / 0.75);
+  }
+
+  /* Frosted emerald sidebar — keeps the portal's emerald identity. */
+  .glass-sidebar {
+    background: linear-gradient(165deg, rgb(7 95 71 / 0.93), rgb(8 62 49 / 0.95));
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border-right: 1px solid rgb(255 255 255 / 0.12);
+  }
+
+  /* Gentle entrance for glass panels. */
+  @keyframes glass-fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .glass-fade-up {
+    animation: glass-fade-up 0.45s ease both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-fade-up { animation: none; }
+    .glass-panel-hover,
+    .glass-panel-hover:hover { transform: none; }
+  }
+}

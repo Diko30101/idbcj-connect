@@ -84,7 +84,7 @@ export function RosterHeaderActions({
       {importOpen && (
         <form
           action={importMembers}
-          className="mt-4 w-full rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+          className="glass-panel mt-4 w-full p-5"
         >
           <h3 className="font-semibold text-gray-800">Mag-import ng CSV</h3>
           <p className="mt-1 text-sm text-gray-500">
@@ -106,7 +106,7 @@ export function RosterHeaderActions({
               name="file"
               accept=".csv,text/csv"
               required
-              className="text-sm text-gray-600 file:mr-3 file:rounded-md file:border file:border-gray-300 file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-50"
+              className="text-sm text-gray-600 file:mr-3 file:rounded-md file:border file:border-gray-300 file:bg-white/80 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-white"
             />
             <button type="submit" className={btnCls}>
               I-import
@@ -118,8 +118,8 @@ export function RosterHeaderActions({
       {drawerOpen && (
         <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Magdagdag ng kaanib">
           <div className="absolute inset-0 bg-gray-900/45" onClick={() => setDrawerOpen(false)} />
-          <aside className="absolute bottom-0 right-0 top-0 flex w-full max-w-md flex-col bg-white shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-gray-100 p-5">
+          <aside className="absolute bottom-0 right-0 top-0 flex w-full max-w-md flex-col bg-white/85 shadow-2xl backdrop-blur-xl">
+            <div className="flex items-start justify-between gap-3 border-b border-white/50 p-5">
               <div>
                 <h2 className="text-lg font-bold text-gray-900">Bagong Kaanib</h2>
                 <p className="mt-0.5 text-xs text-gray-500">Ang may * ay kailangang sagutan.</p>
@@ -168,7 +168,7 @@ export function RosterHeaderActions({
                   </p>
                 </div>
               </div>
-              <div className="flex justify-end gap-2 border-t border-gray-100 p-5">
+              <div className="flex justify-end gap-2 border-t border-white/50 p-5">
                 <button type="button" onClick={() => setDrawerOpen(false)} className={btnGhostCls}>
                   Kanselahin
                 </button>

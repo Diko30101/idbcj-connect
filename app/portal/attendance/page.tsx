@@ -31,7 +31,7 @@ export default async function AttendancePage({
             {services.length === 0 ? (
               <Empty>Wala pang serbisyong naka-tala. Gumawa ng una sa kanan.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {services.map((s) => (
                   <li key={s.service_id}>
                     <Link
@@ -75,7 +75,7 @@ export default async function AttendancePage({
                         <th className="py-2">Telepono</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-white/50">
                       {people.slice(0, 15).map((p) => (
                         <tr key={p.profile_id}>
                           <td className="py-2 pr-3">

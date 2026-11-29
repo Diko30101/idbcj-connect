@@ -113,7 +113,7 @@ export function AttendanceGatheringList({
                   </span>
                 </span>
               </summary>
-              <div className="border-t border-gray-100 py-3">
+              <div className="border-t border-white/50 py-3">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
@@ -123,7 +123,7 @@ export function AttendanceGatheringList({
                         <th className="py-2">Local</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-white/50">
                       {g.rows.map((r, i) => (
                         <tr key={i}>
                           <td className="py-2 pr-3 font-medium text-gray-900">{r.name}</td>

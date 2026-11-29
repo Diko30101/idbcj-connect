@@ -15,7 +15,7 @@ export function PageHeader({
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+        <h1 className="font-serif text-2xl font-bold text-[#083e31]">{title}</h1>
         {subtitle && <p className="text-sm text-gray-500 mt-1">{subtitle}</p>}
       </div>
       {action}
@@ -35,10 +35,10 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={`bg-white rounded-xl border border-gray-200 shadow-sm ${className}`}>
+    <section className={`glass-panel glass-fade-up ${className}`}>
       {(title || subtitle) && (
-        <div className="px-5 py-3 border-b border-gray-100">
-          {title && <h2 className="font-semibold text-gray-800">{title}</h2>}
+        <div className="px-5 py-3 border-b border-white/50">
+          {title && <h2 className="font-serif font-semibold text-[#083e31]">{title}</h2>}
           {subtitle && <p className="mt-0.5 text-xs text-gray-500">{subtitle}</p>}
         </div>
       )}
@@ -52,10 +52,10 @@ export function Notice({ ok, error }: { ok?: string; error?: string }) {
   return (
     <div
       role="status"
-      className={`mb-5 rounded-lg border px-4 py-3 text-sm font-medium ${
+      className={`mb-5 rounded-lg border px-4 py-3 text-sm font-medium backdrop-blur ${
         error
-          ? "border-red-200 bg-red-50 text-red-700"
-          : "border-emerald-200 bg-emerald-50 text-emerald-800"
+          ? "border-red-300/60 bg-red-50/70 text-red-700"
+          : "border-emerald-300/60 bg-emerald-50/70 text-emerald-800"
       }`}
     >
       {error || ok}
@@ -70,12 +70,12 @@ export function Empty({ children }: { children: ReactNode }) {
 export function StatusBadge({ status }: { status: MemberStatus }) {
   const cls =
     status === "active"
-      ? "bg-emerald-50 text-emerald-700 border-emerald-100"
+      ? "bg-emerald-50/80 text-emerald-700 border-emerald-200/70"
       : status === "visitor"
-        ? "bg-amber-50 text-amber-700 border-amber-100"
-        : "bg-gray-100 text-gray-600 border-gray-200";
+        ? "bg-amber-50/80 text-amber-700 border-amber-200/70"
+        : "bg-white/60 text-gray-600 border-white/60";
   return (
-    <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${cls}`}>
+    <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold backdrop-blur-sm ${cls}`}>
       {STATUS_LABEL[status] ?? status}
     </span>
   );
@@ -83,7 +83,7 @@ export function StatusBadge({ status }: { status: MemberStatus }) {
 
 export function RoleBadge({ role }: { role: Role }) {
   return (
-    <span className="inline-block rounded-full border border-purple-100 bg-purple-50 px-2.5 py-0.5 text-xs font-semibold text-purple-700">
+    <span className="inline-block rounded-full border border-purple-200/70 bg-purple-50/80 px-2.5 py-0.5 text-xs font-semibold text-purple-700 backdrop-blur-sm">
       {ROLE_LABEL[role] ?? role}
     </span>
   );

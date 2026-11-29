@@ -19,8 +19,8 @@ export default async function PortalLayout({ children }: { children: React.React
 
   if (profile.status === "inactive") {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="max-w-md rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm space-y-4">
+      <div className="min-h-screen portal-bg flex items-center justify-center p-6">
+        <div className="max-w-md glass-panel p-8 text-center space-y-4">
           <h1 className="text-xl font-bold text-gray-900">Inactive ang account na ito</h1>
           <p className="text-sm text-gray-600">
             Makipag-ugnayan sa secretary o sa Presiding Minister kung sa palagay mo ay may pagkakamali.

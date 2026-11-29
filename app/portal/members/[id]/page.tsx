@@ -116,7 +116,7 @@ export default async function MemberDetail({
                 <input value={ROLE_LABEL[m.role as keyof typeof ROLE_LABEL]} disabled className={inputCls} readOnly />
               </Field>
             )}
-            <div className="grid gap-1 rounded-md bg-slate-50 p-3 text-sm text-gray-600 sm:col-span-2">
+            <div className="grid gap-1 rounded-md bg-white/50 p-3 text-sm text-gray-600 backdrop-blur-sm sm:col-span-2">
               <div>Birthday: {fmtDate(m.birthday)}</div>
               <div>Emergency contact: {m.emergency_contact_name || "-"} {m.emergency_contact_phone ? `(${m.emergency_contact_phone})` : ""}</div>
               <div>Consent: {m.consent_at ? `${fmtDate(m.consent_at)} (${m.consent_version})` : "Wala pa"}</div>

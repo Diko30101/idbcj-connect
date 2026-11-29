@@ -48,7 +48,7 @@ export function YearlyLocalityGrid({ year, locality, localityLabel, categories, 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
-            <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
               <th className="py-2 pr-3">Buwan</th>
               {categories.map((c) => (
                 <th key={c} className="py-2 pr-3">
@@ -60,7 +60,7 @@ export function YearlyLocalityGrid({ year, locality, localityLabel, categories, 
           </thead>
           <tbody>
             {MONTHS.map((mm) => (
-              <tr key={mm} className="border-b border-gray-100">
+              <tr key={mm} className="border-b border-white/50">
                 <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${mm}`)}</td>
                 {categories.map((c) => (
                   <td key={c} className="py-2 pr-3">

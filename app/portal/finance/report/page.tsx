@@ -100,7 +100,7 @@ export default async function FinanceAuditReportPage({
           </div>
         </div>
 
-        <div className="mb-6 rounded-xl border border-gray-100 bg-white p-4">
+        <div className="mb-6 glass-panel p-4">
           <FinanceChart
             year={year}
             months={months12}
@@ -116,7 +116,7 @@ export default async function FinanceAuditReportPage({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                   <th className="py-2 pr-3">Buwan</th>
                   <th className="py-2 pr-3">Pumasok</th>
                   <th className="py-2 pr-3">Lumabas</th>
@@ -126,7 +126,7 @@ export default async function FinanceAuditReportPage({
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.mm} className="border-b border-gray-100">
+                  <tr key={r.mm} className="border-b border-white/50">
                     <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${r.mm}`)}</td>
                     <td className="py-2 pr-3 text-emerald-700">{fmtPeso(r.income)}</td>
                     <td className="py-2 pr-3 text-red-700">{fmtPeso(r.expense)}</td>

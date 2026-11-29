@@ -24,7 +24,7 @@ export default async function CoursesPage({
       {list.length === 0 ? (
         <Empty>Wala pang course.</Empty>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-y divide-white/50">
           {list.map((c) => (
             <li key={c.id} className="py-3 first:pt-0 last:pb-0">
               <Link href={`/portal/courses/${c.id}`} className="flex items-start justify-between gap-2 hover:underline">

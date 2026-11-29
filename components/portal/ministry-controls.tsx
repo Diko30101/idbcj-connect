@@ -12,7 +12,7 @@ export function MinistryControls({ ministry, protectedMinistry = false }: { mini
 
   if (editing) {
     return (
-      <form action={updateMinistry} className="grid gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <form action={updateMinistry} className="glass-panel grid gap-3 p-4">
         <input type="hidden" name="id" value={ministry.id} />
         <Field label="Pangalan (English)">
           <input name="name" defaultValue={ministry.name} required readOnly={protectedMinistry} className={inputCls} />

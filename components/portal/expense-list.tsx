@@ -20,7 +20,7 @@ function ExpenseRow({ month, row }: { month: string; row: ExpenseRowData }) {
 
   if (editing) {
     return (
-      <tr className="border-b border-gray-100 bg-emerald-50/40">
+      <tr className="border-b border-white/50 bg-emerald-50/40">
         <td colSpan={4} className="py-3 pr-3">
           <form action={updateExpense} className="grid gap-2 sm:grid-cols-[2fr_1fr_2fr_auto] sm:items-end">
             <input type="hidden" name="id" value={row.id} />
@@ -52,7 +52,7 @@ function ExpenseRow({ month, row }: { month: string; row: ExpenseRowData }) {
   }
 
   return (
-    <tr className="border-b border-gray-100">
+    <tr className="border-b border-white/50">
       <td className="py-2 pr-3 text-gray-800">
         {row.description}
         {row.note && <div className="text-xs text-gray-400">{row.note}</div>}
@@ -94,7 +94,7 @@ export function ExpenseList({ month, rows }: { month: string; rows: ExpenseRowDa
 
   return (
     <div>
-      <form action={addExpense} className="mb-5 grid gap-2 rounded-lg border border-gray-200 bg-gray-50 p-4 sm:grid-cols-[2fr_1fr_2fr_auto] sm:items-end">
+      <form action={addExpense} className="mb-5 glass-panel grid gap-2 p-4 sm:grid-cols-[2fr_1fr_2fr_auto] sm:items-end">
         <input type="hidden" name="month" value={month} />
         <label className="grid gap-1">
           <span className="text-xs font-medium text-gray-600">Gastos</span>
@@ -119,7 +119,7 @@ export function ExpenseList({ month, rows }: { month: string; rows: ExpenseRowDa
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                 <th className="py-2 pr-3">Gastos</th>
                 <th className="py-2 pr-3">Halaga</th>
                 <th className="py-2 pr-3">Huling na-save</th>

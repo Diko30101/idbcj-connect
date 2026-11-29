@@ -79,7 +79,7 @@ export function GivingGrid({
           ))}
         </tbody>
       </table>
-      <p className="border-t border-gray-200 bg-gray-50 px-2 py-1.5 text-xs text-gray-500">
+      <p className="border-t border-white/50 bg-white/50 px-2 py-1.5 text-xs text-gray-500">
         Buod lang ito (draft + naipadala, tulad ng opisyal na form) — tingnan sa ibaba ang detalyadong listahan para sa edit/ipadala/i-void.
       </p>
     </div>

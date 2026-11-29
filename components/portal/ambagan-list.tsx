@@ -113,7 +113,7 @@ export function AmbaganList({
           </button>
         </form>
       )}
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-white/50">
       {records.map((r) => {
         const name = names[r.member_id] ?? "(hindi mabasa ang pangalan)";
         const canEdit = r.status === "draft" || (r.status === "submitted" && mode === "church");

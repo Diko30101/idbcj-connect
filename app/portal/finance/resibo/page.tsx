@@ -87,7 +87,7 @@ export default async function ResiboPage({
           </span>
           <Link
             href={KAANIB_RESIBO_BASE}
-            className="rounded-full border border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="rounded-full border border-white/70 bg-white/70 px-3 py-1 text-sm font-medium text-gray-700 backdrop-blur-sm hover:bg-white/90"
           >
             Per Member
           </Link>
@@ -105,8 +105,8 @@ export default async function ResiboPage({
               href={pagePath(buwan, l.id)}
               className={`rounded-full border px-3 py-1 text-sm font-medium ${
                 l.id === selected.id
-                  ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                  : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                  ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm"
+                  : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90"
               }`}
             >
               {l.name}

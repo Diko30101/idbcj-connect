@@ -102,7 +102,7 @@ export default async function MinistryDetail({
             {((sched.data ?? []) as any[]).length === 0 ? (
               <Empty>Walang nakatakdang iskedyul.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {((sched.data ?? []) as any[]).map((s) => (
                   <li key={s.id} className="flex items-start justify-between gap-3 py-3">
                     <div>

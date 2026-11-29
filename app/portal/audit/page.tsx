@@ -34,7 +34,7 @@ export default async function AuditPage() {
                   <th className="py-2">Binago</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-white/50">
                 {rows.map((r) => (
                   <tr key={r.id}>
                     <td className="whitespace-nowrap py-2 pr-3 text-gray-500">

@@ -139,9 +139,9 @@ export function AmbaganGridForm({
               </tr>
             ))}
             <tr>
-              <td className={`${td} bg-gray-50 font-semibold`}>Kabuuan bawat Linggo</td>
+              <td className={`${td} bg-white/50 font-semibold`}>Kabuuan bawat Linggo</td>
               {sundays.map((d) => (
-                <td key={d} className={`${tdRight} bg-gray-50 font-semibold`}>
+                <td key={d} className={`${tdRight} bg-white/50 font-semibold`}>
                   {fmtPeso(colTotal(d))}
                 </td>
               ))}

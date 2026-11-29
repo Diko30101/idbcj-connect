@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 
 const selectCls =
-  "rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-sm font-medium text-gray-700 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600";
+  "rounded-md border border-white/70 bg-white/75 px-2.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600";
 
 // Taon lang ang pinipili -- ginagamit ng Taunang Pasalamat (araw-araw ay Enero 1) at Anniversary
 // Pasalamat (Disyembre 1), dahil pangkalahatan ang mga ito at may eksaktong petsa bawat taon

@@ -46,7 +46,7 @@ export default async function CourseDetailPage({
       {lessons.length === 0 ? (
         <Empty>Wala pang aralin sa course na ito.</Empty>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-y divide-white/50">
           {lessons.map((l) => {
             const completion = completionByLesson.get(l.id);
             const quiz = (l.quiz ?? []) as QuizQuestion[];
@@ -78,7 +78,7 @@ export default async function CourseDetailPage({
         </ul>
       )}
       {staff && (
-        <form action={createLesson} className="mt-4 grid gap-3 border-t border-gray-100 pt-4">
+        <form action={createLesson} className="mt-4 grid gap-3 border-t border-white/50 pt-4">
           <input type="hidden" name="course_id" value={course.id} />
           <Field label="Pamagat ng aralin">
             <input name="title" required className={inputCls} />

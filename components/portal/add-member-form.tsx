@@ -26,7 +26,7 @@ export function AddMemberForm() {
           Nagawa ang account ni {c.name} ({CATEGORY_LABEL[c.category]}).
         </div>
 
-        <dl className="grid gap-3 rounded-lg border border-gray-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
+        <dl className="grid gap-3 rounded-lg border border-white/50 bg-white/50 p-4 text-sm backdrop-blur-sm sm:grid-cols-2">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Username</dt>
             <dd className="mt-1 font-mono text-base text-gray-900">{c.username}</dd>
@@ -95,7 +95,7 @@ export function AddMemberForm() {
         <input name="city" className={inputCls} autoComplete="off" />
       </Field>
 
-      <label className="flex items-start gap-3 rounded-md border border-gray-200 bg-slate-50 p-3 text-sm text-gray-700 sm:col-span-2">
+      <label className="flex items-start gap-3 rounded-md border border-white/50 bg-white/50 p-3 text-sm text-gray-700 backdrop-blur-sm sm:col-span-2">
         <input type="checkbox" name="consent" className="mt-1 h-4 w-4" />
         <span>
           Nakuha ko na ang pahintulot ng member na gawan siya ng account at itala ang kaniyang impormasyon. Para sa

@@ -87,7 +87,7 @@ export default async function MembersPage({
         ) : (
           <>
             <p className="mb-3 text-xs text-gray-500">{rows.length} na resulta</p>
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y divide-white/50">
               {rows.map((m) => (
                 <li key={m.id}>
                   <Link

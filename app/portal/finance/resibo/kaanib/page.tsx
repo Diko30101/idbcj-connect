@@ -106,7 +106,7 @@ export default async function KaanibResiboPage({
                 {hits.length === 0 ? (
                   <Empty>Walang kaanib na tumutugma sa &ldquo;{term}&rdquo; sa lokal na ito.</Empty>
                 ) : (
-                  <ul className="divide-y divide-gray-200 rounded-md border border-gray-200">
+                  <ul className="divide-y divide-white/50 rounded-md border border-white/50">
                     {hits.map((h) => (
                       <li key={h.id}>
                         <Link

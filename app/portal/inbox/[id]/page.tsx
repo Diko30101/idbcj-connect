@@ -149,7 +149,7 @@ export default async function LetterThreadPage({
               <img
                 src={approval.signature}
                 alt="Lagda ng nanghihiram"
-                className="mt-1 max-h-32 rounded-md border border-gray-200 bg-white"
+                className="mt-1 max-h-32 rounded-md border border-white/60 bg-white/70 backdrop-blur-sm"
               />
             </div>
           )}
@@ -187,7 +187,7 @@ export default async function LetterThreadPage({
             ) : (
               <ul className="space-y-4">
                 {thread.map((m) => (
-                  <li key={m.id} className="rounded-lg border border-gray-100 bg-slate-50 p-3">
+                  <li key={m.id} className="rounded-lg border border-white/50 bg-white/50 p-3 backdrop-blur-sm">
                     <div className="mb-1 flex items-center justify-between text-xs">
                       <span className="font-semibold text-emerald-800">{m.profiles?.full_name ?? "Miyembro"}</span>
                       <span className="text-gray-400">{fmtDate(m.created_at)}</span>

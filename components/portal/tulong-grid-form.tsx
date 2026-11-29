@@ -107,7 +107,7 @@ export function TulongGridForm({
               );
             })}
             <tr>
-              <td className={`${td} bg-gray-50 font-semibold`}>TOTAL</td>
+              <td className={`${td} bg-white/50 font-semibold`}>TOTAL</td>
               <td className="border border-gray-200 bg-emerald-100 px-2 py-1 text-right text-sm font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]">
                 {fmtPeso(grandTotal)}
               </td>

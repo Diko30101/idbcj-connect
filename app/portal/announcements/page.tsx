@@ -40,7 +40,7 @@ export default async function AnnouncementsPage({
             {list.length === 0 ? (
               <Empty>Wala pang anunsyo.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {list.map((a) => {
                   const manage = staff || (a.ministry_id && ledIds.has(a.ministry_id));
                   const isEditing = manage && edit === a.id;

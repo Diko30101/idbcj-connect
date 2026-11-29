@@ -49,13 +49,13 @@ export function HelpSearch({ guides, faq }: { guides: GuideSection[]; faq: Faq[]
       {query.trim() !== "" && (
         <div className="mt-3 space-y-2">
           {results.length === 0 ? (
-            <p className="rounded-lg bg-gray-50 px-3 py-3 text-sm text-gray-500">
+            <p className="rounded-lg bg-white/50 px-3 py-3 text-sm text-gray-500 backdrop-blur-sm">
               Walang nahanap na tugma sa &ldquo;{query.trim()}&rdquo;. Subukan ibang salita, o gamitin ang{" "}
               <span className="font-semibold">Inbox</span> para direktang tanungin ang Admin.
             </p>
           ) : (
             results.map((r) => (
-              <div key={r.key} className="rounded-lg border border-gray-100 bg-gray-50 p-3">
+              <div key={r.key} className="rounded-lg border border-white/50 bg-white/50 p-3 backdrop-blur-sm">
                 <p className="text-sm font-semibold text-gray-800">{r.kind === "faq" ? r.q : r.title}</p>
                 {r.kind === "faq" ? (
                   <p className="mt-1 text-sm text-gray-600">{r.a}</p>

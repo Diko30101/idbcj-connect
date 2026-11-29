@@ -172,7 +172,7 @@ export default async function HelpPage() {
                   <th className="py-2">Ibig sabihin</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-white/50">
                 {ROLE_ROWS.map((r) => (
                   <tr key={r.role}>
                     <td className="py-2.5 pr-4 align-top font-semibold text-gray-800 whitespace-nowrap">{r.role}</td>
@@ -193,7 +193,7 @@ export default async function HelpPage() {
                   <th className="py-2">Sino ang may access</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-white/50">
                 {ACCESS_ROWS.map((r) => (
                   <tr key={r.menu}>
                     <td className="py-2.5 pr-4 align-top font-semibold text-gray-800">{r.menu}</td>
@@ -210,7 +210,7 @@ export default async function HelpPage() {
         </Panel>
 
         <Panel title="Paano Gamitin ang mga Pangunahing Feature">
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-white/50">
             {GUIDES.map((g) => (
               <details key={g.title} className="group py-3 first:pt-0 last:pb-0">
                 <summary className="cursor-pointer list-none font-semibold text-gray-800 marker:content-none">
@@ -257,7 +257,7 @@ export default async function HelpPage() {
         </Panel>
 
         <Panel title="Mga Madalas Itanong (FAQ)">
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-white/50">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-3 first:pt-0 last:pb-0">
                 <summary className="cursor-pointer list-none font-semibold text-gray-800 marker:content-none">

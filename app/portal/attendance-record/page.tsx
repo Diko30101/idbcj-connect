@@ -84,7 +84,7 @@ function TalaanTable({
               <th className="py-2">Local</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-white/50">
             {rows.map((r, i) => (
               <tr key={i}>
                 <td className="py-2 pr-3 font-medium text-gray-900">{r.name}</td>
@@ -238,7 +238,7 @@ export default async function AttendanceRecordPage({
             href={tabHref(t.id, baseParams)}
             aria-current={tab === t.id ? "page" : undefined}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-              tab === t.id ? "bg-emerald-700 text-white" : "border border-gray-200 bg-white text-gray-600 hover:border-emerald-300 hover:text-emerald-700"
+              tab === t.id ? "bg-emerald-700 text-white" : "border border-white/70 bg-white/70 text-gray-600 backdrop-blur-sm hover:border-emerald-300 hover:text-emerald-700"
             }`}
           >
             {t.label}
@@ -331,7 +331,7 @@ export default async function AttendanceRecordPage({
               <div className="mt-4">
                 <AttendanceCsvButtons localId={activeLocal.id} serviceDate={selDate} serviceType={selType} customReasonDefault={existing?.customReason ?? ""} />
               </div>
-              <div className="mt-4 flex flex-wrap gap-2 border-t border-gray-100 pt-4">
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-white/50 pt-4">
                 <Link
                   href={tabHref("magtala", { ...baseParams, date: selDate, type: selType, edit: "1" })}
                   className={btnGhostCls}

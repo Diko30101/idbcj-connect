@@ -85,7 +85,7 @@ export function FinanceDetailTable({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                 <th className="py-2 pr-3">Petsa</th>
                 <th className="py-2 pr-3">Lokal</th>
                 <th className="py-2 pr-3">Kategorya</th>
@@ -94,7 +94,7 @@ export function FinanceDetailTable({
             </thead>
             <tbody>
               {shown.map((r, i) => (
-                <tr key={`${r.date}-${r.category}-${r.localKey ?? "x"}-${i}`} className="border-b border-gray-100">
+                <tr key={`${r.date}-${r.category}-${r.localKey ?? "x"}-${i}`} className="border-b border-white/50">
                   <td className="py-2 pr-3 text-gray-700">{r.dateText}</td>
                   <td className="py-2 pr-3 text-gray-700">{r.localText}</td>
                   <td className="py-2 pr-3 text-gray-700">{r.catText}</td>

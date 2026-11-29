@@ -77,7 +77,7 @@ export function PasalamatRosterGridForm({
         <div className="max-w-xs text-sm">
           <span className="mb-1 block font-medium text-gray-700">Petsa ng pagbibigay</span>
           <input type="hidden" name="date" value={fixedDate} />
-          <p className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-gray-700">{fmtDatePH(fixedDate)}</p>
+          <p className="rounded-md border border-white/50 bg-white/50 px-3 py-2 text-gray-700 backdrop-blur-sm">{fmtDatePH(fixedDate)}</p>
         </div>
       ) : (
         <label className="block max-w-xs text-sm">
@@ -124,7 +124,7 @@ export function PasalamatRosterGridForm({
               );
             })}
             <tr>
-              <td className={`${td} bg-gray-50 font-semibold`}>TOTAL</td>
+              <td className={`${td} bg-white/50 font-semibold`}>TOTAL</td>
               <td className="border border-gray-200 bg-emerald-100 px-2 py-1 text-right text-sm font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]">
                 {fmtPeso(grandTotal)}
               </td>

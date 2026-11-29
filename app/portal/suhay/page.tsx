@@ -48,7 +48,7 @@ export default async function SuhayHub() {
             <Link
               key={p.slug}
               href={`/portal/suhay/${p.slug}`}
-              className="block rounded-lg border border-gray-200 border-t-4 border-t-emerald-600 bg-white p-4 transition hover:border-t-amber-500 hover:shadow"
+              className="block glass-panel glass-panel-hover border-t-4 border-t-emerald-600 p-4 hover:border-t-amber-500"
             >
               <span className="block font-serif font-bold text-emerald-900">
                 {p.title}
@@ -85,7 +85,7 @@ export default async function SuhayHub() {
             <Link
               key={p.slug}
               href={`/portal/suhay/${p.slug}`}
-              className="block rounded-lg border border-gray-200 bg-white p-4 transition hover:shadow"
+              className="block glass-panel glass-panel-hover p-4"
             >
               <span className="block font-serif font-bold text-emerald-900">
                 {p.title}

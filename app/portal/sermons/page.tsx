@@ -29,7 +29,7 @@ export default async function SermonsAdminPage({
             {list.length === 0 ? (
               <Empty>Wala pang sermon.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {list.map((s) => (
                   <li key={s.id} className="py-3 first:pt-0 last:pb-0">
                     <Link href={`/portal/sermons/${s.id}`} className="flex items-start justify-between gap-2 hover:underline">

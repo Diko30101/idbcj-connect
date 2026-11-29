@@ -92,12 +92,12 @@ export function NotificationBell({ dark = false }: { dark?: boolean }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-lg border border-gray-200 bg-white text-left shadow-lg">
-          <p className="border-b border-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-800">Mga Abiso</p>
+        <div className="absolute right-0 top-full z-50 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-lg border border-white/60 bg-white/85 text-left shadow-lg backdrop-blur-xl">
+          <p className="border-b border-white/50 px-4 py-2.5 text-sm font-semibold text-gray-800">Mga Abiso</p>
           <Link
             href="/portal/inbox"
             onClick={closePanel}
-            className="flex items-center justify-between border-b border-gray-100 px-4 py-3 text-sm hover:bg-gray-50"
+            className="flex items-center justify-between border-b border-white/50 px-4 py-3 text-sm hover:bg-white/60"
           >
             <span className="font-medium text-gray-800">Inbox</span>
             {unreadInbox > 0 ? (
@@ -115,7 +115,7 @@ export function NotificationBell({ dark = false }: { dark?: boolean }) {
                   key={it.id}
                   href={it.href}
                   onClick={closePanel}
-                  className="block border-b border-gray-50 px-4 py-3 text-sm last:border-0 hover:bg-gray-50"
+                  className="block border-b border-white/40 px-4 py-3 text-sm last:border-0 hover:bg-white/60"
                 >
                   <p className="font-medium text-gray-800">{it.title}</p>
                   <p className="mt-0.5 text-xs text-gray-500">{it.subtitle}</p>

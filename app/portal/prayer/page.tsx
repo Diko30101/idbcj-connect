@@ -85,7 +85,7 @@ export default async function PrayerPage({
             {mine.length === 0 ? (
               <Empty>Wala ka pang ipinapadala.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {mine.map((p) => <Item key={p.id} p={p} showAuthor={false} />)}
               </ul>
             )}
@@ -96,7 +96,7 @@ export default async function PrayerPage({
               {others.length === 0 ? (
                 <Empty>Wala pang kahilingan mula sa iba.</Empty>
               ) : (
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-white/50">
                   {others.map((p) => <Item key={p.id} p={p} showAuthor />)}
                 </ul>
               )}

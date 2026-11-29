@@ -81,13 +81,13 @@ export default async function AbuluyanBuwananPage({
                   </thead>
                   <tbody>
                     {l.weeks.map((w) => (
-                      <tr key={w.serviceDate} className="border-t border-gray-100">
+                      <tr key={w.serviceDate} className="border-t border-white/50">
                         <td className="py-1.5 pr-4 text-gray-700">{w.serviceDate}</td>
                         <td className="py-1.5 pr-4 text-gray-700">{w.sugoName ?? "—"}</td>
                         <td className="py-1.5 text-right tabular-nums text-gray-700">{fmtPeso(w.amount)}</td>
                       </tr>
                     ))}
-                    <tr className="border-t-2 border-gray-200 font-semibold text-gray-900">
+                    <tr className="border-t-2 border-white/60 font-semibold text-gray-900">
                       <td className="py-1.5 pr-4" colSpan={2}>Kabuuan ng local</td>
                       <td className="py-1.5 text-right tabular-nums">{fmtPeso(l.total)}</td>
                     </tr>

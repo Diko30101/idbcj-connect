@@ -108,7 +108,7 @@ export function MemberPicker({
       )}
       {searching && <span className="text-xs text-gray-500">Hinahanap…</span>}
       {results.length > 0 && (
-        <ul className="max-h-56 overflow-auto rounded-md border border-gray-200 bg-white text-sm shadow-sm">
+        <ul className="max-h-56 overflow-auto rounded-md border border-white/60 bg-white/85 text-sm shadow-sm backdrop-blur-xl">
           {results.map((m) => (
             <li key={m.id}>
               <button type="button" className="block w-full px-3 py-2 text-left hover:bg-emerald-50" onClick={() => setChosen(m)}>

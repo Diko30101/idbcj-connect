@@ -90,7 +90,7 @@ export default async function SugoPage({
               key={l.id}
               href={`${SUGO_BASE}?${monthQs}&local=${l.id}`}
               className={`rounded-full border px-3 py-1 text-sm font-medium ${
-                l.id === selected?.id ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                l.id === selected?.id ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm" : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90"
               }`}
             >
               {l.name}
@@ -115,7 +115,7 @@ export default async function SugoPage({
                     <th className="py-2">Panauhin</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-white/50">
                   {dates.map((date) => {
                     // Laging may pangunahing/default session ("") kahit wala pang naka-save.
                     const sessions = sessionsByDate.get(date) ?? [{ id: "", local_id: selected.id, service_date: date, session_label: "", sugo_id: null, notes: null } as PagsambaRecord];
@@ -184,7 +184,7 @@ export default async function SugoPage({
                   })}
                   {ctx.canWriteSugo &&
                     dates.map((date) => (
-                      <tr key={`${date}-add`} className="bg-gray-50/60">
+                      <tr key={`${date}-add`} className="bg-white/40">
                         <td className="py-2 pr-3"></td>
                         <td className="py-2 pr-3" colSpan={3}>
                           <form action={saveSugo} className="flex flex-wrap items-center gap-2">

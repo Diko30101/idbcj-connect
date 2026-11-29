@@ -41,7 +41,7 @@ export default async function InboxTrashPage({
         {list.length === 0 ? (
           <Empty>Walang laman ang basurahan.</Empty>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-white/50">
             {list.map((d) => {
               const l = d.letters;
               if (!l) return null;

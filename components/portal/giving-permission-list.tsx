@@ -38,7 +38,7 @@ export function GivingPermissionList({
   };
 
   return (
-    <div className="divide-y divide-gray-100">
+    <div className="divide-y divide-white/50">
       {permissions.map((p) => {
         const state = permissionState(p, today);
         return (

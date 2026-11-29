@@ -100,7 +100,7 @@ function SidebarLink({
       aria-current={active ? "page" : undefined}
       className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
         active
-          ? "bg-[#d8f5e7] font-semibold text-[#083e31]"
+          ? "bg-white/85 font-semibold text-[#083e31] shadow-sm"
           : "font-medium text-[#dceae4]/90 hover:bg-white/10 hover:text-white"
       }`}
     >
@@ -150,7 +150,7 @@ function SidebarGroup({
       <div
         className={`flex items-center rounded-lg transition ${
           sectionActive && !open
-            ? "bg-[#d8f5e7] font-semibold text-[#083e31]"
+            ? "bg-white/85 font-semibold text-[#083e31] shadow-sm"
             : "font-medium text-[#dceae4]/90 hover:bg-white/10 hover:text-white"
         }`}
       >
@@ -195,7 +195,7 @@ function SidebarGroup({
                   aria-current={active ? "page" : undefined}
                   className={`block rounded-md px-3 py-2 text-[13px] transition ${
                     active
-                      ? "bg-[#d8f5e7] font-semibold text-[#083e31]"
+                      ? "bg-white/85 font-semibold text-[#083e31] shadow-sm"
                       : "text-[#dceae4]/80 hover:bg-white/10 hover:text-white"
                   }`}
                 >
@@ -263,13 +263,13 @@ function SidebarShell({
   }, [drawerOpen]);
 
   return (
-    <div className="min-h-screen bg-slate-50 lg:pl-64">
+    <div className="min-h-screen portal-bg lg:pl-64">
       {/* Top bar — laging makikita (mobile at desktop). Sa mobile: hamburger + app title sa
           kaliwa. Sa kanan: Help at Notification bell (tingnan ang layout.tsx -- inalis na
           ang "Help" sa sidebar list at inilipat dito) -- MALIBAN sa Home page (/portal),
           dahil doon ay mayroon nang sariling Help icon at Notification bell ang "Welcome"
           banner (tabi ng Active badge) -- iiwasan ang duplicate. */}
-      <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-gray-200 bg-white px-4 lg:px-8">
+      <header className="glass-topbar sticky top-0 z-30 flex h-16 items-center gap-3 px-4 lg:px-8">
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
@@ -307,7 +307,7 @@ function SidebarShell({
       {/* Sidebar — fixed sa desktop, slide-out drawer sa mobile */}
       <aside
         aria-label="Pangunahing menu"
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-[#075f47] text-[#dceae4] shadow-2xl transition-transform duration-200 lg:translate-x-0 lg:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col glass-sidebar text-[#dceae4] shadow-2xl transition-transform duration-200 lg:translate-x-0 lg:shadow-none ${
           drawerOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
