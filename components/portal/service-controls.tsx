@@ -59,7 +59,7 @@ export function ServiceControls({
       ) : (
         <form action={deleteService} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="id" value={service.id} />
-          <span className="text-xs font-medium text-red-700">
+          <span className="text-xs font-medium text-red-700 dark:text-red-300">
             Buburahin din ang lahat ng naitalang attendance dito. Sigurado ka ba?
           </span>
           <button type="submit" className={btnDangerCls}>

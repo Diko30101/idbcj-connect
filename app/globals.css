@@ -145,10 +145,13 @@
     background-attachment: fixed;
   }
   .dark .portal-bg {
+    /* Rod (Nov 29): "Dapat malinaw kahit naka dark mode" -- maliwanag na
+       emerald, hindi halos itim; kitang-kita ang glass laban dito. */
     background:
-      radial-gradient(60rem 30rem at 85% -10%, rgb(16 185 129 / 0.18), transparent 60%),
-      radial-gradient(48rem 26rem at -10% 18%, rgb(237 161 0 / 0.12), transparent 55%),
-      linear-gradient(180deg, #06110d 0%, #08231a 55%, #06110d 100%);
+      radial-gradient(60rem 30rem at 85% -10%, rgb(16 185 129 / 0.38), transparent 60%),
+      radial-gradient(48rem 26rem at -10% 18%, rgb(237 161 0 / 0.30), transparent 55%),
+      radial-gradient(42rem 30rem at 50% 110%, rgb(7 95 71 / 0.45), transparent 60%),
+      linear-gradient(180deg, #0d3b2c 0%, #0a2e23 45%, #0d3b2c 100%);
     background-attachment: fixed;
   }
 
@@ -164,11 +167,11 @@
     -webkit-backdrop-filter: blur(18px) saturate(1.35);
   }
   .dark .glass-panel {
-    border-color: rgb(255 255 255 / 0.14);
-    background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.05));
+    border-color: rgb(255 255 255 / 0.28);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.10));
     box-shadow:
-      0 10px 30px rgb(0 0 0 / 0.35),
-      inset 0 1px 0 rgb(255 255 255 / 0.08);
+      0 10px 30px rgb(0 0 0 / 0.45),
+      inset 0 1px 0 rgb(255 255 255 / 0.18);
   }
 
   /* Subtle lift for clickable glass cards (stat cards, ministry cards). */
@@ -190,8 +193,8 @@
     -webkit-backdrop-filter: blur(18px) saturate(1.35);
   }
   .dark .glass-topbar {
-    border-bottom-color: rgb(255 255 255 / 0.12);
-    background: rgb(6 17 13 / 0.75);
+    border-bottom-color: rgb(255 255 255 / 0.18);
+    background: rgb(10 46 35 / 0.82);
   }
 
   /* Frosted emerald sidebar — keeps the portal's emerald identity. */
@@ -216,3 +219,22 @@
     .glass-panel-hover:hover { transform: none; }
   }
 }
+
+/* ---- Dark mode: SUHAY lesson content ----
+   Ang .suhay-content ay may nakabaon na madidilim na kulay para sa light
+   mode; sa dark mode ay kailangan ng maliwanag na bersyon -- kung hindi,
+   madilim na text sa madilim na glass (hindi mabasa). */
+.dark .suhay-content { color: #e2e8f0; }
+.dark .suhay-content h1,
+.dark .suhay-content h2,
+.dark .suhay-content h3,
+.dark .suhay-content h4 { color: #d1fae5; }
+.dark .suhay-content h2 { border-bottom-color: #134e4a; }
+.dark .suhay-content blockquote {
+  border-left-color: #eda100;
+  background: rgb(237 161 0 / 0.12);
+}
+.dark .suhay-content th,
+.dark .suhay-content td { border-color: rgb(255 255 255 / 0.15); }
+.dark .suhay-content th { background: rgb(255 255 255 / 0.10); }
+.dark .suhay-content a { color: #6ee7b7; }

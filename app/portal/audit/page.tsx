@@ -26,7 +26,7 @@ export default async function AuditPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-gray-400">
+              <thead className="text-xs uppercase tracking-wide text-gray-400 dark:text-slate-300">
                 <tr>
                   <th className="py-2 pr-3">Kailan</th>
                   <th className="py-2 pr-3">Sino</th>
@@ -37,12 +37,12 @@ export default async function AuditPage() {
               <tbody className="divide-y divide-white/50">
                 {rows.map((r) => (
                   <tr key={r.id}>
-                    <td className="whitespace-nowrap py-2 pr-3 text-gray-500">
+                    <td className="whitespace-nowrap py-2 pr-3 text-gray-500 dark:text-slate-300">
                       {new Date(r.at).toLocaleString("en-US", { timeZone: "Asia/Manila", dateStyle: "medium", timeStyle: "short" })}
                     </td>
                     <td className="py-2 pr-3">{r.actor ? nameOf.get(r.actor) ?? r.actor : "System / Supabase"}</td>
                     <td className="py-2 pr-3">{nameOf.get(r.record_id) ?? r.record_id}</td>
-                    <td className="py-2 text-gray-600">
+                    <td className="py-2 text-gray-600 dark:text-slate-300">
                       {(r.detail?.fields ?? []).join(", ")}
                       {r.detail?.role && ` (role: ${r.detail.role[0]} → ${r.detail.role[1]})`}
                       {r.detail?.status && ` (status: ${r.detail.status[0]} → ${r.detail.status[1]})`}
@@ -53,7 +53,7 @@ export default async function AuditPage() {
             </table>
           </div>
         )}
-        <p className="mt-3 text-xs text-gray-400">Oras sa Pilipinas.</p>
+        <p className="mt-3 text-xs text-gray-400 dark:text-slate-300">Oras sa Pilipinas.</p>
       </Panel>
     </>
   );

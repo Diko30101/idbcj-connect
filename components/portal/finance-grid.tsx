@@ -55,7 +55,7 @@ export function FinanceGrid({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse text-sm">
           <thead>
-            <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
               <th className="py-2 pr-3">Lokal</th>
               {categories.map((c) => (
                 <th key={c} className="py-2 pr-3">
@@ -68,7 +68,7 @@ export function FinanceGrid({
           <tbody>
             {localities.map((l) => (
               <tr key={l} className="border-b border-white/50">
-                <td className="py-2 pr-3 font-medium text-gray-800">{localityLabel[l]}</td>
+                <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">{localityLabel[l]}</td>
                 {categories.map((c) => (
                   <td key={c} className="py-2 pr-3">
                     <input
@@ -83,10 +83,10 @@ export function FinanceGrid({
                     />
                   </td>
                 ))}
-                <td className="py-2 pr-3 font-semibold text-gray-700">{fmtPeso(localityTotal(l))}</td>
+                <td className="py-2 pr-3 font-semibold text-gray-700 dark:text-slate-200">{fmtPeso(localityTotal(l))}</td>
               </tr>
             ))}
-            <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
+            <tr className="border-t-2 border-gray-300 font-semibold text-gray-900 dark:text-slate-50">
               <td className="py-2 pr-3">Total</td>
               {categories.map((c) => (
                 <td key={c} className="py-2 pr-3">
@@ -103,7 +103,7 @@ export function FinanceGrid({
           I-save
         </button>
         {lastUpdated && (
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-gray-400 dark:text-slate-300">
             Huling na-save ni {lastUpdated.by} · {new Date(lastUpdated.at).toLocaleString("en-PH", { timeZone: "Asia/Manila" })}
           </span>
         )}

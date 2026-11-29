@@ -158,11 +158,11 @@ export function AttendanceRecordForm({  localId,
       {/* Roster checklist */}
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0 flex-1 basis-64">
-          <label htmlFor="roster-search" className="mb-1.5 block text-sm font-medium text-gray-700">
+          <label htmlFor="roster-search" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-200">
             Hanapin sa roster ng {localName}
           </label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-300" aria-hidden />
             <input
               id="roster-search"
               type="search"
@@ -180,7 +180,7 @@ export function AttendanceRecordForm({  localId,
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Burahin ang hinahanap"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-gray-700"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 dark:text-slate-300 hover:text-gray-700 dark:hover:text-slate-200"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -190,9 +190,9 @@ export function AttendanceRecordForm({  localId,
       </div>
 
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-gray-600" aria-live="polite">
+        <p className="text-sm text-gray-600 dark:text-slate-300" aria-live="polite">
           Naka-tsek: <strong>{checked.size}</strong> sa {members.length} na kaanib ng roster
-          {searching && <span className="text-gray-400"> · {shownIds.length} ang lumabas sa filter</span>}
+          {searching && <span className="text-gray-400 dark:text-slate-300"> · {shownIds.length} ang lumabas sa filter</span>}
         </p>
         <div className="flex gap-2">
           <button type="button" onClick={() => setShown(true)} disabled={shownIds.length === 0} className={`${btnGhostCls} disabled:opacity-50`}>
@@ -205,7 +205,7 @@ export function AttendanceRecordForm({  localId,
       </div>
 
       {members.length === 0 ? (
-        <p className="py-6 text-center text-sm text-gray-500">Walang aktibong kaanib sa roster ng local na ito.</p>
+        <p className="py-6 text-center text-sm text-gray-500 dark:text-slate-300">Walang aktibong kaanib sa roster ng local na ito.</p>
       ) : (
         <ul className="mb-6 grid max-h-72 gap-x-6 overflow-y-auto sm:grid-cols-2">
           {members.map((m) => {
@@ -222,7 +222,7 @@ export function AttendanceRecordForm({  localId,
                     onChange={(e) => toggle(m.id, e.target.checked)}
                     className="h-5 w-5 accent-emerald-700"
                   />
-                  <span className="text-sm font-medium text-gray-900">{m.full_name || "(walang pangalan)"}</span>
+                  <span className="text-sm font-medium text-gray-900 dark:text-slate-50">{m.full_name || "(walang pangalan)"}</span>
                 </label>
               </li>
             );
@@ -265,7 +265,7 @@ export function AttendanceRecordForm({  localId,
                   type="button"
                   onClick={() => setVisitors((list) => list.filter((x) => x !== v))}
                   aria-label={`Alisin si ${v}`}
-                  className="rounded-full p-0.5 text-amber-500 hover:bg-amber-100 hover:text-amber-800"
+                  className="rounded-full p-0.5 text-amber-500 hover:bg-amber-100 hover:text-amber-800 dark:hover:text-amber-300"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -313,17 +313,17 @@ export function AttendanceRecordForm({  localId,
                 aria-label="Hanapin ang pangalan sa roster"
               />
               {(otherSearching || otherResults.length > 0) && (
-                <div className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-lg border border-white/60 bg-white/85 shadow-lg backdrop-blur-xl">
-                  {otherSearching && <div className="px-3 py-2 text-sm text-gray-400">Hinahanap…</div>}
+                <div className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto rounded-lg border border-white/60 bg-white/85 shadow-lg backdrop-blur-xl dark:border-white/25 dark:bg-[#0c3527]/95">
+                  {otherSearching && <div className="px-3 py-2 text-sm text-gray-400 dark:text-slate-300">Hinahanap…</div>}
                   {!otherSearching && otherResults.length === 0 && (
-                    <div className="px-3 py-2 text-sm text-gray-400">Walang nahanap sa roster ng local na ito.</div>
+                    <div className="px-3 py-2 text-sm text-gray-400 dark:text-slate-300">Walang nahanap sa roster ng local na ito.</div>
                   )}
                   {otherResults.map((r) => (
                     <button
                       key={r.id}
                       type="button"
                       onClick={() => pickOtherLocal(r)}
-                      className="block w-full px-3 py-2 text-left text-sm text-gray-800 hover:bg-emerald-50"
+                      className="block w-full px-3 py-2 text-left text-sm text-gray-800 dark:text-slate-100 hover:bg-emerald-50"
                     >
                       {r.full_name}
                     </button>
@@ -332,7 +332,7 @@ export function AttendanceRecordForm({  localId,
               )}
             </div>
           </div>
-          <p className="mt-1.5 text-xs text-gray-400">
+          <p className="mt-1.5 text-xs text-gray-400 dark:text-slate-300">
             Ang pangalan ay dapat mahanap sa roster ng napiling local — tinitiyak nito na nakatala talaga ang dadalong kaanib.
           </p>
         </Field>
@@ -349,7 +349,7 @@ export function AttendanceRecordForm({  localId,
                   type="button"
                   onClick={() => setOtherLocals((list) => list.filter((x) => !(x.memberId === o.memberId && x.homeLocalId === o.homeLocalId)))}
                   aria-label={`Alisin si ${o.name}`}
-                  className="rounded-full p-0.5 text-blue-500 hover:bg-blue-100 hover:text-blue-800"
+                  className="rounded-full p-0.5 text-blue-500 hover:bg-blue-100 hover:text-blue-800 dark:hover:bg-white/15 dark:hover:text-blue-300"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>

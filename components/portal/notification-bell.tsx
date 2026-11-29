@@ -80,7 +80,7 @@ export function NotificationBell({ dark = false }: { dark?: boolean }) {
         className={`relative rounded-full p-2 transition ${
           dark
             ? "text-[#b7d2c4] hover:bg-white/10 hover:text-white"
-            : "text-gray-500 hover:bg-emerald-50 hover:text-emerald-700"
+            : "text-gray-500 dark:text-slate-300 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:text-emerald-300"
         }`}
       >
         <Bell className="h-5 w-5" />
@@ -92,34 +92,34 @@ export function NotificationBell({ dark = false }: { dark?: boolean }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-lg border border-white/60 bg-white/85 text-left shadow-lg backdrop-blur-xl">
-          <p className="border-b border-white/50 px-4 py-2.5 text-sm font-semibold text-gray-800">Mga Abiso</p>
+        <div className="absolute right-0 top-full z-50 mt-2 w-80 max-w-[90vw] overflow-hidden rounded-lg border border-white/60 bg-white/85 text-left shadow-lg backdrop-blur-xl dark:border-white/25 dark:bg-[#0c3527]/95">
+          <p className="border-b border-white/50 px-4 py-2.5 text-sm font-semibold text-gray-800 dark:text-slate-100">Mga Abiso</p>
           <Link
             href="/portal/inbox"
             onClick={closePanel}
-            className="flex items-center justify-between border-b border-white/50 px-4 py-3 text-sm hover:bg-white/60"
+            className="flex items-center justify-between border-b border-white/50 px-4 py-3 text-sm hover:bg-white/60 dark:hover:bg-white/10"
           >
-            <span className="font-medium text-gray-800">Inbox</span>
+            <span className="font-medium text-gray-800 dark:text-slate-100">Inbox</span>
             {unreadInbox > 0 ? (
               <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">{unreadInbox} bago</span>
             ) : (
-              <span className="text-xs text-gray-400">Wala pang bago</span>
+              <span className="text-xs text-gray-400 dark:text-slate-300">Wala pang bago</span>
             )}
           </Link>
           <div className="max-h-80 overflow-y-auto">
             {items.length === 0 ? (
-              <p className="px-4 py-6 text-center text-sm text-gray-400">Walang bagong anunsyo/iskedyul.</p>
+              <p className="px-4 py-6 text-center text-sm text-gray-400 dark:text-slate-300">Walang bagong anunsyo/iskedyul.</p>
             ) : (
               items.map((it) => (
                 <Link
                   key={it.id}
                   href={it.href}
                   onClick={closePanel}
-                  className="block border-b border-white/40 px-4 py-3 text-sm last:border-0 hover:bg-white/60"
+                  className="block border-b border-white/40 px-4 py-3 text-sm last:border-0 hover:bg-white/60 dark:hover:bg-white/10"
                 >
-                  <p className="font-medium text-gray-800">{it.title}</p>
-                  <p className="mt-0.5 text-xs text-gray-500">{it.subtitle}</p>
-                  <p className="mt-0.5 text-[11px] text-gray-400">{fmtShortDate(it.date)}</p>
+                  <p className="font-medium text-gray-800 dark:text-slate-100">{it.title}</p>
+                  <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-300">{it.subtitle}</p>
+                  <p className="mt-0.5 text-[11px] text-gray-400 dark:text-slate-300">{fmtShortDate(it.date)}</p>
                 </Link>
               ))
             )}

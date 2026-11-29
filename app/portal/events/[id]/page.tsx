@@ -64,7 +64,7 @@ export default async function EventEditPage({
               <Field label="Link (opsyonal)">
                 <input name="link" type="url" defaultValue={event.link ?? ""} className={inputCls} />
               </Field>
-              <label className="flex items-center gap-2 text-sm text-gray-700">
+              <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                 <input type="checkbox" name="published" defaultChecked={event.published} className="h-4 w-4 accent-emerald-700" />
                 I-publish agad
               </label>
@@ -75,7 +75,7 @@ export default async function EventEditPage({
 
         <div className="space-y-4">
           <Panel title="Katayuan">
-            <p className="mb-3 text-sm text-gray-600">
+            <p className="mb-3 text-sm text-gray-600 dark:text-slate-300">
               {event.published ? "Nakikita na ito ng publiko sa /events." : "Draft pa lang — hindi ito makikita sa /events."}
             </p>
             <form action={toggleEvent}>

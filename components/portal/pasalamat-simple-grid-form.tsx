@@ -94,7 +94,7 @@ export function PasalamatSimpleGridForm({
                 </td>
                 <td className={`${td} w-16 text-center`}>
                   {rowKeys.length > 1 && (
-                    <button type="button" onClick={() => removeRow(key)} className="text-xs font-medium text-red-600 hover:underline">
+                    <button type="button" onClick={() => removeRow(key)} className="text-xs font-medium text-red-600 dark:text-red-300 hover:underline">
                       Alisin
                     </button>
                   )}
@@ -112,7 +112,7 @@ export function PasalamatSimpleGridForm({
         <button type="submit" className={btnCls}>
           I-save ang mga Draft
         </button>
-        <p className="text-xs text-gray-500">Blangko (walang napiling kaanib) = walang record na gagawin.</p>
+        <p className="text-xs text-gray-500 dark:text-slate-300">Blangko (walang napiling kaanib) = walang record na gagawin.</p>
       </div>
     </form>
   );

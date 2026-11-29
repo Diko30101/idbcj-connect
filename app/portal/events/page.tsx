@@ -41,8 +41,8 @@ export default async function EventsAdminPage({
                   <li key={e.id} className="py-3 first:pt-0 last:pb-0">
                     <Link href={`/portal/events/${e.id}`} className="flex items-start justify-between gap-2 hover:underline">
                       <div>
-                        <h3 className="font-semibold text-gray-900">{e.title}</h3>
-                        <p className="text-xs text-gray-500">
+                        <h3 className="font-semibold text-gray-900 dark:text-slate-50">{e.title}</h3>
+                        <p className="text-xs text-gray-500 dark:text-slate-300">
                           {fmtDate(e.event_date)}
                           {e.event_time ? `, ${e.event_time}` : ""}
                           {e.locality ? ` · ${LOCALITY_LABEL[e.locality]}` : ""}
@@ -89,7 +89,7 @@ export default async function EventsAdminPage({
             <Field label="Link (opsyonal)" hint="Livestream o registration URL">
               <input name="link" type="url" className={inputCls} />
             </Field>
-            <label className="flex items-center gap-2 text-sm text-gray-700">
+            <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
               <input type="checkbox" name="published" className="h-4 w-4 accent-emerald-700" />
               I-publish agad
             </label>

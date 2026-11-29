@@ -116,11 +116,11 @@ export default async function MemberDetail({
                 <input value={ROLE_LABEL[m.role as keyof typeof ROLE_LABEL]} disabled className={inputCls} readOnly />
               </Field>
             )}
-            <div className="grid gap-1 rounded-md bg-white/50 p-3 text-sm text-gray-600 backdrop-blur-sm sm:col-span-2">
+            <div className="grid gap-1 rounded-md bg-white/50 dark:bg-white/10 p-3 text-sm text-gray-600 dark:text-slate-300 backdrop-blur-sm sm:col-span-2">
               <div>Birthday: {fmtDate(m.birthday)}</div>
               <div>Emergency contact: {m.emergency_contact_name || "-"} {m.emergency_contact_phone ? `(${m.emergency_contact_phone})` : ""}</div>
               <div>Consent: {m.consent_at ? `${fmtDate(m.consent_at)} (${m.consent_version})` : "Wala pa"}</div>
-              <div className="text-xs text-gray-400">Ang birthday at emergency contact ay ang member lang ang nag-e-edit.</div>
+              <div className="text-xs text-gray-400 dark:text-slate-300">Ang birthday at emergency contact ay ang member lang ang nag-e-edit.</div>
             </div>
             {!readOnlyAdmin && (
               <div className="sm:col-span-2">
@@ -134,8 +134,8 @@ export default async function MemberDetail({
           <Panel title="Login">
             <dl className="mb-4 space-y-2 text-sm">
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Username</dt>
-                <dd className="font-mono text-gray-800">{m.username ?? "(gumagamit ng email)"}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-300">Username</dt>
+                <dd className="font-mono text-gray-800 dark:text-slate-100">{m.username ?? "(gumagamit ng email)"}</dd>
               </div>
               {m.must_change_password && (
                 <p className="rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">
@@ -155,7 +155,7 @@ export default async function MemberDetail({
                   <li key={x.ministries?.id} className="flex items-center justify-between gap-2">
                     <span>
                       {x.ministries?.name}
-                      {x.is_leader && <span className="ml-2 text-xs text-purple-700">Leader</span>}
+                      {x.is_leader && <span className="ml-2 text-xs text-purple-700 dark:text-purple-300">Leader</span>}
                     </span>
                     <form action={removeFromMinistry}>
                       <input type="hidden" name="profile_id" value={m.id} />
@@ -187,10 +187,10 @@ export default async function MemberDetail({
               <ul className="space-y-1 text-sm">
                 {history.map((a, i) => (
                   <li key={i} className="flex justify-between">
-                    <span className="text-gray-600">
+                    <span className="text-gray-600 dark:text-slate-300">
                       {fmtDate(a.services.service_date)} · {KIND_LABEL[a.services.kind] ?? a.services.kind}
                     </span>
-                    <span className={a.present ? "font-semibold text-emerald-700" : "text-gray-400"}>
+                    <span className={a.present ? "font-semibold text-emerald-700 dark:text-emerald-300" : "text-gray-400 dark:text-slate-300"}>
                       {a.present ? "Dumalo" : "Wala"}
                     </span>
                   </li>
@@ -206,7 +206,7 @@ export default async function MemberDetail({
               disabled={readOnlyAdmin || m.id === me.id}
             />
             {(readOnlyAdmin || m.id === me.id) && (
-              <p className="mt-2 text-xs text-gray-500">Hindi puwedeng burahin ang sariling account o ng admin.</p>
+              <p className="mt-2 text-xs text-gray-500 dark:text-slate-300">Hindi puwedeng burahin ang sariling account o ng admin.</p>
             )}
           </Panel>
         </div>

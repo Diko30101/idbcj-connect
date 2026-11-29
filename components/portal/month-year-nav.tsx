@@ -18,7 +18,7 @@ const TAGALOG_MONTHS = [
 ];
 
 const selectCls =
-  "rounded-md border border-white/70 bg-white/75 px-2.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600";
+  "rounded-md border border-white/70 bg-white/75 px-2.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:focus:border-emerald-400";
 
 // Pagpili ng Buwan at Taon (kapalit ng "Nakaraang buwan / Susunod na buwan"), ginagamit sa Ambagan,
 // Abuluyan, at Tulong sa Klase Ministeryal. Direktang lumilipat sa piniling buwan sa halip na

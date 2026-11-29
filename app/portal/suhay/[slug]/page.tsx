@@ -38,19 +38,19 @@ export default async function SuhayPage({
       <div className="mb-4">
         <Link
           href="/portal/suhay"
-          className="text-sm font-semibold text-emerald-700 hover:underline"
+          className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline"
         >
           ← Bumalik sa SUHAY
         </Link>
       </div>
 
-      <h1 className="mb-4 font-serif text-3xl font-bold leading-tight text-emerald-950">
+      <h1 className="mb-4 font-serif text-3xl font-bold leading-tight text-emerald-950 dark:text-emerald-100">
         {page.title}
       </h1>
 
       {audioUrl && (
         <div className="mb-6 rounded-xl border border-emerald-100 bg-emerald-50 p-4">
-          <div className="mb-2 text-sm font-semibold text-emerald-900">
+          <div className="mb-2 text-sm font-semibold text-emerald-900 dark:text-emerald-100">
             🎧 Pakinggan ang narasyon ng aralin
           </div>
           <audio controls preload="none" src={audioUrl} className="w-full" />

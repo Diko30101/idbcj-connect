@@ -54,7 +54,7 @@ export default async function CourseDetailPage({
               <li key={l.id} className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
                 <Link
                   href={`/portal/courses/${course.id}/lessons/${l.id}`}
-                  className="font-semibold text-gray-900 hover:underline"
+                  className="font-semibold text-gray-900 dark:text-slate-50 hover:underline"
                 >
                   {l.title}
                 </Link>
@@ -107,7 +107,7 @@ export default async function CourseDetailPage({
         ok={ok}
         error={error ?? (completionsError ? "Hindi ma-load ang katayuan ng mga aralin: " + completionsError : undefined)}
       />
-      {!staff && course.description && <p className="mb-6 text-sm text-gray-600">{course.description}</p>}
+      {!staff && course.description && <p className="mb-6 text-sm text-gray-600 dark:text-slate-300">{course.description}</p>}
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className={staff ? "lg:col-span-2 space-y-6" : "lg:col-span-3"}>
@@ -131,7 +131,7 @@ export default async function CourseDetailPage({
         {staff && (
           <div className="space-y-4">
             <Panel title="Katayuan">
-              <p className="mb-3 text-sm text-gray-600">
+              <p className="mb-3 text-sm text-gray-600 dark:text-slate-300">
                 {course.published ? "Handa na ang course na ito." : "Ginagawa pa — hindi pa handa."}
               </p>
               <form action={toggleCourse}>

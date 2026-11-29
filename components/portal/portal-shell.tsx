@@ -34,6 +34,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { NotificationBell } from "./notification-bell";
+import { ThemeSwitcher } from "@/components/theme-switcher";
+import { PortalSearch } from "./portal-search";
 
 export type NavItem = { href: string; label: string; children?: NavItem[]; badge?: number };
 
@@ -98,7 +100,7 @@ function SidebarLink({
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
-      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition ${
+      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition${
         active
           ? "bg-white/85 font-semibold text-[#083e31] shadow-sm"
           : "font-medium text-[#dceae4]/90 hover:bg-white/10 hover:text-white"
@@ -193,7 +195,7 @@ function SidebarGroup({
                   href={child.href}
                   onClick={onNavigate}
                   aria-current={active ? "page" : undefined}
-                  className={`block rounded-md px-3 py-2 text-[13px] transition ${
+                  className={`block rounded-md px-3 py-2 text-[13px] transition${
                     active
                       ? "bg-white/85 font-semibold text-[#083e31] shadow-sm"
                       : "text-[#dceae4]/80 hover:bg-white/10 hover:text-white"
@@ -275,24 +277,28 @@ function SidebarShell({
           onClick={() => setDrawerOpen(true)}
           aria-expanded={drawerOpen}
           aria-label="Buksan ang menu"
-          className="rounded-lg p-2 text-gray-600 transition hover:bg-emerald-50 hover:text-[#075f47] lg:hidden"
+          className="rounded-lg p-2 text-gray-600 dark:text-slate-300 transition hover:bg-emerald-50 hover:text-[#075f47] dark:hover:text-emerald-200 lg:hidden"
         >
           <Menu className="h-6 w-6" aria-hidden="true" />
         </button>
-        <span className="text-base font-bold text-[#075f47] lg:hidden">IDBCJ Connect</span>
-        {pathname !== "/portal" && (
-          <div className="ml-auto flex items-center gap-1">
-            <Link
-              href="/portal/help"
-              aria-label="Help"
-              title="Help"
-              className="rounded-full p-2 text-gray-500 transition hover:bg-emerald-50 hover:text-emerald-700"
-            >
-              <HelpCircle className="h-5 w-5" aria-hidden="true" />
-            </Link>
-            <NotificationBell />
-          </div>
-        )}
+        <span className="text-base font-bold text-[#075f47] dark:text-emerald-200 lg:hidden">IDBCJ Connect</span>
+        <div className="ml-auto flex items-center gap-1">
+          {/* Dark/Light toggle -- tulad ng sa design preview; nakikita sa lahat ng portal page. */}
+          <ThemeSwitcher />
+          {pathname !== "/portal" && (
+            <>
+              <Link
+                href="/portal/help"
+                aria-label="Help"
+                title="Help"
+                className="rounded-full p-2 text-gray-500 dark:text-slate-300 transition hover:bg-emerald-50 hover:text-emerald-700 dark:hover:text-emerald-300"
+              >
+                <HelpCircle className="h-5 w-5" aria-hidden="true" />
+              </Link>
+              <NotificationBell />
+            </>
+          )}
+        </div>
       </header>
 
       {/* Mobile overlay */}
@@ -359,9 +365,76 @@ function SidebarShell({
         </div>
       </aside>
 
-      {/* Content */}
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+      {/* Content -- may search bar sa itaas (tulad ng design preview) at
+          bottom tab bar sa mobile para hindi na kailangang buksan ang drawer. */}
+      <main className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-8 lg:pt-8">
+        <PortalSearch navItems={navItems} />
+        {children}
+      </main>
+
+      <BottomTabBar navItems={navItems} />
     </div>
+  );
+}
+
+// Bottom tab bar (mobile lang, tulad ng design preview): Home, Pananalapi,
+// Miyembro, Ministeryo, Iskedyul -- naka-map sa TUNAY na ruta ng bawat
+// seksyon, at ang tab ay lumalabas lang kung nakikita ito ng user sa sidebar
+// (parehong role/ministry filter -- walang bagong access na binubuksan).
+const TABS: { label: string; hrefs: string[]; Icon: LucideIcon }[] = [
+  { label: "Home", hrefs: ["/portal"], Icon: Home },
+  { label: "Pananalapi", hrefs: ["/portal/finance"], Icon: Wallet },
+  { label: "Miyembro", hrefs: ["/portal/roster", "/portal/members"], Icon: Users },
+  { label: "Ministeryo", hrefs: ["/portal/ministries", "/portal/suhay", "/portal/courses"], Icon: Network },
+  { label: "Iskedyul", hrefs: ["/portal/events", "/portal/sugo", "/portal/pagsamba"], Icon: CalendarDays },
+];
+
+function flattenHrefs(items: NavItem[]): Set<string> {
+  const out = new Set<string>();
+  for (const it of items) {
+    out.add(it.href);
+    if (it.children) for (const h of flattenHrefs(it.children)) out.add(h);
+  }
+  return out;
+}
+
+function BottomTabBar({ navItems }: { navItems: NavItem[] }) {
+  const pathname = usePathname();
+  const visible = flattenHrefs(navItems);
+  const tabs = TABS.map((t) => ({ ...t, href: t.hrefs.find((h) => visible.has(h)) })).filter(
+    (t): t is { label: string; hrefs: string[]; Icon: LucideIcon; href: string } => !!t.href,
+  );
+  if (tabs.length === 0) return null;
+  return (
+    <nav
+      aria-label="Mabilisang menu"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-white/55 bg-white/75 backdrop-blur-[18px] dark:border-white/20 dark:bg-[#0a2e23]/85 lg:hidden"
+    >
+      <ul
+        className="grid px-2 pb-[env(safe-area-inset-bottom)] pt-1.5"
+        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+      >
+        {tabs.map(({ label, href, Icon }) => {
+          const active = isActive(pathname, href);
+          return (
+            <li key={label}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`flex flex-col items-center gap-0.5 rounded-lg px-1 py-1.5 text-[11px] transition ${
+                  active
+                    ? "bg-white/50 font-semibold text-emerald-700 dark:bg-white/10 dark:text-emerald-300"
+                    : "font-medium text-gray-500 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-300"
+                }`}
+              >
+                <Icon className="h-5 w-5" aria-hidden="true" />
+                <span className="truncate">{label}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 

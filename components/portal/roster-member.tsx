@@ -60,11 +60,11 @@ export function RosterStatusPill({ status }: { status: MemberStatus }) {
 }
 
 const moreCls =
-  "rounded-md px-2 py-1 text-xs font-semibold text-gray-500 hover:bg-emerald-50 hover:text-emerald-700";
+  "rounded-md px-2 py-1 text-xs font-semibold text-gray-500 dark:text-slate-300 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:text-emerald-300";
 const morePrimaryCls =
-  "rounded-md px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100";
+  "rounded-md px-2 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100";
 const moreDangerCls =
-  "rounded-md px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50";
+  "rounded-md px-2 py-1 text-xs font-semibold text-red-600 dark:text-red-300 hover:bg-red-50";
 
 function ConfirmButton({ member, path }: { member: RosterMember; path: string }) {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -127,7 +127,7 @@ function InlineForms({
           <input type="hidden" name="path" value={path} />
           <input type="hidden" name="id" value={member.id} />
           <label className="grid gap-1.5">
-            <span className="text-sm font-medium text-gray-700">Pangalan</span>
+            <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Pangalan</span>
             <input
               name="full_name"
               defaultValue={member.full_name}
@@ -137,7 +137,7 @@ function InlineForms({
               className={inputCls}
             />
             {!isAdmin && member.confirmed_at !== null && (
-              <span className="text-xs text-amber-700">
+              <span className="text-xs text-amber-700 dark:text-amber-300">
                 Kung magbabago ang pangalan (hindi lang ang laki ng titik o espasyo), mawawala ang kumpirmasyon at
                 kailangang kumpirmahin muli ng Admin.
               </span>
@@ -154,7 +154,7 @@ function InlineForms({
         </form>
         {isAdmin && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-900/10 pt-3">
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 dark:text-slate-300">
               Doble o maling entry? Tanggalin ito nang permanente — puwede lang kung wala pang naka-link na tala.
             </p>
             <DeleteMemberButton member={member} path={path} />
@@ -169,7 +169,7 @@ function InlineForms({
         <input type="hidden" name="path" value={path} />
         <input type="hidden" name="id" value={member.id} />
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-gray-700">Bagong status</span>
+          <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Bagong status</span>
           <select name="status" defaultValue={member.status} className={inputCls}>
             {MEMBER_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -179,7 +179,7 @@ function InlineForms({
           </select>
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-gray-700">Dahilan (kailangan)</span>
+          <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Dahilan (kailangan)</span>
           <input name="reason" required maxLength={300} autoComplete="off" className={inputCls} />
         </label>
         <div className="flex gap-2">
@@ -238,19 +238,19 @@ export function RosterTableRow({ member, localName, isAdmin, path, index }: Rost
           <div className="flex items-center gap-3">
             <MemberAvatar name={member.full_name} index={index} />
             <div className="min-w-0">
-              <p className="truncate font-semibold text-gray-900">{member.full_name}</p>
+              <p className="truncate font-semibold text-gray-900 dark:text-slate-50">{member.full_name}</p>
               {!confirmed && (
                 <span className="mt-1 inline-block rounded-full border border-gray-200 bg-gray-100 px-2 py-px text-[11px] font-semibold text-gray-500">
                   Hindi pa kumpirmado
                 </span>
               )}
               {member.status_reason && member.status !== "Active" && (
-                <p className="mt-0.5 truncate text-xs text-gray-400">Dahilan: {member.status_reason}</p>
+                <p className="mt-0.5 truncate text-xs text-gray-400 dark:text-slate-300">Dahilan: {member.status_reason}</p>
               )}
             </div>
           </div>
         </td>
-        <td className="whitespace-nowrap px-5 py-3.5 text-gray-600">{localName}</td>
+        <td className="whitespace-nowrap px-5 py-3.5 text-gray-600 dark:text-slate-300">{localName}</td>
         <td className="whitespace-nowrap px-5 py-3.5">
           <RosterStatusPill status={member.status} />
         </td>
@@ -288,8 +288,8 @@ export function RosterMemberCard({ member, localName, isAdmin, path, index }: Ro
         <div className="flex min-w-0 items-center gap-3">
           <MemberAvatar name={member.full_name} index={index} />
           <div className="min-w-0">
-            <p className="truncate font-semibold text-gray-900">{member.full_name}</p>
-            <p className="text-xs text-gray-500">{localName}</p>
+            <p className="truncate font-semibold text-gray-900 dark:text-slate-50">{member.full_name}</p>
+            <p className="text-xs text-gray-500 dark:text-slate-300">{localName}</p>
           </div>
         </div>
         <RosterStatusPill status={member.status} />
@@ -301,7 +301,7 @@ export function RosterMemberCard({ member, localName, isAdmin, path, index }: Ro
           </span>
         )}
         {member.status_reason && member.status !== "Active" && (
-          <span className="text-xs text-gray-400">Dahilan: {member.status_reason}</span>
+          <span className="text-xs text-gray-400 dark:text-slate-300">Dahilan: {member.status_reason}</span>
         )}
       </div>
       <div className="mt-2 pl-12">

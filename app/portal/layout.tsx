@@ -11,7 +11,7 @@ export default async function PortalLayout({ children }: { children: React.React
 
   const signOut = (
     <form action="/auth/sign-out" method="post">
-      <button className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-600 hover:bg-red-50 hover:text-red-600">
+      <button className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-slate-300 hover:bg-red-50 hover:text-red-600 dark:hover:text-red-300">
         Sign Out
       </button>
     </form>
@@ -21,8 +21,8 @@ export default async function PortalLayout({ children }: { children: React.React
     return (
       <div className="min-h-screen portal-bg flex items-center justify-center p-6">
         <div className="max-w-md glass-panel p-8 text-center space-y-4">
-          <h1 className="text-xl font-bold text-gray-900">Inactive ang account na ito</h1>
-          <p className="text-sm text-gray-600">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-slate-50">Inactive ang account na ito</h1>
+          <p className="text-sm text-gray-600 dark:text-slate-300">
             Makipag-ugnayan sa secretary o sa Presiding Minister kung sa palagay mo ay may pagkakamali.
           </p>
           {signOut}

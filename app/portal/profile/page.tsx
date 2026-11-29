@@ -53,8 +53,8 @@ export default async function ProfilePage({
           <Panel title="Account">
             <dl className="space-y-3 text-sm">
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Email</dt>
-                <dd className="break-all text-gray-800">{p.email}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-300">Email</dt>
+                <dd className="break-all text-gray-800 dark:text-slate-100">{p.email}</dd>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <NotificationBell />
@@ -62,26 +62,26 @@ export default async function ProfilePage({
                 <StatusBadge status={p.status} />
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Ministries</dt>
-                <dd className="text-gray-800">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-300">Ministries</dt>
+                <dd className="text-gray-800 dark:text-slate-100">
                   {(mine ?? []).length
                     ? (mine as any[]).map((m) => m.ministries?.name).join(", ")
                     : "Wala pa"}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Baptism</dt>
-                <dd className="text-gray-800">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-300">Baptism</dt>
+                <dd className="text-gray-800 dark:text-slate-100">
                   {p.baptism_status ?? "-"}
                   {p.baptism_date ? ` (${fmtDate(p.baptism_date)})` : ""}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400">Member since</dt>
-                <dd className="text-gray-800">{fmtDate(p.member_since)}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-300">Member since</dt>
+                <dd className="text-gray-800 dark:text-slate-100">{fmtDate(p.member_since)}</dd>
               </div>
             </dl>
-            <p className="mt-4 text-xs text-gray-400">
+            <p className="mt-4 text-xs text-gray-400 dark:text-slate-300">
               Ang status, binyag, at ministry ay inaayos ng secretary o ng Presiding Minister.
             </p>
             <Link href="/change-password" className={btnGhostCls + " mt-4 inline-block"}>
@@ -90,7 +90,7 @@ export default async function ProfilePage({
           </Panel>
 
           <Panel title="Privacy">
-            <p className="text-xs text-gray-600">
+            <p className="text-xs text-gray-600 dark:text-slate-300">
               Pumayag ka sa Privacy Notice noong {fmtDate(p.consent_at)} ({p.consent_version}). Para humiling
               na itama o alisin ang iyong data: {DPO_CONTACT}.
             </p>

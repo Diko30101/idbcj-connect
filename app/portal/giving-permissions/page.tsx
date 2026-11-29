@@ -55,7 +55,7 @@ export default async function GivingPermissionsPage({
           <Panel title="Magbigay ng pahintulot">
             <form action={grantPermission} className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1.5 sm:col-span-2">
-                <span className="text-sm font-medium text-gray-700">Kaanib na Inactive</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Kaanib na Inactive</span>
                 <select name="member_id" required defaultValue="" className={inputCls}>
                   <option value="" disabled>
                     {inactive.length === 0 ? "Walang kaanib na Inactive" : "Pumili ng kaanib…"}
@@ -68,11 +68,11 @@ export default async function GivingPermissionsPage({
                 </select>
               </label>
               <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-gray-700">Valid hanggang</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Valid hanggang</span>
                 <input type="date" name="valid_until" min={today} required autoComplete="off" className={inputCls} />
               </label>
               <label className="grid gap-1.5 sm:col-span-2">
-                <span className="text-sm font-medium text-gray-700">Tala ng konsultasyon (kailangan)</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Tala ng konsultasyon (kailangan)</span>
                 <textarea name="consultation_note" required maxLength={PERMISSION_NOTE_MAX} rows={3} className={inputCls} />
               </label>
               <div className="sm:col-span-2">
@@ -81,7 +81,7 @@ export default async function GivingPermissionsPage({
                 </button>
               </div>
             </form>
-            <p className="mt-3 text-xs text-gray-500">
+            <p className="mt-3 text-xs text-gray-500 dark:text-slate-300">
               Ang pagpapalawig ay bagong pahintulot (nananatili ang luma). Ang pahintulot ay hindi nagpapabago ng status ng kaanib.
             </p>
           </Panel>

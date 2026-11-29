@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 
 const selectCls =
-  "rounded-md border border-white/70 bg-white/75 px-2.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600";
+  "rounded-md border border-white/70 bg-white/75 px-2.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:focus:border-emerald-400";
 
 // Taon lang ang pinipili -- ginagamit ng Taunang Pasalamat (araw-araw ay Enero 1) at Anniversary
 // Pasalamat (Disyembre 1), dahil pangkalahatan ang mga ito at may eksaktong petsa bawat taon
@@ -40,7 +40,7 @@ export function PasalamatYearNav({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-medium text-gray-600">{fixedLabel} ·</span>
+      <span className="text-sm font-medium text-gray-600 dark:text-slate-300">{fixedLabel} ·</span>
       <select aria-label="Taon" value={year} onChange={(e) => go(Number(e.target.value))} className={selectCls}>
         {years.map((yy) => (
           <option key={yy} value={yy}>

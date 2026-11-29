@@ -47,7 +47,7 @@ export function MinistryControls({ ministry, protectedMinistry = false }: { mini
       ) : (
         <form action={deleteMinistry} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="id" value={ministry.id} />
-          <span className="text-xs font-medium text-red-700">
+          <span className="text-xs font-medium text-red-700 dark:text-red-300">
             Buburahin din ang mga miyembro, iskedyul, at anunsyo nitong ministry. Sigurado ka ba?
           </span>
           <button type="submit" className={btnDangerCls}>

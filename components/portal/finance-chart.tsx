@@ -57,7 +57,7 @@ export function FinanceChart({ year, months, categories, categoryLabel, values }
       {/* Legend: kulay ay palaging kasama ng text label, hindi lang kulay */}
       <div className="mb-3 flex flex-wrap gap-x-5 gap-y-1.5">
         {categories.map((c, i) => (
-          <span key={c} className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600">
+          <span key={c} className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-600 dark:text-slate-300">
             <span
               className="inline-block h-2.5 w-2.5 rounded-sm"
               style={{ backgroundColor: SERIES_COLORS[i % 4] }}
@@ -69,7 +69,7 @@ export function FinanceChart({ year, months, categories, categoryLabel, values }
       </div>
 
       {!hasAnyData ? (
-        <p className="py-8 text-center text-sm text-gray-500">Wala pang data na ipapakita sa graph para sa {year}.</p>
+        <p className="py-8 text-center text-sm text-gray-500 dark:text-slate-300">Wala pang data na ipapakita sa graph para sa {year}.</p>
       ) : (
         <div className="relative overflow-x-auto">
           <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Buwanang koleksyon, ${year}`} className="w-full min-w-[640px]">
@@ -137,19 +137,19 @@ export function FinanceChart({ year, months, categories, categoryLabel, values }
 
           {hover && (
             <div
-              className="pointer-events-none absolute z-10 min-w-[160px] -translate-x-1/2 -translate-y-full rounded-lg border border-white/60 bg-white/90 px-3 py-2 text-xs shadow-lg backdrop-blur-xl"
+              className="pointer-events-none absolute z-10 min-w-[160px] -translate-x-1/2 -translate-y-full rounded-lg border border-white/60 bg-white/90 px-3 py-2 text-xs shadow-lg backdrop-blur-xl dark:border-white/25 dark:bg-[#0c3527]/95"
               style={{
                 left: `${(hover.x / W) * 100}%`,
                 top: `${(Math.max(hover.y - 10, padT) / H) * 100}%`,
               }}
             >
-              <div className="mb-1 font-semibold text-gray-900">{monthLabel(`${year}-${hover.mm}`)}</div>
+              <div className="mb-1 font-semibold text-gray-900 dark:text-slate-50">{monthLabel(`${year}-${hover.mm}`)}</div>
               <div className="space-y-0.5">
                 {categories.map((c, ci) => {
                   const v = values[`${hover.mm}_${c}`] ?? 0;
                   if (v === 0) return null;
                   return (
-                    <div key={c} className="flex items-center justify-between gap-3 text-gray-600">
+                    <div key={c} className="flex items-center justify-between gap-3 text-gray-600 dark:text-slate-300">
                       <span className="inline-flex items-center gap-1.5">
                         <span
                           className="inline-block h-2 w-2 rounded-sm"
@@ -157,11 +157,11 @@ export function FinanceChart({ year, months, categories, categoryLabel, values }
                         />
                         {categoryLabel[c]}
                       </span>
-                      <span className="font-medium text-gray-800">{fmtPeso(v)}</span>
+                      <span className="font-medium text-gray-800 dark:text-slate-100">{fmtPeso(v)}</span>
                     </div>
                   );
                 })}
-                <div className="mt-1 flex items-center justify-between gap-3 border-t border-white/50 pt-1 font-semibold text-gray-900">
+                <div className="mt-1 flex items-center justify-between gap-3 border-t border-white/50 pt-1 font-semibold text-gray-900 dark:text-slate-50">
                   <span>Total</span>
                   <span>{fmtPeso(monthTotal(hover.mm))}</span>
                 </div>

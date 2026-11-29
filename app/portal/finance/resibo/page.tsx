@@ -46,8 +46,8 @@ export default async function ResiboPage({
 
   const th = "border border-gray-400 bg-emerald-700 px-2 py-1.5 text-left font-semibold text-white";
   const thRight = "border border-gray-400 bg-emerald-700 px-2 py-1.5 text-right font-semibold text-white";
-  const td = "border border-gray-400 px-2 py-1.5 text-gray-800";
-  const tdRight = "border border-gray-400 px-2 py-1.5 text-right tabular-nums text-gray-800";
+  const td = "border border-gray-400 px-2 py-1.5 text-gray-800 dark:text-slate-100";
+  const tdRight = "border border-gray-400 px-2 py-1.5 text-right tabular-nums text-gray-800 dark:text-slate-100";
   const totalTd = "border border-gray-400 bg-emerald-100 px-2 py-1.5 font-bold text-emerald-950 [print-color-adjust:exact]";
   const totalTdRight = "border border-gray-400 bg-emerald-100 px-2 py-1.5 text-right font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]";
 
@@ -103,10 +103,10 @@ export default async function ResiboPage({
             <Link
               key={l.id}
               href={pagePath(buwan, l.id)}
-              className={`rounded-full border px-3 py-1 text-sm font-medium ${
+              className={`rounded-full border px-3 py-1 text-sm font-medium${
                 l.id === selected.id
                   ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm"
-                  : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90"
+                  : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
               }`}
             >
               {l.name}
@@ -125,9 +125,9 @@ export default async function ResiboPage({
           ) : (
             <div className="space-y-8">
               <section>
-                <h3 className="font-semibold text-gray-900">Abuluyan <span className="text-xs font-normal text-gray-500">· lingguhang pinagsamang handog</span></h3>
+                <h3 className="font-semibold text-gray-900 dark:text-slate-50">Abuluyan <span className="text-xs font-normal text-gray-500 dark:text-slate-300">· lingguhang pinagsamang handog</span></h3>
                 {summary.abuluyan.length === 0 ? (
-                  <p className="mt-2 text-sm text-gray-500">(walang naipadalang Abuluyan)</p>
+                  <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Abuluyan)</p>
                 ) : (
                   <table className="mt-2 w-full border-collapse text-sm">
                     <thead>
@@ -153,11 +153,11 @@ export default async function ResiboPage({
               </section>
 
               <section>
-                <h3 className="font-semibold text-gray-900">
-                  Ambagan <span className="text-xs font-normal text-gray-500">· Pangalan bawat linggo (I–V)</span>
+                <h3 className="font-semibold text-gray-900 dark:text-slate-50">
+                  Ambagan <span className="text-xs font-normal text-gray-500 dark:text-slate-300">· Pangalan bawat linggo (I–V)</span>
                 </h3>
                 {ambaganGrid.length === 0 ? (
-                  <p className="mt-2 text-sm text-gray-500">(walang naipadalang Ambagan)</p>
+                  <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Ambagan)</p>
                 ) : (
                   <table className="mt-2 w-full border-collapse text-sm">
                     <thead>
@@ -199,9 +199,9 @@ export default async function ResiboPage({
               </section>
 
               <section>
-                <h3 className="font-semibold text-gray-900">Tulong sa Aral</h3>
+                <h3 className="font-semibold text-gray-900 dark:text-slate-50">Tulong sa Aral</h3>
                 {aralRows.length === 0 ? (
-                  <p className="mt-2 text-sm text-gray-500">(walang naipadalang Tulong sa Aral)</p>
+                  <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Tulong sa Aral)</p>
                 ) : (
                   <table className="mt-2 w-full border-collapse text-sm">
                     <thead>
@@ -227,9 +227,9 @@ export default async function ResiboPage({
               </section>
 
               <section>
-                <h3 className="font-semibold text-gray-900">Pasalamat</h3>
+                <h3 className="font-semibold text-gray-900 dark:text-slate-50">Pasalamat</h3>
                 {summary.pasalamat.length === 0 ? (
-                  <p className="mt-2 text-sm text-gray-500">(walang naipadalang Pasalamat)</p>
+                  <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Pasalamat)</p>
                 ) : (
                   <table className="mt-2 w-full border-collapse text-sm">
                     <thead>
@@ -245,7 +245,7 @@ export default async function ResiboPage({
                         <tr key={`${r.memberId}-${i}`}>
                           <td className={td}>
                             {r.memberName}
-                            {r.notes && <span className="block text-xs text-gray-500">{r.notes}</span>}
+                            {r.notes && <span className="block text-xs text-gray-500 dark:text-slate-300">{r.notes}</span>}
                           </td>
                           <td className={td}>{pasalamatTypeLabel(r.type)}</td>
                           <td className={td}>{r.date}</td>
@@ -261,7 +261,7 @@ export default async function ResiboPage({
                 )}
               </section>
 
-              <div className="flex items-center justify-between rounded bg-emerald-200 px-3 py-2.5 text-base font-bold text-emerald-950 [print-color-adjust:exact]">
+              <div className="flex items-center justify-between rounded bg-emerald-200 px-3 py-2.5 text-base font-bold text-emerald-950 dark:text-emerald-100 [print-color-adjust:exact]">
                 <span>Pangkalahatang kabuuan</span>
                 <span className="tabular-nums">{fmtPeso(summary.grandTotal)}</span>
               </div>
@@ -278,7 +278,7 @@ export default async function ResiboPage({
             <button type="submit" className={btnCls}>
               Submit
             </button>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 dark:text-slate-300">
               Isusumite ang resibong ito bilang liham sa Finance Ministry.
             </p>
           </form>

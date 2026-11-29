@@ -67,11 +67,11 @@ export function AbuluyanGridForm({
   }, 0);
 
   const th = "border border-gray-300 bg-gray-100 px-2 py-1.5 text-center text-xs font-semibold uppercase tracking-wide text-gray-600";
-  const td = "border border-gray-200 px-2 py-1 text-sm text-gray-800";
+  const td = "border border-gray-200 px-2 py-1 text-sm text-gray-800 dark:text-slate-100";
   const tdInput = "border border-gray-200 p-0.5";
 
   if (sundays.length === 0) {
-    return <p className="text-sm text-gray-500">Walang Linggo sa buwang napili.</p>;
+    return <p className="text-sm text-gray-500 dark:text-slate-300">Walang Linggo sa buwang napili.</p>;
   }
 
   return (
@@ -80,14 +80,14 @@ export function AbuluyanGridForm({
       <input type="hidden" name="buwan" value={buwan} />
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
 
-      <div className="flex flex-wrap gap-x-8 gap-y-1 rounded-md border border-white/50 bg-white/50 px-3 py-2 text-sm backdrop-blur-sm">
+      <div className="flex flex-wrap gap-x-8 gap-y-1 rounded-md border border-white/50 bg-white/50 dark:bg-white/10 px-3 py-2 text-sm backdrop-blur-sm">
         <div>
-          <span className="font-semibold uppercase tracking-wide text-gray-600">Lokal:</span>{" "}
-          <span className="font-medium text-gray-900">{localName}</span>
+          <span className="font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-300">Lokal:</span>{" "}
+          <span className="font-medium text-gray-900 dark:text-slate-50">{localName}</span>
         </div>
         <div>
-          <span className="font-semibold uppercase tracking-wide text-gray-600">Buwan/Taon:</span>{" "}
-          <span className="font-medium text-gray-900">{monthLabel(buwan)}</span>
+          <span className="font-semibold uppercase tracking-wide text-gray-600 dark:text-slate-300">Buwan/Taon:</span>{" "}
+          <span className="font-medium text-gray-900 dark:text-slate-50">{monthLabel(buwan)}</span>
         </div>
       </div>
 
@@ -113,7 +113,7 @@ export function AbuluyanGridForm({
                   <td className={td}>{fmtSundayLabel(d)}</td>
                   <td className={tdInput}>
                     {locked ? (
-                      <div className="px-1.5 py-1 text-sm text-gray-500">
+                      <div className="px-1.5 py-1 text-sm text-gray-500 dark:text-slate-300">
                         {sugoChoices.find((s) => s.id === e!.sugo_id)?.full_name ?? "—"}
                       </div>
                     ) : (
@@ -129,7 +129,7 @@ export function AbuluyanGridForm({
                   </td>
                   <td className={tdInput}>
                     {locked ? (
-                      <div className="px-1.5 py-1 text-right text-sm tabular-nums text-gray-500" title="Naipadala na — hindi na mababago dito">
+                      <div className="px-1.5 py-1 text-right text-sm tabular-nums text-gray-500 dark:text-slate-300" title="Naipadala na — hindi na mababago dito">
                         {e!.total_amount === null ? "—" : fmtPeso(e!.total_amount)}
                       </div>
                     ) : (
@@ -150,7 +150,7 @@ export function AbuluyanGridForm({
               );
             })}
             <tr>
-              <td className={`${td} bg-white/50 font-semibold`} colSpan={2}>
+              <td className={`${td} bg-white/50 dark:bg-white/10 font-semibold`} colSpan={2}>
                 TOTAL
               </td>
               <td className="border border-gray-200 bg-emerald-100 px-2 py-1 text-right text-sm font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]">
@@ -165,7 +165,7 @@ export function AbuluyanGridForm({
         <button type="submit" className={btnCls}>
           I-save ang mga Draft
         </button>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-gray-500 dark:text-slate-300">
           Blangko = walang record. Ang naka-lock na Linggo (kulay-abo) ay naipadala na — hindi na mababago dito.
         </p>
       </div>

@@ -106,10 +106,10 @@ export default async function MinistryDetail({
                 {((sched.data ?? []) as any[]).map((s) => (
                   <li key={s.id} className="flex items-start justify-between gap-3 py-3">
                     <div>
-                      <div className="font-semibold text-gray-900">
+                      <div className="font-semibold text-gray-900 dark:text-slate-50">
                         {fmtDate(s.service_date)} · {s.title}
                       </div>
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-gray-500 dark:text-slate-300">
                         {s.assigned_to ? `Nakatalaga: ${nameOf.get(s.assigned_to) ?? "miyembro"}` : ""}
                         {s.note ? ` ${s.note}` : ""}
                       </div>
@@ -165,7 +165,7 @@ export default async function MinistryDetail({
                 <Empty>Wala pang kaanib na may hiram o account sa Tulong Financial.</Empty>
               ) : (
                 <>
-                  <p className="mb-4 text-xs text-gray-500">
+                  <p className="mb-4 text-xs text-gray-500 dark:text-slate-300">
                     Awtomatikong kasapi ang bawat kaanib na may hiram o may account. Hindi ito manual
                     na idinaragdag o inaalis.
                   </p>
@@ -173,8 +173,8 @@ export default async function MinistryDetail({
                     {borrowerRows.map((r) => (
                       <li key={r.member_id} className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-medium text-gray-900">{r.full_name || "(walang pangalan)"}</div>
-                          <div className="text-xs text-gray-500">
+                          <div className="font-medium text-gray-900 dark:text-slate-50">{r.full_name || "(walang pangalan)"}</div>
+                          <div className="text-xs text-gray-500 dark:text-slate-300">
                             {[r.local_name, r.username ? `@${r.username}` : null].filter(Boolean).join(" · ") || "—"}
                           </div>
                         </div>
@@ -204,11 +204,11 @@ export default async function MinistryDetail({
                 {rosterRows.map((r) => (
                   <li key={r.profile_id} className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="font-medium text-gray-900">
+                      <div className="font-medium text-gray-900 dark:text-slate-50">
                         {r.full_name || "(walang pangalan)"}
-                        {r.is_leader && <span className="ml-2 text-xs text-purple-700">Leader</span>}
+                        {r.is_leader && <span className="ml-2 text-xs text-purple-700 dark:text-purple-300">Leader</span>}
                       </div>
-                      <div className="text-xs text-gray-500">{r.phone_number || "-"}</div>
+                      <div className="text-xs text-gray-500 dark:text-slate-300">{r.phone_number || "-"}</div>
                     </div>
                     {canManageMembers && (
                       <div className="flex shrink-0 gap-1">
@@ -232,7 +232,7 @@ export default async function MinistryDetail({
               </ul>
             )}
 
-            {!isBorrowerMinistry && staff && !canManageMembers && <p className="mt-4 text-xs text-gray-500">{MSG_PROTECTED_MEMBERS}</p>}
+            {!isBorrowerMinistry && staff && !canManageMembers && <p className="mt-4 text-xs text-gray-500 dark:text-slate-300">{MSG_PROTECTED_MEMBERS}</p>}
             {!isBorrowerMinistry && canManageMembers && candidates.length > 0 && (
               <form action={addMemberToMinistry} className="mt-4 flex gap-2">
                 <input type="hidden" name="ministry_id" value={id} />

@@ -68,15 +68,15 @@ export default async function AnnouncementsPage({
                       ) : (
                         <>
                           <div className="flex items-start justify-between gap-2">
-                            <h3 className="font-semibold text-gray-900">{a.title}</h3>
-                            <span className="shrink-0 text-xs text-gray-400">{fmtDate(a.publish_at)}</span>
+                            <h3 className="font-semibold text-gray-900 dark:text-slate-50">{a.title}</h3>
+                            <span className="shrink-0 text-xs text-gray-400 dark:text-slate-300">{fmtDate(a.publish_at)}</span>
                           </div>
                           <div className="mb-1 flex flex-wrap gap-2 text-xs">
-                            <span className="font-medium text-purple-700">{a.ministries?.name ?? "Para sa lahat"}</span>
+                            <span className="font-medium text-purple-700 dark:text-purple-300">{a.ministries?.name ?? "Para sa lahat"}</span>
                             {!a.published && <span className="rounded bg-amber-50 px-1.5 text-amber-700">Draft</span>}
-                            {a.expires_at && <span className="text-gray-400">hanggang {fmtDate(a.expires_at)}</span>}
+                            {a.expires_at && <span className="text-gray-400 dark:text-slate-300">hanggang {fmtDate(a.expires_at)}</span>}
                           </div>
-                          <p className="whitespace-pre-line text-sm text-gray-600">{a.body}</p>
+                          <p className="whitespace-pre-line text-sm text-gray-600 dark:text-slate-300">{a.body}</p>
                           {manage && (
                             <div className="mt-3 flex gap-2">
                               <Link href={`/portal/announcements?edit=${a.id}`} className={btnGhostCls}>
@@ -123,7 +123,7 @@ export default async function AnnouncementsPage({
               <Field label="Hanggang kailan (opsyonal)">
                 <input type="date" name="expires_at" className={inputCls} />
               </Field>
-              <label className="flex items-center gap-2 text-sm text-gray-700">
+              <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                 <input type="checkbox" name="published" defaultChecked className="h-4 w-4 accent-emerald-700" />
                 I-publish agad
               </label>

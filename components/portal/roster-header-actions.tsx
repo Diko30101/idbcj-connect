@@ -86,15 +86,15 @@ export function RosterHeaderActions({
           action={importMembers}
           className="glass-panel mt-4 w-full p-5"
         >
-          <h3 className="font-semibold text-gray-800">Mag-import ng CSV</h3>
-          <p className="mt-1 text-sm text-gray-500">
+          <h3 className="font-semibold text-gray-800 dark:text-slate-100">Mag-import ng CSV</h3>
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-300">
             Ang file ay dapat may mga column na <code className="rounded bg-gray-100 px-1">full_name</code> at{" "}
             <code className="rounded bg-gray-100 px-1">locale</code> (pangalan ng locale; hindi case-sensitive). Ang mga
             row na may maling pangalan o hindi kilalang locale ay nilalaktawan.{" "}
             <a
               href={TEMPLATE_CSV}
               download="roster-template.csv"
-              className="font-medium text-emerald-700 hover:underline"
+              className="font-medium text-emerald-700 dark:text-emerald-300 hover:underline"
             >
               Kumuha ng template
             </a>
@@ -106,7 +106,7 @@ export function RosterHeaderActions({
               name="file"
               accept=".csv,text/csv"
               required
-              className="text-sm text-gray-600 file:mr-3 file:rounded-md file:border file:border-gray-300 file:bg-white/80 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-white"
+              className="text-sm text-gray-600 dark:text-slate-300 file:mr-3 file:rounded-md file:border file:border-gray-300 file:bg-white/80 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-white"
             />
             <button type="submit" className={btnCls}>
               I-import
@@ -118,11 +118,11 @@ export function RosterHeaderActions({
       {drawerOpen && (
         <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Magdagdag ng kaanib">
           <div className="absolute inset-0 bg-gray-900/45" onClick={() => setDrawerOpen(false)} />
-          <aside className="absolute bottom-0 right-0 top-0 flex w-full max-w-md flex-col bg-white/85 shadow-2xl backdrop-blur-xl">
+          <aside className="absolute bottom-0 right-0 top-0 flex w-full max-w-md flex-col bg-white/85 shadow-2xl backdrop-blur-xl dark:bg-[#0c3527]/95">
             <div className="flex items-start justify-between gap-3 border-b border-white/50 p-5">
               <div>
-                <h2 className="text-lg font-bold text-gray-900">Bagong Kaanib</h2>
-                <p className="mt-0.5 text-xs text-gray-500">Ang may * ay kailangang sagutan.</p>
+                <h2 className="text-lg font-bold text-gray-900 dark:text-slate-50">Bagong Kaanib</h2>
+                <p className="mt-0.5 text-xs text-gray-500 dark:text-slate-300">Ang may * ay kailangang sagutan.</p>
               </div>
               <button
                 type="button"
@@ -138,11 +138,11 @@ export function RosterHeaderActions({
                 <input type="hidden" name="path" value={ROSTER_BASE} />
                 <div className="grid gap-4">
                   <label className="grid gap-1.5">
-                    <span className="text-sm font-medium text-gray-700">Buong pangalan *</span>
+                    <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Buong pangalan *</span>
                     <input name="full_name" required maxLength={200} autoComplete="off" className={inputCls} />
                   </label>
                   <label className="grid gap-1.5">
-                    <span className="text-sm font-medium text-gray-700">Local *</span>
+                    <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Local *</span>
                     <select
                       name="local_id"
                       required
@@ -161,7 +161,7 @@ export function RosterHeaderActions({
                       ))}
                     </select>
                   </label>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-500 dark:text-slate-300">
                     {isAdmin
                       ? "Kumpirmado agad ang idadagdag ng Admin."
                       : "Ang idadagdag mo ay Active pero hindi pa kumpirmado; kailangang kumpirmahin ng Admin bago ito makatanggap ng handog."}

@@ -39,8 +39,8 @@ export function GivingGrid({
 
   const th = "border border-gray-300 bg-gray-100 px-2 py-1.5 text-left text-xs font-semibold uppercase tracking-wide text-gray-600";
   const thRight = "border border-gray-300 bg-gray-100 px-2 py-1.5 text-right text-xs font-semibold uppercase tracking-wide text-gray-600";
-  const td = "border border-gray-200 px-2 py-1 text-sm text-gray-800";
-  const tdRight = "border border-gray-200 px-2 py-1 text-right text-sm tabular-nums text-gray-800";
+  const td = "border border-gray-200 px-2 py-1 text-sm text-gray-800 dark:text-slate-100";
+  const tdRight = "border border-gray-200 px-2 py-1 text-right text-sm tabular-nums text-gray-800 dark:text-slate-100";
 
   return (
     <div className="mb-5 overflow-x-auto rounded-md border border-gray-200">
@@ -79,7 +79,7 @@ export function GivingGrid({
           ))}
         </tbody>
       </table>
-      <p className="border-t border-white/50 bg-white/50 px-2 py-1.5 text-xs text-gray-500">
+      <p className="border-t border-white/50 bg-white/50 dark:bg-white/10 px-2 py-1.5 text-xs text-gray-500 dark:text-slate-300">
         Buod lang ito (draft + naipadala, tulad ng opisyal na form) — tingnan sa ibaba ang detalyadong listahan para sa edit/ipadala/i-void.
       </p>
     </div>

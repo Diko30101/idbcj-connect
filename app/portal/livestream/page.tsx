@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { requirePortalAccess } from "@/lib/portal";
+import { PageHeader } from "@/components/portal/ui";
 import { LivestreamPlayer } from "@/components/livestream-player";
 
 export const revalidate = 60;
@@ -116,42 +117,39 @@ export default async function PortalLivestreamPage() {
 
   return (
     <div className="max-w-5xl mx-auto py-8 px-4">
-      <h1 className="text-3xl font-extrabold text-slate-900">Live Stream</h1>
-      <p className="mt-2 text-slate-600">
-        Mapanood nang live ang ating pagsamba tuwing Linggo.
-      </p>
+      <PageHeader title="Live Stream" subtitle="Mapanood nang live ang ating pagsamba tuwing Linggo." />
       <div className="mt-6">
         <LivestreamPlayer channelId={channelId} fallbackVideoId={fallbackVideoId || undefined} liveVideoId={liveVideoId || undefined} />
       {liveVideoId && (
-        <p className="mt-2 text-center text-sm font-semibold text-red-600">
+        <p className="mt-2 text-center text-sm font-semibold text-red-600 dark:text-red-300">
           ● LIVE ngayon
         </p>
       )}
       </div>
-      <p className="mt-6 text-center text-sm text-slate-500">
+      <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-300">
         Kung walang live ngayon, ipinapakita ang pinakahuling video.
       </p>
       {backupUrl && (
         <p className="mt-4 text-center text-sm">
           <a href={backupUrl} target="_blank" rel="noopener noreferrer"
-            className="text-emerald-700 underline hover:text-emerald-900">
+            className="text-emerald-700 dark:text-emerald-300 underline hover:text-emerald-900 dark:hover:text-emerald-100">
             Kung hindi gumagana ang video sa itaas, panoorin dito (backup link)
           </a>
         </p>
       )}
       {isAdmin && (
         <div className="mt-8 glass-panel p-4">
-          <h2 className="text-sm font-bold text-slate-800">
+          <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100">
             Online Attendance ngayong araw ({todayAttendance.length})
           </h2>
           {todayAttendance.length === 0 ? (
-            <p className="mt-2 text-sm text-slate-500">Wala pang nanonood ngayon.</p>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-300">Wala pang nanonood ngayon.</p>
           ) : (
             <ul className="mt-2 space-y-1">
               {todayAttendance.map((a, i) => (
-                <li key={i} className="text-sm text-slate-700">
+                <li key={i} className="text-sm text-slate-700 dark:text-slate-200">
                   {a.full_name}
-                  <span className="ml-2 text-xs text-slate-400">
+                  <span className="ml-2 text-xs text-slate-400 dark:text-slate-300">
                     {new Date(a.attended_at).toLocaleTimeString("en-PH", { hour: "2-digit", minute: "2-digit" })}
                   </span>
                 </li>
@@ -163,10 +161,10 @@ export default async function PortalLivestreamPage() {
       {isAdmin && (
         <form action={saveLivestreamSettings}
           className="mt-8 glass-panel p-4 space-y-4">
-          <h2 className="text-sm font-bold text-slate-800">Admin: Livestream Settings</h2>
+          <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100">Admin: Livestream Settings</h2>
           <div>
-            <label className="text-xs font-semibold text-slate-600">YouTube Channel ID</label>
-            <p className="mt-1 text-xs text-slate-500">
+            <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">YouTube Channel ID</label>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
               Ang channel ID ng IDBCJ YouTube channel (nagsisimula sa UC).
             </p>
             <input type="text" name="channel_id"
@@ -175,8 +173,8 @@ export default async function PortalLivestreamPage() {
               className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600">Live Video ID (kapag nag-live)</label>
-            <p className="mt-1 text-xs text-slate-500">
+            <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Live Video ID (kapag nag-live)</label>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
               I-paste ang YouTube live URL kapag nagsimula ang livestream para agad itong lumabas.
               Burahin kapag tapos na ang live para bumalik sa awtomatiko.
             </p>
@@ -186,8 +184,8 @@ export default async function PortalLivestreamPage() {
               className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600">Fallback YouTube Video</label>
-            <p className="mt-1 text-xs text-slate-500">
+            <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Fallback YouTube Video</label>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
               I-paste ang YouTube video ID o buong URL ng video na ipapakita kapag walang live.
             </p>
             <input type="text" name="video_id"
@@ -196,8 +194,8 @@ export default async function PortalLivestreamPage() {
               className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
-            <label className="text-xs font-semibold text-slate-600">Backup Stream Link (Restream)</label>
-            <p className="mt-1 text-xs text-slate-500">
+            <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Backup Stream Link (Restream)</label>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
               I-paste ang Restream share link URL bilang backup.
             </p>
             <input type="url" name="backup_url"

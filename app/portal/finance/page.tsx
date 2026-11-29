@@ -61,11 +61,11 @@ export default async function FinancePage({
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <form method="get" className="flex flex-wrap items-end gap-2">
               <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-gray-700">Taon</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Taon</span>
                 <input type="number" name="year" defaultValue={year} className={inputCls + " w-28"} />
               </label>
               <label className="grid gap-1.5">
-                <span className="text-sm font-medium text-gray-700">Lokal</span>
+                <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Lokal</span>
                 <select name="locality" defaultValue={localityFilter} className={inputCls}>
                   <option value="">Lahat ng Lokal</option>
                   {LOCALITIES.map((l) => (
@@ -98,7 +98,7 @@ export default async function FinancePage({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
                     <th className="py-2 pr-3">Buwan</th>
                     {FINANCE_CATEGORIES.map((c) => (
                       <th key={c} className="py-2 pr-3">
@@ -111,16 +111,16 @@ export default async function FinancePage({
                 <tbody>
                   {months12.map((mm) => (
                     <tr key={mm} className="border-b border-white/50">
-                      <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${mm}`)}</td>
+                      <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">{monthLabel(`${year}-${mm}`)}</td>
                       {FINANCE_CATEGORIES.map((c) => (
-                        <td key={c} className="py-2 pr-3 text-gray-700">
+                        <td key={c} className="py-2 pr-3 text-gray-700 dark:text-slate-200">
                           {fmtPeso(yearGrid.get(`${mm}_${c}`) ?? 0)}
                         </td>
                       ))}
-                      <td className="py-2 pr-3 font-semibold text-gray-700">{fmtPeso(yearMonthTotal(mm))}</td>
+                      <td className="py-2 pr-3 font-semibold text-gray-700 dark:text-slate-200">{fmtPeso(yearMonthTotal(mm))}</td>
                     </tr>
                   ))}
-                  <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
+                  <tr className="border-t-2 border-gray-300 font-semibold text-gray-900 dark:text-slate-50">
                     <td className="py-2 pr-3">Total</td>
                     {FINANCE_CATEGORIES.map((c) => (
                       <td key={c} className="py-2 pr-3">

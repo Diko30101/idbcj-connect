@@ -54,7 +54,7 @@ export default async function PagsambaPage({
               <input type="file" name="docx" accept=".docx" required className={inputCls} />
             </Field>
             <button className={btnCls}>I-upload at Kunin ang Paksa</button>
-            <p className="w-full text-xs text-gray-500">
+            <p className="w-full text-xs text-gray-500 dark:text-slate-300">
               Awtomatikong babasahin ang file at mapupunan ang Paksa ng bawat Linggo. Suriin pa rin sa ibaba kung tama, at ayusin kung kailangan.
             </p>
           </form>
@@ -68,7 +68,7 @@ export default async function PagsambaPage({
               const topic = topicByWeek.get(week);
               return (
                 <li key={week} className="border-b border-white/50 pb-3 last:border-0 last:pb-0">
-                  <p className="text-xs font-medium text-gray-400">
+                  <p className="text-xs font-medium text-gray-400 dark:text-slate-300">
                     Linggo {week} · {fmtDate(date)}
                   </p>
                   {ctx.canWritePaksa ? (
@@ -89,7 +89,7 @@ export default async function PagsambaPage({
                       </form>
                     )
                   ) : (
-                    <p className="mt-1 text-sm text-gray-700">{topic?.paksa ?? "Wala pang Paksa."}</p>
+                    <p className="mt-1 text-sm text-gray-700 dark:text-slate-200">{topic?.paksa ?? "Wala pang Paksa."}</p>
                   )}
                 </li>
               );

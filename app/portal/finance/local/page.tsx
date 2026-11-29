@@ -48,14 +48,14 @@ function GiverTable({
   const total = rows.reduce((s, r) => s + r.amount, 0);
   return (
     <section className="mb-8 last:mb-0">
-      <h3 className="mb-2 text-base font-semibold text-gray-800">{title}</h3>
+      <h3 className="mb-2 text-base font-semibold text-gray-800 dark:text-slate-100">{title}</h3>
       {rows.length === 0 ? (
-        <p className="py-3 text-center text-sm text-gray-500">{emptyText}</p>
+        <p className="py-3 text-center text-sm text-gray-500 dark:text-slate-300">{emptyText}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
                 <th className="py-2 pr-3">Kaanib</th>
                 <th className="py-2 pr-3">{extraHeader}</th>
                 <th className="py-2 pr-3">Petsa</th>
@@ -65,12 +65,12 @@ function GiverTable({
             <tbody>
               {rows.map((r, i) => (
                 <tr key={`${r.memberId}-${r.date}-${i}`} className="border-b border-white/50">
-                  <td className="py-2 pr-3 font-medium text-gray-800">
+                  <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">
                     {names[r.memberId] ?? "(hindi mabasa ang pangalan)"}
                   </td>
-                  <td className="py-2 pr-3 text-gray-700">{r.extra}</td>
-                  <td className="py-2 pr-3 text-gray-700">{fmtDate(r.date)}</td>
-                  <td className="py-2 text-right text-gray-700">{fmtPeso(r.amount)}</td>
+                  <td className="py-2 pr-3 text-gray-700 dark:text-slate-200">{r.extra}</td>
+                  <td className="py-2 pr-3 text-gray-700 dark:text-slate-200">{fmtDate(r.date)}</td>
+                  <td className="py-2 text-right text-gray-700 dark:text-slate-200">{fmtPeso(r.amount)}</td>
                 </tr>
               ))}
               <tr className="bg-emerald-100 font-bold text-emerald-950 [print-color-adjust:exact]">
@@ -198,7 +198,7 @@ export default async function LocalFinancePage({
         <form method="get" className="flex flex-wrap items-end gap-3">
           <input type="hidden" name="year" value={year} />
           <label className="grid gap-1.5">
-            <span className="text-sm font-medium text-gray-700">Buwan</span>
+            <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Buwan</span>
             <input type="month" name="month" defaultValue={month} className={inputCls} />
           </label>
           <button className={btnGhostCls}>Ipakita</button>
@@ -209,16 +209,16 @@ export default async function LocalFinancePage({
         <Panel title={`Buod · ${monthLabel(month)}`}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {FINANCE_CATEGORIES.map((c) => (
-              <div key={c} className="rounded-xl border border-white/50 bg-white/50 p-4 backdrop-blur-sm">
-                <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <div key={c} className="rounded-xl border border-white/50 bg-white/50 dark:bg-white/10 p-4 backdrop-blur-sm">
+                <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
                   {FINANCE_CATEGORY_LABEL[c]}
                 </div>
-                <div className="mt-1 text-xl font-bold text-gray-900">{fmtPeso(monthTotals.get(c) ?? 0)}</div>
+                <div className="mt-1 text-xl font-bold text-gray-900 dark:text-slate-50">{fmtPeso(monthTotals.get(c) ?? 0)}</div>
               </div>
             ))}
             <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Kabuuang Pumasok</div>
-              <div className="mt-1 text-xl font-bold text-emerald-900">{fmtPeso(monthGrand)}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Kabuuang Pumasok</div>
+              <div className="mt-1 text-xl font-bold text-emerald-900 dark:text-emerald-100">{fmtPeso(monthGrand)}</div>
             </div>
           </div>
         </Panel>
@@ -229,7 +229,7 @@ export default async function LocalFinancePage({
           <form method="get" className="mb-4 flex flex-wrap items-end gap-2">
             <input type="hidden" name="month" value={month} />
             <label className="grid gap-1.5">
-              <span className="text-sm font-medium text-gray-700">Taon</span>
+              <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Taon</span>
               <input type="number" name="year" defaultValue={year} className={inputCls + " w-28"} />
             </label>
             <button className={btnGhostCls}>Ipakita</button>
@@ -248,7 +248,7 @@ export default async function LocalFinancePage({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-sm">
               <thead>
-                <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
                   <th className="py-2 pr-3">Buwan</th>
                   {FINANCE_CATEGORIES.map((c) => (
                     <th key={c} className="py-2 pr-3">
@@ -261,16 +261,16 @@ export default async function LocalFinancePage({
               <tbody>
                 {months12.map((m) => (
                   <tr key={m} className="border-b border-white/50">
-                    <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${m}`)}</td>
+                    <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">{monthLabel(`${year}-${m}`)}</td>
                     {FINANCE_CATEGORIES.map((c) => (
-                      <td key={c} className="py-2 pr-3 text-gray-700">
+                      <td key={c} className="py-2 pr-3 text-gray-700 dark:text-slate-200">
                         {fmtPeso(yearGrid.get(`${m}_${c}`) ?? 0)}
                       </td>
                     ))}
-                    <td className="py-2 pr-3 font-semibold text-gray-700">{fmtPeso(yearMonthTotal(m))}</td>
+                    <td className="py-2 pr-3 font-semibold text-gray-700 dark:text-slate-200">{fmtPeso(yearMonthTotal(m))}</td>
                   </tr>
                 ))}
-                <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
+                <tr className="border-t-2 border-gray-300 font-semibold text-gray-900 dark:text-slate-50">
                   <td className="py-2 pr-3">Total</td>
                   {FINANCE_CATEGORIES.map((c) => (
                     <td key={c} className="py-2 pr-3">

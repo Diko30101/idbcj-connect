@@ -27,8 +27,8 @@ export default async function KaanibResiboPage({
 
   const th = "border border-gray-400 bg-emerald-700 px-2 py-1.5 text-left font-semibold text-white";
   const thRight = "border border-gray-400 bg-emerald-700 px-2 py-1.5 text-right font-semibold text-white";
-  const td = "border border-gray-400 px-2 py-1.5 text-gray-800";
-  const tdRight = "border border-gray-400 px-2 py-1.5 text-right tabular-nums text-gray-800";
+  const td = "border border-gray-400 px-2 py-1.5 text-gray-800 dark:text-slate-100";
+  const tdRight = "border border-gray-400 px-2 py-1.5 text-right tabular-nums text-gray-800 dark:text-slate-100";
   const totalTd = "border border-gray-400 bg-emerald-100 px-2 py-1.5 font-bold text-emerald-950 [print-color-adjust:exact]";
   const totalTdRight =
     "border border-gray-400 bg-emerald-100 px-2 py-1.5 text-right font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]";
@@ -111,7 +111,7 @@ export default async function KaanibResiboPage({
                       <li key={h.id}>
                         <Link
                           href={`${KAANIB_RESIBO_BASE}?member_id=${h.id}`}
-                          className="block px-3 py-2 text-sm text-emerald-800 hover:bg-emerald-50"
+                          className="block px-3 py-2 text-sm text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50"
                         >
                           {h.full_name}
                         </Link>
@@ -124,7 +124,7 @@ export default async function KaanibResiboPage({
           </>
         ) : (
           <div className="no-print flex flex-wrap items-center gap-2">
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-gray-700 dark:text-slate-200">
               Piniling kaanib: <strong>{member.full_name}</strong>
             </span>
             <Link href={KAANIB_RESIBO_BASE} className={btnGhostCls}>
@@ -153,11 +153,11 @@ export default async function KaanibResiboPage({
             ) : (
               <div className="space-y-8">
                 <section>
-                  <h3 className="font-semibold text-gray-900">
-                    Abuluyan <span className="text-xs font-normal text-gray-500">· lingguhang pinagsamang handog ng lokal</span>
+                  <h3 className="font-semibold text-gray-900 dark:text-slate-50">
+                    Abuluyan <span className="text-xs font-normal text-gray-500 dark:text-slate-300">· lingguhang pinagsamang handog ng lokal</span>
                   </h3>
                   {summary.abuluyan.length === 0 ? (
-                    <p className="mt-2 text-sm text-gray-500">(walang naipadalang Abuluyan sa lokal sa buwang ito)</p>
+                    <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Abuluyan sa lokal sa buwang ito)</p>
                   ) : (
                     <table className="mt-2 w-full border-collapse text-sm">
                       <thead>
@@ -183,9 +183,9 @@ export default async function KaanibResiboPage({
                 </section>
 
                 <section>
-                  <h3 className="font-semibold text-gray-900">Ambagan</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-slate-50">Ambagan</h3>
                   {summary.ambagan.length === 0 ? (
-                    <p className="mt-2 text-sm text-gray-500">(walang naipadalang Ambagan ang kaanib sa buwang ito)</p>
+                    <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Ambagan ang kaanib sa buwang ito)</p>
                   ) : (
                     <table className="mt-2 w-full border-collapse text-sm">
                       <thead>
@@ -211,9 +211,9 @@ export default async function KaanibResiboPage({
                 </section>
 
                 <section>
-                  <h3 className="font-semibold text-gray-900">Tulong sa Aral</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-slate-50">Tulong sa Aral</h3>
                   {summary.tulong.length === 0 ? (
-                    <p className="mt-2 text-sm text-gray-500">(walang naipadalang Tulong sa Aral ang kaanib sa buwang ito)</p>
+                    <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Tulong sa Aral ang kaanib sa buwang ito)</p>
                   ) : (
                     <table className="mt-2 w-full border-collapse text-sm">
                       <thead>
@@ -239,9 +239,9 @@ export default async function KaanibResiboPage({
                 </section>
 
                 <section>
-                  <h3 className="font-semibold text-gray-900">Pasalamat</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-slate-50">Pasalamat</h3>
                   {summary.pasalamat.length === 0 ? (
-                    <p className="mt-2 text-sm text-gray-500">(walang naipadalang Pasalamat ang kaanib sa buwang ito)</p>
+                    <p className="mt-2 text-sm text-gray-500 dark:text-slate-300">(walang naipadalang Pasalamat ang kaanib sa buwang ito)</p>
                   ) : (
                     <table className="mt-2 w-full border-collapse text-sm">
                       <thead>
@@ -256,7 +256,7 @@ export default async function KaanibResiboPage({
                           <tr key={`${r.date}-${i}`}>
                             <td className={td}>
                               {pasalamatTypeLabel(r.type)}
-                              {r.notes && <span className="block text-xs text-gray-500">{r.notes}</span>}
+                              {r.notes && <span className="block text-xs text-gray-500 dark:text-slate-300">{r.notes}</span>}
                             </td>
                             <td className={td}>{r.date}</td>
                             <td className={tdRight}>{fmtPeso(r.amount)}</td>

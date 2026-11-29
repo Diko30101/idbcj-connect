@@ -26,15 +26,15 @@ function ExpenseRow({ month, row }: { month: string; row: ExpenseRowData }) {
             <input type="hidden" name="id" value={row.id} />
             <input type="hidden" name="month" value={month} />
             <label className="grid gap-1">
-              <span className="text-xs font-medium text-gray-600">Gastos</span>
+              <span className="text-xs font-medium text-gray-600 dark:text-slate-300">Gastos</span>
               <input name="description" defaultValue={row.description} required className={inputCls} />
             </label>
             <label className="grid gap-1">
-              <span className="text-xs font-medium text-gray-600">Halaga</span>
+              <span className="text-xs font-medium text-gray-600 dark:text-slate-300">Halaga</span>
               <input type="number" step="0.01" min="0" name="amount" defaultValue={row.amount} required className={inputCls} />
             </label>
             <label className="grid gap-1">
-              <span className="text-xs font-medium text-gray-600">Tala (opsyonal)</span>
+              <span className="text-xs font-medium text-gray-600 dark:text-slate-300">Tala (opsyonal)</span>
               <input name="note" defaultValue={row.note ?? ""} className={inputCls} />
             </label>
             <div className="flex gap-2">
@@ -53,12 +53,12 @@ function ExpenseRow({ month, row }: { month: string; row: ExpenseRowData }) {
 
   return (
     <tr className="border-b border-white/50">
-      <td className="py-2 pr-3 text-gray-800">
+      <td className="py-2 pr-3 text-gray-800 dark:text-slate-100">
         {row.description}
-        {row.note && <div className="text-xs text-gray-400">{row.note}</div>}
+        {row.note && <div className="text-xs text-gray-400 dark:text-slate-300">{row.note}</div>}
       </td>
-      <td className="py-2 pr-3 font-medium text-gray-800">{fmtPeso(row.amount)}</td>
-      <td className="py-2 pr-3 text-xs text-gray-400">
+      <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">{fmtPeso(row.amount)}</td>
+      <td className="py-2 pr-3 text-xs text-gray-400 dark:text-slate-300">
         {row.updatedAt ? `${row.updatedByName} · ${new Date(row.updatedAt).toLocaleString("en-PH", { timeZone: "Asia/Manila" })}` : "-"}
       </td>
       <td className="py-2 pr-3">
@@ -75,7 +75,7 @@ function ExpenseRow({ month, row }: { month: string; row: ExpenseRowData }) {
           <form action={deleteExpense} className="flex flex-wrap items-center gap-2">
             <input type="hidden" name="id" value={row.id} />
             <input type="hidden" name="month" value={month} />
-            <span className="text-xs font-medium text-red-700">Sigurado ka ba?</span>
+            <span className="text-xs font-medium text-red-700 dark:text-red-300">Sigurado ka ba?</span>
             <button type="submit" className={btnDangerCls}>
               Oo, burahin
             </button>
@@ -97,15 +97,15 @@ export function ExpenseList({ month, rows }: { month: string; rows: ExpenseRowDa
       <form action={addExpense} className="mb-5 glass-panel grid gap-2 p-4 sm:grid-cols-[2fr_1fr_2fr_auto] sm:items-end">
         <input type="hidden" name="month" value={month} />
         <label className="grid gap-1">
-          <span className="text-xs font-medium text-gray-600">Gastos</span>
+          <span className="text-xs font-medium text-gray-600 dark:text-slate-300">Gastos</span>
           <input name="description" placeholder="Hal. Renta, Kuryente" required className={inputCls} />
         </label>
         <label className="grid gap-1">
-          <span className="text-xs font-medium text-gray-600">Halaga</span>
+          <span className="text-xs font-medium text-gray-600 dark:text-slate-300">Halaga</span>
           <input type="number" step="0.01" min="0" name="amount" placeholder="0.00" required className={inputCls} />
         </label>
         <label className="grid gap-1">
-          <span className="text-xs font-medium text-gray-600">Tala (opsyonal)</span>
+          <span className="text-xs font-medium text-gray-600 dark:text-slate-300">Tala (opsyonal)</span>
           <input name="note" className={inputCls} />
         </label>
         <button type="submit" className={btnCls}>
@@ -114,12 +114,12 @@ export function ExpenseList({ month, rows }: { month: string; rows: ExpenseRowDa
       </form>
 
       {rows.length === 0 ? (
-        <p className="py-4 text-center text-sm text-gray-500">Wala pang naitatalang gastos para sa buwang ito.</p>
+        <p className="py-4 text-center text-sm text-gray-500 dark:text-slate-300">Wala pang naitatalang gastos para sa buwang ito.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
                 <th className="py-2 pr-3">Gastos</th>
                 <th className="py-2 pr-3">Halaga</th>
                 <th className="py-2 pr-3">Huling na-save</th>
@@ -130,7 +130,7 @@ export function ExpenseList({ month, rows }: { month: string; rows: ExpenseRowDa
               {rows.map((r) => (
                 <ExpenseRow key={r.id} month={month} row={r} />
               ))}
-              <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
+              <tr className="border-t-2 border-gray-300 font-semibold text-gray-900 dark:text-slate-50">
                 <td className="py-2 pr-3">Total</td>
                 <td className="py-2 pr-3">{fmtPeso(total)}</td>
                 <td className="py-2 pr-3" colSpan={2}></td>

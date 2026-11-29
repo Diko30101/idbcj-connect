@@ -42,9 +42,9 @@ export function PasalamatForm({
 
       <div className="sm:col-span-2">
         {edit ? (
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-gray-700 dark:text-slate-200">
             Kaanib: <span className="font-semibold">{edit.memberName}</span>{" "}
-            <span className="text-xs text-gray-500">(hindi na puwedeng palitan ang kaanib pagkatapos ma-save)</span>
+            <span className="text-xs text-gray-500 dark:text-slate-300">(hindi na puwedeng palitan ang kaanib pagkatapos ma-save)</span>
           </p>
         ) : (
           search && <MemberPicker search={search} />
@@ -52,7 +52,7 @@ export function PasalamatForm({
       </div>
 
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Uri ng pasalamat</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Uri ng pasalamat</span>
         <select
           id={`type_${scope}`}
           name="type"
@@ -87,7 +87,7 @@ export function PasalamatForm({
         )}
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Halaga (₱)</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Halaga (₱)</span>
         <input
           type="number"
           step="0.01"
@@ -99,10 +99,10 @@ export function PasalamatForm({
           autoComplete="off"
           className={inputCls}
         />
-        <span className="text-xs text-gray-400">Malaya ang halaga; kahit anong halagang higit sa 0.</span>
+        <span className="text-xs text-gray-400 dark:text-slate-300">Malaya ang halaga; kahit anong halagang higit sa 0.</span>
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Petsa ng pagbibigay</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Petsa ng pagbibigay</span>
         <input
           type="date"
           id={`date_${scope}`}
@@ -116,7 +116,7 @@ export function PasalamatForm({
         />
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Tala (opsyonal)</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Tala (opsyonal)</span>
         <input
           type="text"
           id={`notes_${scope}`}
@@ -128,7 +128,7 @@ export function PasalamatForm({
         />
       </label>
 
-      {future && <p className="sm:col-span-2 text-sm font-medium text-amber-700">Hindi puwedeng nasa hinaharap ang petsa ng pagbibigay.</p>}
+      {future && <p className="sm:col-span-2 text-sm font-medium text-amber-700 dark:text-amber-300">Hindi puwedeng nasa hinaharap ang petsa ng pagbibigay.</p>}
 
       <div className="flex gap-2 sm:col-span-2">
         <button type="submit" className={btnCls} disabled={future}>

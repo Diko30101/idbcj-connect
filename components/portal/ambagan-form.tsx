@@ -39,9 +39,9 @@ export function AmbaganForm({
 
       <div className="sm:col-span-2">
         {edit ? (
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-gray-700 dark:text-slate-200">
             Kaanib: <span className="font-semibold">{edit.memberName}</span>{" "}
-            <span className="text-xs text-gray-500">(para magpalit ng kaanib, gumawa ng bagong record)</span>
+            <span className="text-xs text-gray-500 dark:text-slate-300">(para magpalit ng kaanib, gumawa ng bagong record)</span>
           </p>
         ) : (
           search && <MemberPicker search={search} />
@@ -49,7 +49,7 @@ export function AmbaganForm({
       </div>
 
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">{periodLabel}</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">{periodLabel}</span>
         <input
           type="month"
           id={`period_month_${scope}`}
@@ -61,7 +61,7 @@ export function AmbaganForm({
         />
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Halaga (₱)</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Halaga (₱)</span>
         <input
           type="number"
           step="0.01"
@@ -73,10 +73,10 @@ export function AmbaganForm({
           autoComplete="off"
           className={inputCls}
         />
-        <span className="text-xs text-gray-400">Malaya ang halaga; kahit anong halagang higit sa 0.</span>
+        <span className="text-xs text-gray-400 dark:text-slate-300">Malaya ang halaga; kahit anong halagang higit sa 0.</span>
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Petsa ng pagtanggap</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Petsa ng pagtanggap</span>
         <input
           type="date"
           id={`date_received_${scope}`}
@@ -90,7 +90,7 @@ export function AmbaganForm({
         />
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Tala (opsyonal)</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Tala (opsyonal)</span>
         <input
           type="text"
           id={`notes_${scope}`}
@@ -102,7 +102,7 @@ export function AmbaganForm({
         />
       </label>
 
-      {future && <p className="sm:col-span-2 text-sm font-medium text-amber-700">Hindi puwedeng nasa hinaharap ang petsa ng pagtanggap.</p>}
+      {future && <p className="sm:col-span-2 text-sm font-medium text-amber-700 dark:text-amber-300">Hindi puwedeng nasa hinaharap ang petsa ng pagtanggap.</p>}
 
       <div className="flex gap-2 sm:col-span-2">
         <button type="submit" className={btnCls} disabled={future}>

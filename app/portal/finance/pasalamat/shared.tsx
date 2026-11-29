@@ -67,10 +67,10 @@ export function PasalamatTabs({ active, buwan, localId }: { active: string; buwa
         <Link
           key={t.href}
           href={`${t.href}${q}`}
-          className={`rounded-full border px-3 py-1 text-sm font-medium ${
+          className={`rounded-full border px-3 py-1 text-sm font-medium${
             t.href === active
               ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm"
-              : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90"
+              : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
           }`}
         >
           {t.label}
@@ -100,10 +100,10 @@ export function PasalamatLocalSwitcher({
         <Link
           key={l.id}
           href={pagePath(buwan, l.id)}
-          className={`rounded-full border px-3 py-1 text-sm font-medium ${
+          className={`rounded-full border px-3 py-1 text-sm font-medium${
             l.id === selected?.id
               ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm"
-              : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90"
+              : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
           }`}
         >
           {l.name}

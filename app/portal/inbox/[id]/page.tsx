@@ -128,11 +128,11 @@ export default async function LetterThreadPage({
         <Panel
           title={approval.kind === "loan" ? "Humihingi ng Tulong Financial — desisyon ng admin" : "Kahilingan ng username — desisyon ng admin"}
         >
-          <div className="text-sm text-gray-700">
+          <div className="text-sm text-gray-700 dark:text-slate-200">
             <p>
               <strong>{approval.memberName}</strong> · {approval.detail}
             </p>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-gray-500 dark:text-slate-300">
               Katayuan:{" "}
               {approval.status === "approved"
                 ? "Aprubado na"
@@ -145,11 +145,11 @@ export default async function LetterThreadPage({
           </div>
           {approval.signature && (
             <div className="mt-3">
-              <p className="text-xs font-semibold text-gray-600">Lagda ng nanghihiram:</p>
+              <p className="text-xs font-semibold text-gray-600 dark:text-slate-300">Lagda ng nanghihiram:</p>
               <img
                 src={approval.signature}
                 alt="Lagda ng nanghihiram"
-                className="mt-1 max-h-32 rounded-md border border-white/60 bg-white/70 backdrop-blur-sm"
+                className="mt-1 max-h-32 rounded-md border border-white/60 bg-white/70 backdrop-blur-sm dark:border-white/25 dark:bg-white/10"
               />
             </div>
           )}
@@ -167,14 +167,14 @@ export default async function LetterThreadPage({
                 <input type="hidden" name="letter_id" value={id} />
                 <input type="hidden" name="request_id" value={approval.requestId} />
                 <input type="hidden" name="decision" value="reject" />
-                <button className="rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">
+                <button className="rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-700 dark:text-red-300 hover:bg-red-50">
                   Tanggihan
                 </button>
               </form>
             </div>
           )}
           {approval.awaiting && !isAdmin && (
-            <p className="mt-2 text-xs text-gray-400">Ang admin lang ang maaaring mag-apruba o tumanggi.</p>
+            <p className="mt-2 text-xs text-gray-400 dark:text-slate-300">Ang admin lang ang maaaring mag-apruba o tumanggi.</p>
           )}
         </Panel>
       )}
@@ -187,10 +187,10 @@ export default async function LetterThreadPage({
             ) : (
               <ul className="space-y-4">
                 {thread.map((m) => (
-                  <li key={m.id} className="rounded-lg border border-white/50 bg-white/50 p-3 backdrop-blur-sm">
+                  <li key={m.id} className="rounded-lg border border-white/50 bg-white/50 dark:bg-white/10 p-3 backdrop-blur-sm">
                     <div className="mb-1 flex items-center justify-between text-xs">
-                      <span className="font-semibold text-emerald-800">{m.profiles?.full_name ?? "Miyembro"}</span>
-                      <span className="text-gray-400">{fmtDate(m.created_at)}</span>
+                      <span className="font-semibold text-emerald-800 dark:text-emerald-200">{m.profiles?.full_name ?? "Miyembro"}</span>
+                      <span className="text-gray-400 dark:text-slate-300">{fmtDate(m.created_at)}</span>
                     </div>
                     <LetterBody body={m.body} />
                   </li>
@@ -209,8 +209,8 @@ export default async function LetterThreadPage({
                 <ul className="space-y-2 text-sm">
                   {((recipients.data ?? []) as any[]).map((r) => (
                     <li key={r.profile_id} className="flex items-center justify-between gap-2">
-                      <span className="text-gray-800">{r.profiles?.full_name ?? "(walang pangalan)"}</span>
-                      <span className={r.read_at ? "text-xs text-emerald-700" : "text-xs text-gray-400"}>
+                      <span className="text-gray-800 dark:text-slate-100">{r.profiles?.full_name ?? "(walang pangalan)"}</span>
+                      <span className={r.read_at ? "text-xs text-emerald-700 dark:text-emerald-300" : "text-xs text-gray-400 dark:text-slate-300"}>
                         {r.read_at ? `Nabasa ${fmtDate(r.read_at)}` : "Hindi pa nabasa"}
                       </span>
                     </li>

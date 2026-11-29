@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getRosterContext, todayPH, fmtDate } from "@/lib/portal";
-import { Empty, Notice, Panel } from "@/components/portal/ui";
+import { Empty, Notice, PageHeader, Panel } from "@/components/portal/ui";
 import { inputCls, btnGhostCls } from "@/components/portal/form-bits";
 import { AttendanceRecordForm, AttendanceCsvButtons } from "@/components/portal/attendance-record-form";
 import { AttendanceGatheringList, type GatheringView } from "@/components/portal/attendance-gathering-list";
@@ -78,7 +78,7 @@ function TalaanTable({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="text-xs uppercase tracking-wide text-gray-400">
+            <tr className="text-xs uppercase tracking-wide text-gray-400 dark:text-slate-300">
               <th className="py-2 pr-3">Pangalan</th>
               <th className="py-2 pr-3">Uri</th>
               <th className="py-2">Local</th>
@@ -87,19 +87,19 @@ function TalaanTable({
           <tbody className="divide-y divide-white/50">
             {rows.map((r, i) => (
               <tr key={i}>
-                <td className="py-2 pr-3 font-medium text-gray-900">{r.name}</td>
+                <td className="py-2 pr-3 font-medium text-gray-900 dark:text-slate-50">{r.name}</td>
                 <td
-                  className={`py-2 pr-3 ${r.kind === "Bisita" ? "font-semibold text-amber-700" : r.kind === "Ibang local" ? "font-semibold text-blue-700" : "text-gray-600"}`}
+                  className={`py-2 pr-3 ${r.kind === "Bisita" ? "font-semibold text-amber-700 dark:text-amber-300" : r.kind === "Ibang local" ? "font-semibold text-blue-700 dark:text-blue-300" : "text-gray-600 dark:text-slate-300"}`}
                 >
                   {r.kind}
                 </td>
-                <td className="py-2 text-gray-600">{r.local}</td>
+                <td className="py-2 text-gray-600 dark:text-slate-300">{r.local}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-gray-500">
+      <p className="mt-2 text-xs text-gray-500 dark:text-slate-300">
         Kabuuan: {rows.length} dumalo · {nKaanib} kaanib{nBisita > 0 && ` · ${nBisita} bisita`}
         {nIbang > 0 && ` · ${nIbang} galing ibang local`}
       </p>
@@ -220,14 +220,10 @@ export default async function AttendanceRecordPage({
 
   return (
     <>
-      <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">Local Ministry</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-gray-900">Attendance Record</h1>
-        <p className="mt-1 text-sm text-gray-500">Talaan ng pagdalo sa bawat pagkakatipon · {activeLocal.name}</p>
-        <p className="mt-0.5 text-xs text-gray-400">
-          {isAdmin ? "Lahat ng local · ikaw ang Admin" : `Sakop mo: ${locals.map((l) => l.name).join(", ")}`}
-        </p>
-      </div>
+      <PageHeader
+        title="Attendance Record"
+        subtitle={`Talaan ng pagdalo sa bawat pagkakatipon · ${activeLocal.name} · ${isAdmin ? "Lahat ng local · ikaw ang Admin" : `Sakop mo: ${locals.map((l) => l.name).join(", ")}`}`}
+      />
 
       <Notice ok={sp.ok} error={sp.error} />
 
@@ -237,8 +233,8 @@ export default async function AttendanceRecordPage({
             key={t.id}
             href={tabHref(t.id, baseParams)}
             aria-current={tab === t.id ? "page" : undefined}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-              tab === t.id ? "bg-emerald-700 text-white" : "border border-white/70 bg-white/70 text-gray-600 backdrop-blur-sm hover:border-emerald-300 hover:text-emerald-700"
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition${
+              tab === t.id ? "bg-emerald-700 text-white" : "border border-white/70 bg-white/70 text-gray-600 backdrop-blur-sm hover:border-emerald-300 hover:text-emerald-700 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:hover:border-emerald-400/40 dark:hover:text-emerald-300"
             }`}
           >
             {t.label}
@@ -252,7 +248,7 @@ export default async function AttendanceRecordPage({
             <form method="get" action={ATTENDANCE_RECORD_BASE} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="tab" value="magtala" />
               {locals.length > 1 && (
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-medium text-gray-700 dark:text-slate-200">
                   Local
                   <select name="local" defaultValue={activeLocal.id} className={`${inputCls} mt-1 w-auto`}>
                     {locals.map((l) => (
@@ -263,7 +259,7 @@ export default async function AttendanceRecordPage({
                   </select>
                 </label>
               )}
-              <label className="text-sm font-medium text-gray-700">
+              <label className="text-sm font-medium text-gray-700 dark:text-slate-200">
                 Uri ng pagkakatipon
                 <select name="type" defaultValue={selType} className={`${inputCls} mt-1`}>
                   {GATHERING_TYPES.map((t) => (
@@ -274,7 +270,7 @@ export default async function AttendanceRecordPage({
                 </select>
               </label>
               {sundayOnly ? (
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-medium text-gray-700 dark:text-slate-200">
                   Petsa (Pagsamba)
                   <select name="date" defaultValue={selDate} required className={`${inputCls} mt-1`}>
                     {dateOpts.map((s) => (
@@ -285,7 +281,7 @@ export default async function AttendanceRecordPage({
                   </select>
                 </label>
               ) : (
-                <label className="text-sm font-medium text-gray-700">
+                <label className="text-sm font-medium text-gray-700 dark:text-slate-200">
                   Petsa
                   <input type="date" name="date" defaultValue={selDate} required className={`${inputCls} mt-1`} />
                 </label>
@@ -320,7 +316,7 @@ export default async function AttendanceRecordPage({
             >
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <StatusBadge status="draft" />
-                <span className="text-xs text-gray-500">Maaari pang i-edit bago i-submit.</span>
+                <span className="text-xs text-gray-500 dark:text-slate-300">Maaari pang i-edit bago i-submit.</span>
               </div>
               <TalaanTable
                 gathering={existing}
@@ -419,7 +415,7 @@ export default async function AttendanceRecordPage({
             <form method="get" action={ATTENDANCE_RECORD_BASE} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="tab" value="hanapin" />
               <input type="hidden" name="local" value={activeLocal.id} />
-              <label className="text-sm font-medium text-gray-700">
+              <label className="text-sm font-medium text-gray-700 dark:text-slate-200">
                 Petsa
                 <select name="sdate" defaultValue={sdate} className={`${inputCls} mt-1 w-auto`}>
                   <option value="all">Lahat ng petsa</option>
@@ -430,7 +426,7 @@ export default async function AttendanceRecordPage({
                   ))}
                 </select>
               </label>
-              <label className="min-w-52 flex-1 text-sm font-medium text-gray-700">
+              <label className="min-w-52 flex-1 text-sm font-medium text-gray-700 dark:text-slate-200">
                 Pangalan ng kaanib
                 <input name="q" defaultValue={q} placeholder="I-type ang pangalan…" autoComplete="off" className={`${inputCls} mt-1`} />
               </label>
@@ -448,18 +444,18 @@ export default async function AttendanceRecordPage({
                 <div className="space-y-4">
                   {matchedMembers.map((m) => (
                     <div key={m.id} className="rounded-lg border border-gray-200 p-4">
-                      <p className="font-semibold text-gray-900">{m.full_name}</p>
-                      <p className="text-xs text-gray-400">Kaanib · {activeLocal.name}</p>
+                      <p className="font-semibold text-gray-900 dark:text-slate-50">{m.full_name}</p>
+                      <p className="text-xs text-gray-400 dark:text-slate-300">Kaanib · {activeLocal.name}</p>
                       <div className="mt-2 space-y-1">
-                        {searchDates.length === 0 && <p className="text-sm text-gray-500">Walang naka-talang pagkakatipon.</p>}
+                        {searchDates.length === 0 && <p className="text-sm text-gray-500 dark:text-slate-300">Walang naka-talang pagkakatipon.</p>}
                         {searchDates.map((g) => {
                           const present = g.memberIds.has(String(m.id));
                           return (
                             <div key={`${g.date}|${g.type}`} className="flex items-center justify-between gap-3 text-sm">
-                              <span className="text-gray-600">
+                              <span className="text-gray-600 dark:text-slate-300">
                                 {fmtDate(g.date)} · {gatheringTypeDisplay(g.type, g.customReason)}
                               </span>
-                              <strong className={present ? "text-emerald-700" : "text-red-600"}>
+                              <strong className={present ? "text-emerald-700 dark:text-emerald-300" : "text-red-600 dark:text-red-300"}>
                                 {present ? "✓ Dumalo" : "✕ Hindi dumalo"}
                               </strong>
                             </div>
@@ -470,16 +466,16 @@ export default async function AttendanceRecordPage({
                   ))}
                   {matchedGuests.map((gu, i) => (
                     <div key={`g-${i}`} className="rounded-lg border border-gray-200 p-4">
-                      <p className="font-semibold text-gray-900">{gu.name}</p>
-                      <p className="text-xs text-gray-400">
+                      <p className="font-semibold text-gray-900 dark:text-slate-50">{gu.name}</p>
+                      <p className="text-xs text-gray-400 dark:text-slate-300">
                         {gu.kind === "visitor" ? "Bisita" : `Galing ibang local (${localName.get(gu.homeLocalId ?? "") ?? ""}) · beripikado sa roster`}
                       </p>
                       <div className="mt-2">
                         <div className="flex items-center justify-between gap-3 text-sm">
-                          <span className="text-gray-600">
+                          <span className="text-gray-600 dark:text-slate-300">
                             {fmtDate(gu.date)} · {gatheringTypeDisplay(gu.type, gu.customReason)}
                           </span>
-                          <strong className="text-emerald-700">✓ Dumalo</strong>
+                          <strong className="text-emerald-700 dark:text-emerald-300">✓ Dumalo</strong>
                         </div>
                       </div>
                     </div>

@@ -29,8 +29,8 @@ export default async function CoursesPage({
             <li key={c.id} className="py-3 first:pt-0 last:pb-0">
               <Link href={`/portal/courses/${c.id}`} className="flex items-start justify-between gap-2 hover:underline">
                 <div>
-                  <h3 className="font-semibold text-gray-900">{c.title}</h3>
-                  {c.description && <p className="text-xs text-gray-500 line-clamp-1">{c.description}</p>}
+                  <h3 className="font-semibold text-gray-900 dark:text-slate-50">{c.title}</h3>
+                  {c.description && <p className="text-xs text-gray-500 dark:text-slate-300 line-clamp-1">{c.description}</p>}
                 </div>
                 {!c.published && (
                   <span className="shrink-0 rounded bg-amber-50 px-1.5 py-0.5 text-xs text-amber-700">Draft</span>
@@ -60,7 +60,7 @@ export default async function CoursesPage({
               <Field label="Paglalarawan (opsyonal)">
                 <textarea name="description" rows={3} className={inputCls} />
               </Field>
-              <label className="flex items-center gap-2 text-sm text-gray-700">
+              <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                 <input type="checkbox" name="published" className="h-4 w-4 accent-emerald-700" />
                 I-publish agad
               </label>

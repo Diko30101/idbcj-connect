@@ -63,7 +63,7 @@ export default async function ExpensesPage({
       <Panel>
         <form method="get" className="flex flex-wrap items-end gap-3">
           <label className="grid gap-1.5">
-            <span className="text-sm font-medium text-gray-700">Buwan</span>
+            <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Buwan</span>
             <input type="month" name="month" defaultValue={month} className={inputCls} />
           </label>
           <button className={btnGhostCls}>Ipakita</button>
@@ -81,7 +81,7 @@ export default async function ExpensesPage({
           <form method="get" className="mb-4 flex flex-wrap items-end gap-2">
             <input type="hidden" name="month" value={month} />
             <label className="grid gap-1.5">
-              <span className="text-sm font-medium text-gray-700">Taon</span>
+              <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Taon</span>
               <input type="number" name="year" defaultValue={year} className={inputCls + " w-28"} />
             </label>
             <button className={btnGhostCls}>Ipakita</button>
@@ -103,7 +103,7 @@ export default async function ExpensesPage({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[420px] border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                  <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
                     <th className="py-2 pr-3">Buwan</th>
                     <th className="py-2 pr-3">Total</th>
                   </tr>
@@ -111,11 +111,11 @@ export default async function ExpensesPage({
                 <tbody>
                   {months12.map((mm) => (
                     <tr key={mm} className="border-b border-white/50">
-                      <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${mm}`)}</td>
-                      <td className="py-2 pr-3 text-gray-700">{fmtPeso(yearGrid.get(mm) ?? 0)}</td>
+                      <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">{monthLabel(`${year}-${mm}`)}</td>
+                      <td className="py-2 pr-3 text-gray-700 dark:text-slate-200">{fmtPeso(yearGrid.get(mm) ?? 0)}</td>
                     </tr>
                   ))}
-                  <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
+                  <tr className="border-t-2 border-gray-300 font-semibold text-gray-900 dark:text-slate-50">
                     <td className="py-2 pr-3">Total</td>
                     <td className="py-2 pr-3">{fmtPeso(yearGrandTotal)}</td>
                   </tr>

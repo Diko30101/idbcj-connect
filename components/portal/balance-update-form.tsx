@@ -10,7 +10,7 @@ function pesoInputValue(n: number) {
 
 export function BalanceUpdateForm({ current }: { current: BalanceSnapshot[] }) {
   if (current.length === 0) {
-    return <p className="text-sm text-gray-500">Magiging available ang form kapag may unang tala na.</p>;
+    return <p className="text-sm text-gray-500 dark:text-slate-300">Magiging available ang form kapag may unang tala na.</p>;
   }
   return (
     <div className="space-y-4">
@@ -23,11 +23,11 @@ export function BalanceUpdateForm({ current }: { current: BalanceSnapshot[] }) {
           <input type="hidden" name="account_key" value={r.account_key} />
           <input type="hidden" name="account_label" value={r.account_label} />
           <div className="sm:col-span-1">
-            <div className="mb-1 text-sm font-semibold text-gray-800">{r.account_label}</div>
-            <div className="text-xs text-gray-500">Kasalukuyan: ₱{pesoInputValue(r.balance)}</div>
+            <div className="mb-1 text-sm font-semibold text-gray-800 dark:text-slate-100">{r.account_label}</div>
+            <div className="text-xs text-gray-500 dark:text-slate-300">Kasalukuyan: ₱{pesoInputValue(r.balance)}</div>
           </div>
           <label className="grid gap-1.5">
-            <span className="text-sm font-medium text-gray-700">Bagong balanse (₱)</span>
+            <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Bagong balanse (₱)</span>
             <input
               name="balance"
               inputMode="decimal"
@@ -37,7 +37,7 @@ export function BalanceUpdateForm({ current }: { current: BalanceSnapshot[] }) {
             />
           </label>
           <label className="grid gap-1.5">
-            <span className="text-sm font-medium text-gray-700">Hanggang petsa</span>
+            <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Hanggang petsa</span>
             <input type="date" name="as_of" required defaultValue={r.as_of} className={inputCls} />
           </label>
           <button className={btnCls}>I-save</button>
