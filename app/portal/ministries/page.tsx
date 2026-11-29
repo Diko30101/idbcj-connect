@@ -49,18 +49,18 @@ export default async function MinistriesPage({
                 <Link
                   key={m.id}
                   href={`/portal/ministries/${m.id}`}
-                  className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
+                  className="glass-panel glass-panel-hover p-5 hover:border-emerald-300"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h2 className="font-semibold text-gray-900">{m.name}</h2>
+                    <h2 className="font-semibold text-gray-900 dark:text-slate-50">{m.name}</h2>
                     {myMap.has(m.id) && (
                       <span className="rounded-full bg-purple-50 px-2 py-0.5 text-xs font-semibold text-purple-700">
                         {myMap.get(m.id) ? "Leader" : "Miyembro"}
                       </span>
                     )}
                   </div>
-                  {m.name_tl && <div className="text-xs italic text-gray-500">{m.name_tl}</div>}
-                  {m.description && <p className="mt-2 text-sm text-gray-600 line-clamp-3">{m.description}</p>}
+                  {m.name_tl && <div className="text-xs italic text-gray-500 dark:text-slate-300">{m.name_tl}</div>}
+                  {m.description && <p className="mt-2 text-sm text-gray-600 dark:text-slate-300 line-clamp-3">{m.description}</p>}
                 </Link>
               ))}
             </div>

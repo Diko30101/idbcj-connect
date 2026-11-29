@@ -91,11 +91,11 @@ export function AttendanceList({
     <>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0 flex-1 basis-64">
-          <label htmlFor="member-search" className="mb-1.5 block text-sm font-medium text-gray-700">
+          <label htmlFor="member-search" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-200">
             Hanapin ang member
           </label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-300" aria-hidden />
             {/* Walang "name" ito kaya hindi ito kasama sa isasave */}
             <input
               id="member-search"
@@ -115,7 +115,7 @@ export function AttendanceList({
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Burahin ang hinahanap"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-gray-700"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 dark:text-slate-300 hover:text-gray-700 dark:hover:text-slate-200"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -124,7 +124,7 @@ export function AttendanceList({
         </div>
         {localitiesPresent.length > 1 && (
           <div className="w-56">
-            <label htmlFor="loc-filter" className="mb-1.5 block text-sm font-medium text-gray-700">
+            <label htmlFor="loc-filter" className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-200">
               Lokalidad
             </label>
             {/* Walang "name" ito kaya hindi ito kasama sa isasave */}
@@ -163,9 +163,9 @@ export function AttendanceList({
       )}
 
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-gray-600" aria-live="polite">
+        <p className="text-sm text-gray-600 dark:text-slate-300" aria-live="polite">
           Naka-tsek: <strong>{checked.size}</strong> sa {members.length} na aktibong member
-          {searching && <span className="text-gray-400"> · {shownIds.length} ang lumabas sa filter</span>}
+          {searching && <span className="text-gray-400 dark:text-slate-300"> · {shownIds.length} ang lumabas sa filter</span>}
         </p>
         <div className="flex gap-2">
           <button type="button" onClick={() => setShown(true)} disabled={shownIds.length === 0} className={`${btnGhostCls} disabled:opacity-50`}>
@@ -178,13 +178,13 @@ export function AttendanceList({
       </div>
 
       {searching && shownIds.length === 0 && (
-        <p className="py-6 text-center text-sm text-gray-500">Walang member na tugma sa hinahanap o lokalidad.</p>
+        <p className="py-6 text-center text-sm text-gray-500 dark:text-slate-300">Walang member na tugma sa hinahanap o lokalidad.</p>
       )}
 
       {/* Itinatago lang (hindi inaalis) ang hindi tugma, kaya kasama pa rin sila sa isasave */}
       <ul className="grid gap-x-6 sm:grid-cols-2">
         {members.map((m) => (
-          <li key={m.id} hidden={!isShown(m)} className="border-b border-gray-100">
+          <li key={m.id} hidden={!isShown(m)} className="border-b border-white/50">
             <input type="hidden" name="all" value={m.id} />
             <label className="flex cursor-pointer items-center gap-3 py-3">
               <input
@@ -195,14 +195,14 @@ export function AttendanceList({
                 onChange={(e) => toggle(m.id, e.target.checked)}
                 className="h-5 w-5 accent-emerald-700"
               />
-              <span className="text-sm font-medium text-gray-900">{m.full_name || "(walang pangalan)"}</span>
-              {m.locality && <span className="text-xs text-gray-400">{LOCALITY_LABEL[m.locality]}</span>}
+              <span className="text-sm font-medium text-gray-900 dark:text-slate-50">{m.full_name || "(walang pangalan)"}</span>
+              {m.locality && <span className="text-xs text-gray-400 dark:text-slate-300">{LOCALITY_LABEL[m.locality]}</span>}
             </label>
           </li>
         ))}
       </ul>
 
-      <div className="sticky bottom-0 -mx-5 -mb-5 mt-4 border-t border-gray-100 bg-white/95 px-5 py-3">
+      <div className="sticky bottom-0 -mx-5 -mb-5 mt-4 border-t border-white/50 bg-white/85 px-5 py-3 backdrop-blur-xl dark:border-white/25 dark:bg-[#0c3527]/95">
         <button type="submit" className={btnCls}>
           Save Attendance ({checked.size})
         </button>

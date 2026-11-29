@@ -21,7 +21,7 @@ export default async function NewMemberPage() {
       <Panel>
         <AddMemberForm />
       </Panel>
-      <p className="mt-4 text-xs text-gray-500">
+      <p className="mt-4 text-xs text-gray-500 dark:text-slate-300">
         Ang pangalan, category, at contact ng member ay personal na impormasyon. Kumuha muna ng pahintulot bago
         magtala, at para sa Young at Child, sa magulang o guardian.
       </p>

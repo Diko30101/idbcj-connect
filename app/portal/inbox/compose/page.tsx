@@ -39,13 +39,13 @@ export default async function ComposeLetterPage({
           </Field>
 
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-gray-700">Mga tatanggap</span>
+            <span className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-200">Mga tatanggap</span>
             {list.length === 0 ? (
               <Empty>Walang aktibong member.</Empty>
             ) : (
               <div className="grid max-h-64 gap-1.5 overflow-y-auto rounded-md border border-gray-300 p-3 sm:grid-cols-2">
                 {list.map((m) => (
-                  <label key={m.id} className="flex items-center gap-2 text-sm text-gray-700">
+                  <label key={m.id} className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                     <input type="checkbox" name="recipients" value={m.id} className="h-4 w-4 accent-emerald-700" />
                     {m.full_name || "(walang pangalan)"}
                   </label>

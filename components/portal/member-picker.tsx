@@ -53,20 +53,20 @@ export function MemberPicker({
   if (chosen) {
     return (
       <div className="grid gap-1.5">
-        {!compact && <span className="text-sm font-medium text-gray-700">Kaanib</span>}
+        {!compact && <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Kaanib</span>}
         <input type="hidden" name={name} value={chosen.id} />
         <div
           className={`flex flex-wrap items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-900 ${compact ? "px-2 py-1 text-xs" : "px-3 py-2 text-sm"}`}
         >
           <span className="font-semibold">{chosen.full_name}</span>
           {!compact && (
-            <span className="text-emerald-700">
+            <span className="text-emerald-700 dark:text-emerald-300">
               · {chosen.local_name} · {chosen.status}
             </span>
           )}
           <button
             type="button"
-            className={compact ? "ml-auto text-xs font-medium text-emerald-800 hover:underline" : `${btnGhostCls} ml-auto`}
+            className={compact ? "ml-auto text-xs font-medium text-emerald-800 dark:text-emerald-200 hover:underline" : `${btnGhostCls} ml-auto`}
             onClick={() => {
               setChosen(null);
               setQ("");
@@ -95,7 +95,7 @@ export function MemberPicker({
         />
       ) : (
         <label className="grid gap-1.5">
-          <span className="text-sm font-medium text-gray-700">Kaanib (hanapin ang pangalan)</span>
+          <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Kaanib (hanapin ang pangalan)</span>
           <input
             ref={input}
             value={q}
@@ -106,14 +106,14 @@ export function MemberPicker({
           />
         </label>
       )}
-      {searching && <span className="text-xs text-gray-500">Hinahanap…</span>}
+      {searching && <span className="text-xs text-gray-500 dark:text-slate-300">Hinahanap…</span>}
       {results.length > 0 && (
-        <ul className="max-h-56 overflow-auto rounded-md border border-gray-200 bg-white text-sm shadow-sm">
+        <ul className="max-h-56 overflow-auto rounded-md border border-white/60 bg-white/85 text-sm shadow-sm backdrop-blur-xl dark:border-white/25 dark:bg-[#0c3527]/95">
           {results.map((m) => (
             <li key={m.id}>
-              <button type="button" className="block w-full px-3 py-2 text-left hover:bg-emerald-50" onClick={() => setChosen(m)}>
-                <span className="font-medium text-gray-800">{m.full_name}</span>
-                <span className="text-gray-500">
+              <button type="button" className="block w-full px-3 py-2 text-left hover:bg-emerald-50 dark:hover:bg-white/10" onClick={() => setChosen(m)}>
+                <span className="font-medium text-gray-800 dark:text-slate-100">{m.full_name}</span>
+                <span className="text-gray-500 dark:text-slate-300">
                   {" "}
                   · {m.local_name} · {m.status}
                 </span>
@@ -123,7 +123,7 @@ export function MemberPicker({
         </ul>
       )}
       {searched && !searching && results.length === 0 && q.trim().length >= 2 && (
-        <span className="text-xs text-gray-500">
+        <span className="text-xs text-gray-500 dark:text-slate-300">
           Walang nakita. Ang mga kumpirmadong kaanib lang ang lumalabas (at ang Inactive na may aktibong pahintulot).
         </span>
       )}

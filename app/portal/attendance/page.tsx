@@ -31,7 +31,7 @@ export default async function AttendancePage({
             {services.length === 0 ? (
               <Empty>Wala pang serbisyong naka-tala. Gumawa ng una sa kanan.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {services.map((s) => (
                   <li key={s.service_id}>
                     <Link
@@ -39,15 +39,15 @@ export default async function AttendancePage({
                       className="flex items-center justify-between gap-3 py-3 hover:bg-emerald-50/40"
                     >
                       <div>
-                        <div className="font-semibold text-gray-900">{fmtDate(s.service_date)}</div>
-                        <div className="text-xs text-gray-500">
+                        <div className="font-semibold text-gray-900 dark:text-slate-50">{fmtDate(s.service_date)}</div>
+                        <div className="text-xs text-gray-500 dark:text-slate-300">
                           {KIND_LABEL[s.kind] ?? s.kind}
                           {s.title ? ` · ${s.title}` : ""}
                         </div>
                       </div>
                       <div className="text-right text-sm">
-                        <div className="font-semibold text-emerald-800">{s.present_count} dumalo</div>
-                        <div className="text-xs text-gray-400">+ {s.visitors_count} bisita</div>
+                        <div className="font-semibold text-emerald-800 dark:text-emerald-200">{s.present_count} dumalo</div>
+                        <div className="text-xs text-gray-400 dark:text-slate-300">+ {s.visitors_count} bisita</div>
                       </div>
                     </Link>
                   </li>
@@ -61,13 +61,13 @@ export default async function AttendancePage({
               <Empty>Lalabas dito ang ulat kapag may naka-tala nang Sunday Worship.</Empty>
             ) : (
               <>
-                <p className="mb-3 text-sm text-gray-600">
+                <p className="mb-3 text-sm text-gray-600 dark:text-slate-300">
                   Mga aktibong member na hindi dumalo sa alinman sa huling {total} na Linggo:{" "}
                   <strong>{needsCare.length}</strong>. Magandang dalawin o kumustahin sila.
                 </p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="text-xs uppercase tracking-wide text-gray-400">
+                    <thead className="text-xs uppercase tracking-wide text-gray-400 dark:text-slate-300">
                       <tr>
                         <th className="py-2 pr-3">Pangalan</th>
                         <th className="py-2 pr-3">Dumalo</th>
@@ -75,11 +75,11 @@ export default async function AttendancePage({
                         <th className="py-2">Telepono</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-white/50">
                       {people.slice(0, 15).map((p) => (
                         <tr key={p.profile_id}>
                           <td className="py-2 pr-3">
-                            <Link href={`/portal/members/${p.profile_id}`} className="font-medium text-emerald-800 hover:underline">
+                            <Link href={`/portal/members/${p.profile_id}`} className="font-medium text-emerald-800 dark:text-emerald-200 hover:underline">
                               {p.full_name || "(walang pangalan)"}
                             </Link>
                           </td>
@@ -91,7 +91,7 @@ export default async function AttendancePage({
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-2 text-xs text-gray-400">Nakalista ang may pinakakaunting attendance muna.</p>
+                <p className="mt-2 text-xs text-gray-400 dark:text-slate-300">Nakalista ang may pinakakaunting attendance muna.</p>
               </>
             )}
           </Panel>

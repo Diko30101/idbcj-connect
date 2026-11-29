@@ -48,7 +48,7 @@ export function AbuluyanForm({
       {id && <input type="hidden" name="id" value={id} />}
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Petsa ng Paglilingkod (Linggo)</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Petsa ng Paglilingkod (Linggo)</span>
         <input
           type="date"
           id={`service_date_${scope}`}
@@ -63,7 +63,7 @@ export function AbuluyanForm({
         />
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Sugo</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Sugo</span>
         <select id={`sugo_id_${scope}`} name="sugo_id" defaultValue={defaultSugoId ?? ""} className={inputCls}>
           <option value="">— Walang Sugo —</option>
           {sugoChoices.map((s) => (
@@ -74,7 +74,7 @@ export function AbuluyanForm({
         </select>
       </label>
       <label className="grid gap-1.5">
-        <span className="text-sm font-medium text-gray-700">Kabuuang Abuluyan (₱)</span>
+        <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Kabuuang Abuluyan (₱)</span>
         <input
           type="number"
           step="0.01"
@@ -86,7 +86,7 @@ export function AbuluyanForm({
           onChange={(e) => setAmount(e.target.value)}
           className={inputCls}
         />
-        <span className="text-xs text-gray-400">Puwedeng blangko sa draft; kailangan bago i-submit (0 ay wasto).</span>
+        <span className="text-xs text-gray-400 dark:text-slate-300">Puwedeng blangko sa draft; kailangan bago i-submit (0 ay wasto).</span>
       </label>
       <div className="flex gap-2">
         <button type="submit" className={btnCls} disabled={!sunday || future || date === ""}>
@@ -99,14 +99,14 @@ export function AbuluyanForm({
         )}
       </div>
       {!sunday && (
-        <p className="sm:col-span-4 text-sm font-medium text-amber-700">
+        <p className="sm:col-span-4 text-sm font-medium text-amber-700 dark:text-amber-300">
           Ang Abuluyan ay ini-e-encode lamang tuwing Linggo, araw ng pagsamba — ang napiling petsa (
           {new Date(`${date}T00:00:00Z`).toLocaleDateString("en-PH", { timeZone: "UTC", weekday: "long" })}) ay hindi
           Linggo. Pumili ng petsang Linggo para makapag-save.
         </p>
       )}
       {future && (
-        <p className="sm:col-span-4 text-sm font-medium text-amber-700">
+        <p className="sm:col-span-4 text-sm font-medium text-amber-700 dark:text-amber-300">
           Hindi puwedeng nasa hinaharap ang petsa (ayon sa oras ng local).
         </p>
       )}

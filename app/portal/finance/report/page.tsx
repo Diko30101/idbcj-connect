@@ -75,7 +75,7 @@ export default async function FinanceAuditReportPage({
       <Panel title={`Buod · ${year}`}>
         <form method="get" className="mb-4 flex flex-wrap items-end gap-2">
           <label className="grid gap-1.5">
-            <span className="text-sm font-medium text-gray-700">Taon</span>
+            <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Taon</span>
             <input type="number" name="year" defaultValue={year} className={inputCls + " w-28"} />
           </label>
           <button className={btnGhostCls}>Ipakita</button>
@@ -83,24 +83,24 @@ export default async function FinanceAuditReportPage({
 
         <div className="mb-6 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4">
-            <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Kabuuang Pumasok</div>
-            <div className="mt-1 text-xl font-bold text-emerald-900">{fmtPeso(totalIncome)}</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Kabuuang Pumasok</div>
+            <div className="mt-1 text-xl font-bold text-emerald-900 dark:text-emerald-100">{fmtPeso(totalIncome)}</div>
           </div>
           <div className="rounded-xl border border-red-100 bg-red-50 p-4">
-            <div className="text-xs font-semibold uppercase tracking-wide text-red-700">Kabuuang Lumabas</div>
-            <div className="mt-1 text-xl font-bold text-red-900">{fmtPeso(totalExpense)}</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-red-700 dark:text-red-300">Kabuuang Lumabas</div>
+            <div className="mt-1 text-xl font-bold text-red-900 dark:text-red-200">{fmtPeso(totalExpense)}</div>
           </div>
           <div className={`rounded-xl border p-4 ${totalIncome - totalExpense >= 0 ? "border-blue-100 bg-blue-50" : "border-amber-200 bg-amber-50"}`}>
-            <div className={`text-xs font-semibold uppercase tracking-wide ${totalIncome - totalExpense >= 0 ? "text-blue-700" : "text-amber-700"}`}>
+            <div className={`text-xs font-semibold uppercase tracking-wide${totalIncome - totalExpense >= 0 ? "text-blue-700 dark:text-blue-300" : "text-amber-700 dark:text-amber-300"}`}>
               Balanse ({year})
             </div>
-            <div className={`mt-1 text-xl font-bold ${totalIncome - totalExpense >= 0 ? "text-blue-900" : "text-amber-900"}`}>
+            <div className={`mt-1 text-xl font-bold${totalIncome - totalExpense >= 0 ? "text-blue-900 dark:text-blue-200" : "text-amber-900 dark:text-amber-200"}`}>
               {fmtPeso(totalIncome - totalExpense)}
             </div>
           </div>
         </div>
 
-        <div className="mb-6 rounded-xl border border-gray-100 bg-white p-4">
+        <div className="mb-6 glass-panel p-4">
           <FinanceChart
             year={year}
             months={months12}
@@ -116,7 +116,7 @@ export default async function FinanceAuditReportPage({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
                   <th className="py-2 pr-3">Buwan</th>
                   <th className="py-2 pr-3">Pumasok</th>
                   <th className="py-2 pr-3">Lumabas</th>
@@ -126,22 +126,22 @@ export default async function FinanceAuditReportPage({
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.mm} className="border-b border-gray-100">
-                    <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${r.mm}`)}</td>
-                    <td className="py-2 pr-3 text-emerald-700">{fmtPeso(r.income)}</td>
-                    <td className="py-2 pr-3 text-red-700">{fmtPeso(r.expense)}</td>
-                    <td className={`py-2 pr-3 font-medium ${r.net >= 0 ? "text-gray-700" : "text-amber-700"}`}>
+                  <tr key={r.mm} className="border-b border-white/50">
+                    <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">{monthLabel(`${year}-${r.mm}`)}</td>
+                    <td className="py-2 pr-3 text-emerald-700 dark:text-emerald-300">{fmtPeso(r.income)}</td>
+                    <td className="py-2 pr-3 text-red-700 dark:text-red-300">{fmtPeso(r.expense)}</td>
+                    <td className={`py-2 pr-3 font-medium ${r.net >= 0 ? "text-gray-700 dark:text-slate-200" : "text-amber-700 dark:text-amber-300"}`}>
                       {fmtPeso(r.net)}
                     </td>
-                    <td className={`py-2 pr-3 font-semibold ${r.running >= 0 ? "text-gray-900" : "text-amber-800"}`}>
+                    <td className={`py-2 pr-3 font-semibold ${r.running >= 0 ? "text-gray-900 dark:text-slate-50" : "text-amber-800 dark:text-amber-300"}`}>
                       {fmtPeso(r.running)}
                     </td>
                   </tr>
                 ))}
-                <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
+                <tr className="border-t-2 border-gray-300 font-semibold text-gray-900 dark:text-slate-50">
                   <td className="py-2 pr-3">Total</td>
-                  <td className="py-2 pr-3 text-emerald-800">{fmtPeso(totalIncome)}</td>
-                  <td className="py-2 pr-3 text-red-800">{fmtPeso(totalExpense)}</td>
+                  <td className="py-2 pr-3 text-emerald-800 dark:text-emerald-200">{fmtPeso(totalIncome)}</td>
+                  <td className="py-2 pr-3 text-red-800 dark:text-red-300">{fmtPeso(totalExpense)}</td>
                   <td className="py-2 pr-3">{fmtPeso(totalIncome - totalExpense)}</td>
                   <td className="py-2 pr-3">{fmtPeso(rows[rows.length - 1]?.running ?? 0)}</td>
                 </tr>

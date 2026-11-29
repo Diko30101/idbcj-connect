@@ -151,7 +151,7 @@ export default async function HelpPage() {
 
       <div className="space-y-6">
         <Panel title="Tungkol dito">
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-gray-700 dark:text-slate-200">
             Narito ang gabay kung paano gamitin ang mga pangunahing bahagi ng portal, kung sino ang may access sa
             bawat menu, ang mga patakaran sa paggamit, at ang mga madalas itanong (FAQ). Kung hindi mo pa rin
             nasagot ang tanong mo pagkatapos basahin ito, tingnan ang &ldquo;Kailangan pa ng tulong?&rdquo; sa
@@ -166,17 +166,17 @@ export default async function HelpPage() {
         <Panel title="Mga Role sa Portal">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-gray-400">
+              <thead className="text-xs uppercase tracking-wide text-gray-400 dark:text-slate-300">
                 <tr>
                   <th className="py-2 pr-4">Role</th>
                   <th className="py-2">Ibig sabihin</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-white/50">
                 {ROLE_ROWS.map((r) => (
                   <tr key={r.role}>
-                    <td className="py-2.5 pr-4 align-top font-semibold text-gray-800 whitespace-nowrap">{r.role}</td>
-                    <td className="py-2.5 align-top text-gray-600">{r.meaning}</td>
+                    <td className="py-2.5 pr-4 align-top font-semibold text-gray-800 dark:text-slate-100 whitespace-nowrap">{r.role}</td>
+                    <td className="py-2.5 align-top text-gray-600 dark:text-slate-300">{r.meaning}</td>
                   </tr>
                 ))}
               </tbody>
@@ -187,37 +187,37 @@ export default async function HelpPage() {
         <Panel title="Sino ang May Access sa Bawat Menu">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-wide text-gray-400">
+              <thead className="text-xs uppercase tracking-wide text-gray-400 dark:text-slate-300">
                 <tr>
                   <th className="py-2 pr-4">Menu</th>
                   <th className="py-2">Sino ang may access</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-white/50">
                 {ACCESS_ROWS.map((r) => (
                   <tr key={r.menu}>
-                    <td className="py-2.5 pr-4 align-top font-semibold text-gray-800">{r.menu}</td>
-                    <td className="py-2.5 align-top text-gray-600">{r.access}</td>
+                    <td className="py-2.5 pr-4 align-top font-semibold text-gray-800 dark:text-slate-100">{r.menu}</td>
+                    <td className="py-2.5 align-top text-gray-600 dark:text-slate-300">{r.access}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-gray-400">
+          <p className="mt-3 text-xs text-gray-400 dark:text-slate-300">
             Tandaan: ang access sa maraming menu ay nakadepende sa role AT sa aktwal na ministry membership -- hindi
             lang sa role. Ang pahina mismo ang huling sumasala ayon sa tamang access.
           </p>
         </Panel>
 
         <Panel title="Paano Gamitin ang mga Pangunahing Feature">
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-white/50">
             {GUIDES.map((g) => (
               <details key={g.title} className="group py-3 first:pt-0 last:pb-0">
-                <summary className="cursor-pointer list-none font-semibold text-gray-800 marker:content-none">
-                  <span className="mr-2 inline-block text-emerald-600 transition group-open:rotate-90">›</span>
+                <summary className="cursor-pointer list-none font-semibold text-gray-800 dark:text-slate-100 marker:content-none">
+                  <span className="mr-2 inline-block text-emerald-600 dark:text-emerald-300 transition group-open:rotate-90">›</span>
                   {g.title}
                 </summary>
-                <div className="mt-2 space-y-2 pl-5 text-sm text-gray-600">
+                <div className="mt-2 space-y-2 pl-5 text-sm text-gray-600 dark:text-slate-300">
                   {g.body.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -228,7 +228,7 @@ export default async function HelpPage() {
         </Panel>
 
         <Panel title="Mga Patakaran">
-          <div className="space-y-2 text-sm text-gray-700">
+          <div className="space-y-2 text-sm text-gray-700 dark:text-slate-200">
             <p>
               Ang personal na impormasyon ng bawat kaanib (contact, birthday, emergency contact, halaga ng
               handog) ay protektado -- ipinapakita lang ito sa taong may itinakdang access, hindi sa lahat.
@@ -257,21 +257,21 @@ export default async function HelpPage() {
         </Panel>
 
         <Panel title="Mga Madalas Itanong (FAQ)">
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-white/50">
             {FAQ.map((f) => (
               <details key={f.q} className="group py-3 first:pt-0 last:pb-0">
-                <summary className="cursor-pointer list-none font-semibold text-gray-800 marker:content-none">
-                  <span className="mr-2 inline-block text-emerald-600 transition group-open:rotate-90">›</span>
+                <summary className="cursor-pointer list-none font-semibold text-gray-800 dark:text-slate-100 marker:content-none">
+                  <span className="mr-2 inline-block text-emerald-600 dark:text-emerald-300 transition group-open:rotate-90">›</span>
                   {f.q}
                 </summary>
-                <p className="mt-2 pl-5 text-sm text-gray-600">{f.a}</p>
+                <p className="mt-2 pl-5 text-sm text-gray-600 dark:text-slate-300">{f.a}</p>
               </details>
             ))}
           </div>
         </Panel>
 
         <Panel title="Kailangan pa ng tulong?">
-          <p className="text-sm text-gray-700">
+          <p className="text-sm text-gray-700 dark:text-slate-200">
             Kung hindi nasagot dito ang tanong mo, o kung sa tingin mo ay may mali sa access mo, gamitin ang{" "}
             <span className="font-semibold">Inbox</span> para magpadala ng liham sa Admin, o direktang lapitan ang
             Admin (Presiding Minister) ng iyong lokal.

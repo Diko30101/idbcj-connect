@@ -53,7 +53,7 @@ export function PasalamatList({
   const toggleAll = () => setSelected(allSelected ? [] : drafts.map((d) => d.id));
   const toggleOne = (id: string) => setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
-  if (records.length === 0) return <p className="text-sm text-gray-500 py-4 text-center">Wala pang naitatalang Pasalamat.</p>;
+  if (records.length === 0) return <p className="text-sm text-gray-500 dark:text-slate-300 py-4 text-center">Wala pang naitatalang Pasalamat.</p>;
 
   const confirmSubmit = (e: FormEvent<HTMLFormElement>) => {
     if (!window.confirm("Sigurado ka bang ipapadala? Hindi na ito puwedeng i-edit ng Local Finance pagkatapos.")) e.preventDefault();
@@ -79,7 +79,7 @@ export function PasalamatList({
           onSubmit={confirmBulk}
           className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-emerald-50/70 px-3 py-2.5"
         >
-          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700">
+          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
             <input
               type="checkbox"
               checked={allSelected}
@@ -89,7 +89,7 @@ export function PasalamatList({
             />
             Piliin lahat ({drafts.length})
           </label>
-          <span className="text-xs text-gray-500">{selected.length} napili</span>
+          <span className="text-xs text-gray-500 dark:text-slate-300">{selected.length} napili</span>
           {selected.map((id) => (
             <input key={id} type="hidden" name="ids" value={id} />
           ))}
@@ -99,7 +99,7 @@ export function PasalamatList({
           </button>
         </form>
       )}
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-white/50">
       {records.map((r) => {
         const name = names[r.member_id] ?? "(hindi mabasa ang pangalan)";
         const canEdit = r.status === "draft" || (r.status === "submitted" && mode === "church");
@@ -127,11 +127,11 @@ export function PasalamatList({
                   />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-gray-800">{name}</p>
-                  <p className="text-sm text-gray-500">
+                  <p className="font-semibold text-gray-800 dark:text-slate-100">{name}</p>
+                  <p className="text-sm text-gray-500 dark:text-slate-300">
                     {fmtPeso(r.amount)} · {pasalamatTypeLabel(r.type)} · Ibinigay noong {fmtDatePH(r.date)}
                   </p>
-                  {r.notes && <p className="text-sm text-gray-500">Tala: {r.notes}</p>}
+                  {r.notes && <p className="text-sm text-gray-500 dark:text-slate-300">Tala: {r.notes}</p>}
                   {r.status === "draft" && r.decision_notes && <NeedsFixBanner notes={r.decision_notes} />}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">

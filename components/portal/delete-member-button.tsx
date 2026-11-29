@@ -21,7 +21,7 @@ export function DeleteMemberButton({ id, name, disabled }: { id: string; name: s
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="name" value={name} />
       {state?.error && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>}
-      <p className="text-sm text-gray-700">
+      <p className="text-sm text-gray-700 dark:text-slate-200">
         Sigurado ka bang burahin si <span className="font-semibold">{name}</span>? Pinal ito — mabubura ang kanyang
         login account at profile.
       </p>

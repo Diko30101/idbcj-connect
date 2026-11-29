@@ -41,7 +41,7 @@ export default async function InboxTrashPage({
         {list.length === 0 ? (
           <Empty>Walang laman ang basurahan.</Empty>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-white/50">
             {list.map((d) => {
               const l = d.letters;
               if (!l) return null;
@@ -53,11 +53,11 @@ export default async function InboxTrashPage({
               return (
                 <li key={d.letter_id} className="flex items-center justify-between gap-3 py-3">
                   <div>
-                    <div className="font-semibold text-gray-700">{l.subject}</div>
-                    <div className="text-xs text-gray-500">
+                    <div className="font-semibold text-gray-700 dark:text-slate-200">{l.subject}</div>
+                    <div className="text-xs text-gray-500 dark:text-slate-300">
                       Mula kay {l.profiles?.full_name ?? "Staff"} · {fmtDate(l.created_at)}
                     </div>
-                    <div className="text-xs text-amber-700">
+                    <div className="text-xs text-amber-700 dark:text-amber-300">
                       {daysLeft > 0 ? `${daysLeft} araw na lang bago tuluyang mabura` : "Mabubura na sa lalong madaling panahon"}
                     </div>
                   </div>

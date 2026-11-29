@@ -16,7 +16,7 @@ function renderContent(text: string) {
         href={part}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-emerald-700 underline break-all"
+        className="text-emerald-700 dark:text-emerald-300 underline break-all"
       >
         {part}
       </a>
@@ -112,15 +112,15 @@ export default async function LessonDetailPage({
         <div className="space-y-6">
           {completion && (
             <Panel title="Katayuan">
-              <p className={`text-sm font-semibold ${completion.passed ? "text-emerald-700" : "text-amber-700"}`}>
+              <p className={`text-sm font-semibold${completion.passed ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"}`}>
                 {completion.passed ? "Pasado" : "Kailangan Ulitin"} ({completion.correct_count}/{completion.total_count})
               </p>
-              <p className="mt-1 text-xs text-gray-500">Huling sagot: {fmtDate(completion.completed_at)}</p>
+              <p className="mt-1 text-xs text-gray-500 dark:text-slate-300">Huling sagot: {fmtDate(completion.completed_at)}</p>
             </Panel>
           )}
 
           <Panel>
-            <p className="whitespace-pre-line text-sm text-gray-700">{renderContent(lesson.content ?? "")}</p>
+            <p className="whitespace-pre-line text-sm text-gray-700 dark:text-slate-200">{renderContent(lesson.content ?? "")}</p>
           </Panel>
 
           {quiz.length > 0 && (
@@ -130,11 +130,11 @@ export default async function LessonDetailPage({
                 <input type="hidden" name="course_id" value={id} />
                 {quiz.map((q, qi) => (
                   <fieldset key={qi} className="grid gap-2">
-                    <legend className="text-sm font-medium text-gray-800">
+                    <legend className="text-sm font-medium text-gray-800 dark:text-slate-100">
                       {qi + 1}. {q.question}
                     </legend>
                     {q.choices.map((c, ci) => (
-                      <label key={ci} className="flex items-center gap-2 text-sm text-gray-700">
+                      <label key={ci} className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
                         <input type="radio" name={`q${qi}`} value={ci} required className="h-4 w-4 accent-emerald-700" />
                         {c.text}
                       </label>

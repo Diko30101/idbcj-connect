@@ -31,27 +31,27 @@ export function GivingPermissionList({
   today: string;
   canRevoke: boolean;
 }) {
-  if (permissions.length === 0) return <p className="py-4 text-center text-sm text-gray-500">Wala pang naibigay na pahintulot.</p>;
+  if (permissions.length === 0) return <p className="py-4 text-center text-sm text-gray-500 dark:text-slate-300">Wala pang naibigay na pahintulot.</p>;
 
   const confirmRevoke = (e: FormEvent<HTMLFormElement>) => {
     if (!window.confirm("Bawiin ang pahintulot na ito? Hindi na makatatanggap ng handog ang kaanib hangga't walang bagong pahintulot.")) e.preventDefault();
   };
 
   return (
-    <div className="divide-y divide-gray-100">
+    <div className="divide-y divide-white/50">
       {permissions.map((p) => {
         const state = permissionState(p, today);
         return (
           <div key={p.id} className="py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="font-semibold text-gray-800">{names[p.member_id] ?? "(hindi mabasa ang pangalan)"}</p>
-                <p className="text-sm text-gray-500">
+                <p className="font-semibold text-gray-800 dark:text-slate-100">{names[p.member_id] ?? "(hindi mabasa ang pangalan)"}</p>
+                <p className="text-sm text-gray-500 dark:text-slate-300">
                   Ibinigay noong {fmtDate(p.granted_at)} · Valid hanggang {fmtDate(p.valid_until)}
                 </p>
-                <p className="text-sm text-gray-500">Tala ng konsultasyon: {p.consultation_note}</p>
+                <p className="text-sm text-gray-500 dark:text-slate-300">Tala ng konsultasyon: {p.consultation_note}</p>
                 {state === "nabawi" && (
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-slate-300">
                     Nabawi{p.revoked_at ? ` noong ${fmtDate(p.revoked_at)}` : ""} · Dahilan: {p.reason}
                   </p>
                 )}
@@ -62,7 +62,7 @@ export function GivingPermissionList({
               <form action={revokePermission} onSubmit={confirmRevoke} className="mt-3 flex flex-wrap items-end gap-2">
                 <input type="hidden" name="id" value={p.id} />
                 <label className="grid gap-1.5">
-                  <span className="text-sm font-medium text-gray-700">Dahilan ng pagbawi</span>
+                  <span className="text-sm font-medium text-gray-700 dark:text-slate-200">Dahilan ng pagbawi</span>
                   <input name="reason" required maxLength={PERMISSION_REASON_MAX} autoComplete="off" className={inputCls} />
                 </label>
                 <button type="submit" className={btnDangerCls}>

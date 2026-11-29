@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getRosterContext, todayPH, fmtDate } from "@/lib/portal";
-import { Empty, Notice } from "@/components/portal/ui";
+import { Empty, Notice, PageHeader } from "@/components/portal/ui";
 import { inputCls, btnGhostCls } from "@/components/portal/form-bits";
 import { MEMBER_STATUSES, ROSTER_BASE, type RosterMember } from "@/lib/roster";
 import { RosterTableRow, RosterMemberCard } from "@/components/portal/roster-member";
@@ -70,17 +70,11 @@ export default async function RosterPage({
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">Local Ministry</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-gray-900">Mga Miyembro</h1>
-          <p className="mt-1 text-sm text-gray-500">Membership Record at impormasyon ng kapatiran</p>
-          <p className="mt-0.5 text-xs text-gray-400">
-            {isAdmin ? "Lahat ng local · ikaw ang Admin" : `Sakop mo: ${locals.map((l) => l.name).join(", ")}`}
-          </p>
-        </div>
-        <RosterHeaderActions locals={locals} isAdmin={isAdmin} exportHref={exportHref} />
-      </div>
+      <PageHeader
+        title="Mga Miyembro"
+        subtitle={`Membership Record at impormasyon ng kapatiran · ${isAdmin ? "Lahat ng local · ikaw ang Admin" : `Sakop mo: ${locals.map((l) => l.name).join(", ")}`}`}
+        action={<RosterHeaderActions locals={locals} isAdmin={isAdmin} exportHref={exportHref} />}
+      />
 
       <Notice ok={ok} error={error} />
 
@@ -94,35 +88,35 @@ export default async function RosterPage({
       )}
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-2xl font-bold text-gray-900">{total}</p>
-          <p className="mt-1 text-sm text-gray-500">Kabuuang miyembro</p>
+        <div className="glass-panel glass-panel-hover p-5">
+          <p className="text-2xl font-bold text-gray-900 dark:text-slate-50">{total}</p>
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-300">Kabuuang miyembro</p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-2xl font-bold text-gray-900">{activeCount}</p>
-          <p className="mt-1 text-sm text-gray-500">
-            Aktibo <span className="font-semibold text-emerald-600">{activePct}%</span>
+        <div className="glass-panel glass-panel-hover p-5">
+          <p className="text-2xl font-bold text-gray-900 dark:text-slate-50">{activeCount}</p>
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-300">
+            Aktibo <span className="font-semibold text-emerald-600 dark:text-emerald-300">{activePct}%</span>
           </p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-2xl font-bold text-gray-900">{locals.length}</p>
-          <p className="mt-1 text-sm text-gray-500">Mga locale</p>
+        <div className="glass-panel glass-panel-hover p-5">
+          <p className="text-2xl font-bold text-gray-900 dark:text-slate-50">{locals.length}</p>
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-300">Mga locale</p>
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-2xl font-bold text-gray-900">{newCount}</p>
-          <p className="mt-1 text-sm text-gray-500">Bagong miyembro ngayong buwan</p>
+        <div className="glass-panel glass-panel-hover p-5">
+          <p className="text-2xl font-bold text-gray-900 dark:text-slate-50">{newCount}</p>
+          <p className="mt-1 text-sm text-gray-500 dark:text-slate-300">Bagong miyembro ngayong buwan</p>
         </div>
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between gap-3 border-b border-gray-100 bg-gray-50 px-5 py-3">
-          <h2 className="font-semibold text-gray-800">Listahan ng miyembro</h2>
-          <span className="text-xs text-gray-400">
+      <section className="glass-panel overflow-hidden">
+        <div className="flex items-center justify-between gap-3 border-b border-white/50 bg-white/50 dark:bg-white/10 px-5 py-3">
+          <h2 className="font-semibold text-gray-800 dark:text-slate-100">Listahan ng miyembro</h2>
+          <span className="text-xs text-gray-400 dark:text-slate-300">
             {latestCreated ? `Huling idinagdag: ${fmtDate(latestCreated)}` : `${members.length} na tala`}
           </span>
         </div>
 
-        <form method="get" className="flex flex-wrap items-end gap-2 border-b border-gray-100 px-5 py-4">
+        <form method="get" className="flex flex-wrap items-end gap-2 border-b border-white/50 px-5 py-4">
           <label className="relative min-w-52 flex-1">
             <svg
               viewBox="0 0 24 24"
@@ -130,7 +124,7 @@ export default async function RosterPage({
               stroke="currentColor"
               strokeWidth="2"
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-300"
             >
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-4-4" />
@@ -162,7 +156,7 @@ export default async function RosterPage({
               </option>
             ))}
           </select>
-          <label className="flex items-center gap-2 px-1 pb-2 text-sm text-gray-700">
+          <label className="flex items-center gap-2 px-1 pb-2 text-sm text-gray-700 dark:text-slate-200">
             <input
               type="checkbox"
               name="pending"
@@ -186,14 +180,14 @@ export default async function RosterPage({
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-gray-100 bg-gray-50 text-left text-xs uppercase tracking-wider text-gray-400">
+                  <tr className="border-b border-white/50 bg-white/50 dark:bg-white/10 text-left text-xs uppercase tracking-wider text-gray-500 dark:text-slate-300">
                     <th className="px-5 py-3 font-semibold">Pangalan</th>
                     <th className="px-5 py-3 font-semibold">Locale</th>
                     <th className="px-5 py-3 font-semibold">Katayuan</th>
                     <th className="px-5 py-3 text-right font-semibold">Mga Aksyon</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-white/50">
                   {members.map((m, i) => (
                     <RosterTableRow
                       key={m.id}
@@ -207,7 +201,7 @@ export default async function RosterPage({
                 </tbody>
               </table>
             </div>
-            <div className="divide-y divide-gray-100 md:hidden">
+            <div className="divide-y divide-white/50 md:hidden">
               {members.map((m, i) => (
                 <RosterMemberCard
                   key={m.id}
@@ -219,7 +213,7 @@ export default async function RosterPage({
                 />
               ))}
             </div>
-            <p className="border-t border-gray-100 px-5 py-3 text-xs text-gray-400">
+            <p className="border-t border-white/50 px-5 py-3 text-xs text-gray-400 dark:text-slate-300">
               {members.length} na kaanib{local || status || q || pending ? " (may filter)" : ""}.
             </p>
           </>

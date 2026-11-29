@@ -44,7 +44,7 @@ export function FinanceSummaryPie({ year, income, expense }: Props) {
   return (
     <div>
       {total === 0 ? (
-        <p className="py-8 text-center text-sm text-gray-500">Wala pang data ng finance para sa {year}.</p>
+        <p className="py-8 text-center text-sm text-gray-500 dark:text-slate-300">Wala pang data ng finance para sa {year}.</p>
       ) : (
         <div className="flex flex-wrap items-center gap-5">
           <svg viewBox="0 0 120 120" role="img" aria-label={`Pumasok vs lumabas, ${year}`} className="h-32 w-32 shrink-0">
@@ -57,22 +57,22 @@ export function FinanceSummaryPie({ year, income, expense }: Props) {
 
           <div className="min-w-[160px] flex-1 space-y-2 text-sm">
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 text-gray-600">
+              <span className="inline-flex items-center gap-1.5 text-gray-600 dark:text-slate-300">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: INCOME_COLOR }} aria-hidden />
                 Pumasok
               </span>
-              <span className="font-medium text-gray-900">{fmtPeso(income)}</span>
+              <span className="font-medium text-gray-900 dark:text-slate-50">{fmtPeso(income)}</span>
             </div>
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1.5 text-gray-600">
+              <span className="inline-flex items-center gap-1.5 text-gray-600 dark:text-slate-300">
                 <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: EXPENSE_COLOR }} aria-hidden />
                 Lumabas
               </span>
-              <span className="font-medium text-gray-900">{fmtPeso(expense)}</span>
+              <span className="font-medium text-gray-900 dark:text-slate-50">{fmtPeso(expense)}</span>
             </div>
             <div
-              className={`flex items-center justify-between gap-3 border-t border-gray-100 pt-2 font-semibold ${
-                balance >= 0 ? "text-blue-700" : "text-amber-700"
+              className={`flex items-center justify-between gap-3 border-t border-white/50 pt-2 font-semibold ${
+                balance >= 0 ? "text-blue-700 dark:text-blue-300" : "text-amber-700 dark:text-amber-300"
               }`}
             >
               <span>Balanse</span>
@@ -83,7 +83,7 @@ export function FinanceSummaryPie({ year, income, expense }: Props) {
       )}
 
       <div className="mt-4 text-right">
-        <Link href={`/portal/finance/report?year=${year}`} className="text-sm font-semibold text-emerald-700 hover:underline">
+        <Link href={`/portal/finance/report?year=${year}`} className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">
           Tingnan ang buong ulat →
         </Link>
       </div>

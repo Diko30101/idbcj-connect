@@ -18,7 +18,7 @@ export function ServiceControls({
 
   if (editing) {
     return (
-      <form action={updateService} className="grid gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:grid-cols-3">
+      <form action={updateService} className="glass-panel grid gap-3 p-4 sm:grid-cols-3">
         <input type="hidden" name="id" value={service.id} />
         <Field label="Petsa">
           <input type="date" name="service_date" defaultValue={service.service_date.slice(0, 10)} required className={inputCls} />
@@ -59,7 +59,7 @@ export function ServiceControls({
       ) : (
         <form action={deleteService} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="id" value={service.id} />
-          <span className="text-xs font-medium text-red-700">
+          <span className="text-xs font-medium text-red-700 dark:text-red-300">
             Buburahin din ang lahat ng naitalang attendance dito. Sigurado ka ba?
           </span>
           <button type="submit" className={btnDangerCls}>

@@ -38,13 +38,13 @@ export function LocalYearlyFinanceGrid({ year, categories, categoryLabel, initia
   return (
     <form action={saveLocalYearlyFinancials}>
       <input type="hidden" name="year" value={year} />
-      <p className="mb-3 text-sm text-gray-500">
+      <p className="mb-3 text-sm text-gray-500 dark:text-slate-300">
         I-edit ang alinmang buwan kung may mali, tapos i-save.
       </p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
-            <tr className="border-b border-gray-200 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <tr className="border-b border-white/60 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-slate-300">
               <th className="py-2 pr-3">Buwan</th>
               {categories.map((c) => (
                 <th key={c} className="py-2 pr-3">
@@ -56,8 +56,8 @@ export function LocalYearlyFinanceGrid({ year, categories, categoryLabel, initia
           </thead>
           <tbody>
             {MONTHS.map((mm) => (
-              <tr key={mm} className="border-b border-gray-100">
-                <td className="py-2 pr-3 font-medium text-gray-800">{monthLabel(`${year}-${mm}`)}</td>
+              <tr key={mm} className="border-b border-white/50">
+                <td className="py-2 pr-3 font-medium text-gray-800 dark:text-slate-100">{monthLabel(`${year}-${mm}`)}</td>
                 {categories.map((c) => (
                   <td key={c} className="py-2 pr-3">
                     <input
@@ -72,10 +72,10 @@ export function LocalYearlyFinanceGrid({ year, categories, categoryLabel, initia
                     />
                   </td>
                 ))}
-                <td className="py-2 pr-3 font-semibold text-gray-700">{fmtPeso(monthTotal(mm))}</td>
+                <td className="py-2 pr-3 font-semibold text-gray-700 dark:text-slate-200">{fmtPeso(monthTotal(mm))}</td>
               </tr>
             ))}
-            <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
+            <tr className="border-t-2 border-gray-300 font-semibold text-gray-900 dark:text-slate-50">
               <td className="py-2 pr-3">Total</td>
               {categories.map((c) => (
                 <td key={c} className="py-2 pr-3">

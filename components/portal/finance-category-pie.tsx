@@ -57,9 +57,9 @@ export function FinanceCategoryPie({
 
   return (
     <div>
-      <h3 className="mb-2 text-sm font-bold text-gray-900">{title}</h3>
+      <h3 className="mb-2 text-sm font-bold text-gray-900 dark:text-slate-50">{title}</h3>
       {total === 0 ? (
-        <p className="py-8 text-center text-sm text-gray-500">Wala pang data para sa {year}.</p>
+        <p className="py-8 text-center text-sm text-gray-500 dark:text-slate-300">Wala pang data para sa {year}.</p>
       ) : (
         <div className="flex flex-wrap items-center gap-5">
           <svg
@@ -77,7 +77,7 @@ export function FinanceCategoryPie({
           <div className="min-w-[190px] flex-1 space-y-1.5 text-sm">
             {slices.map((s) => (
               <div key={s.label} className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-gray-600">
+                <span className="inline-flex items-center gap-1.5 text-gray-600 dark:text-slate-300">
                   <span
                     className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm"
                     style={{ backgroundColor: s.color }}
@@ -85,9 +85,9 @@ export function FinanceCategoryPie({
                   />
                   {s.label}
                 </span>
-                <span className="font-medium text-gray-900">
+                <span className="font-medium text-gray-900 dark:text-slate-50">
                   {fmtPeso(s.value)}{" "}
-                  <span className="font-normal text-gray-400">
+                  <span className="font-normal text-gray-400 dark:text-slate-300">
                     ({total > 0 ? Math.round((s.value / total) * 100) : 0}%)
                   </span>
                 </span>

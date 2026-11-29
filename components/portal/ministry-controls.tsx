@@ -12,7 +12,7 @@ export function MinistryControls({ ministry, protectedMinistry = false }: { mini
 
   if (editing) {
     return (
-      <form action={updateMinistry} className="grid gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <form action={updateMinistry} className="glass-panel grid gap-3 p-4">
         <input type="hidden" name="id" value={ministry.id} />
         <Field label="Pangalan (English)">
           <input name="name" defaultValue={ministry.name} required readOnly={protectedMinistry} className={inputCls} />
@@ -47,7 +47,7 @@ export function MinistryControls({ ministry, protectedMinistry = false }: { mini
       ) : (
         <form action={deleteMinistry} className="flex flex-wrap items-center gap-2">
           <input type="hidden" name="id" value={ministry.id} />
-          <span className="text-xs font-medium text-red-700">
+          <span className="text-xs font-medium text-red-700 dark:text-red-300">
             Buburahin din ang mga miyembro, iskedyul, at anunsyo nitong ministry. Sigurado ka ba?
           </span>
           <button type="submit" className={btnDangerCls}>

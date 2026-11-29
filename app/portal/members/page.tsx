@@ -86,8 +86,8 @@ export default async function MembersPage({
           <Empty>Walang nahanap.</Empty>
         ) : (
           <>
-            <p className="mb-3 text-xs text-gray-500">{rows.length} na resulta</p>
-            <ul className="divide-y divide-gray-100">
+            <p className="mb-3 text-xs text-gray-500 dark:text-slate-300">{rows.length} na resulta</p>
+            <ul className="divide-y divide-white/50">
               {rows.map((m) => (
                 <li key={m.id}>
                   <Link
@@ -95,13 +95,13 @@ export default async function MembersPage({
                     className="flex flex-col gap-2 py-3 hover:bg-emerald-50/40 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
-                      <div className="font-semibold text-gray-900">{m.full_name || "(walang pangalan)"}</div>
-                      <div className="text-xs text-gray-500">
+                      <div className="font-semibold text-gray-900 dark:text-slate-50">{m.full_name || "(walang pangalan)"}</div>
+                      <div className="text-xs text-gray-500 dark:text-slate-300">
                         {[m.username, shownEmail(m.email), m.phone_number, m.city].filter(Boolean).join(" · ")}
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs text-gray-400">Since {fmtDate(m.member_since)}</span>
+                      <span className="text-xs text-gray-400 dark:text-slate-300">Since {fmtDate(m.member_since)}</span>
                       {m.locality && (
                         <span className="inline-block rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                           {LOCALITY_LABEL[m.locality] ?? m.locality}
@@ -122,7 +122,7 @@ export default async function MembersPage({
       </Panel>
 
       {profile.role === "admin" && (
-        <p className="mt-4 text-xs text-gray-500">
+        <p className="mt-4 text-xs text-gray-500 dark:text-slate-300">
           Para magdagdag ng bagong member, pindutin ang &quot;+ Add Member&quot;. Bibigyan siya ng username at
           temporary password.
         </p>

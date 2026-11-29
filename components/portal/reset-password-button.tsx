@@ -23,7 +23,7 @@ export function ResetPasswordButton({ id, disabled }: { id: string; disabled?: b
         <div className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 font-medium text-emerald-800">
           Na-reset ang password.
         </div>
-        <div className="rounded-md border border-gray-200 bg-slate-50 p-3">
+        <div className="rounded-md border border-white/50 bg-white/50 p-3 backdrop-blur-sm">
           <div className="text-xs font-semibold uppercase tracking-wide text-gray-400">Bagong temporary password</div>
           <div className="mt-1 font-mono text-base text-gray-900">{d.tempPassword}</div>
         </div>

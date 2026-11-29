@@ -29,13 +29,13 @@ export default async function SermonsAdminPage({
             {list.length === 0 ? (
               <Empty>Wala pang sermon.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {list.map((s) => (
                   <li key={s.id} className="py-3 first:pt-0 last:pb-0">
                     <Link href={`/portal/sermons/${s.id}`} className="flex items-start justify-between gap-2 hover:underline">
                       <div>
-                        <h3 className="font-semibold text-gray-900">{s.title}</h3>
-                        <p className="text-xs text-gray-500">
+                        <h3 className="font-semibold text-gray-900 dark:text-slate-50">{s.title}</h3>
+                        <p className="text-xs text-gray-500 dark:text-slate-300">
                           {s.speaker} · {fmtDate(s.sermon_date)}
                         </p>
                       </div>
@@ -96,7 +96,7 @@ export default async function SermonsAdminPage({
             <Field label="PDF path (opsyonal)" hint='Ilagay muna ang file sa public/sermons/pdf/, hal. "/sermons/pdf/walking-in-faith.pdf"'>
               <input name="pdf_path" className={inputCls} />
             </Field>
-            <label className="flex items-center gap-2 text-sm text-gray-700">
+            <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-200">
               <input type="checkbox" name="published" className="h-4 w-4 accent-emerald-700" />
               I-publish agad
             </label>

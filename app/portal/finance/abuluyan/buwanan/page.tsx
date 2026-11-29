@@ -65,15 +65,15 @@ export default async function AbuluyanBuwananPage({
           <div className="space-y-6">
             {withRecords.map((l) => (
               <div key={l.localId}>
-                <h3 className="font-semibold text-gray-900">
+                <h3 className="font-semibold text-gray-900 dark:text-slate-50">
                   {l.localName}{" "}
-                  <span className="text-xs font-normal text-gray-500">
+                  <span className="text-xs font-normal text-gray-500 dark:text-slate-300">
                     · {l.weeks.length} {l.weeks.length === 1 ? "linggo" : "mga linggo"}
                   </span>
                 </h3>
                 <table className="mt-2 w-full text-sm">
                   <thead>
-                    <tr className="text-left text-xs uppercase tracking-wide text-gray-500">
+                    <tr className="text-left text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                       <th className="py-1 pr-4 font-medium">Linggo</th>
                       <th className="py-1 pr-4 font-medium">Sugo</th>
                       <th className="py-1 text-right font-medium">Halaga</th>
@@ -81,13 +81,13 @@ export default async function AbuluyanBuwananPage({
                   </thead>
                   <tbody>
                     {l.weeks.map((w) => (
-                      <tr key={w.serviceDate} className="border-t border-gray-100">
-                        <td className="py-1.5 pr-4 text-gray-700">{w.serviceDate}</td>
-                        <td className="py-1.5 pr-4 text-gray-700">{w.sugoName ?? "—"}</td>
-                        <td className="py-1.5 text-right tabular-nums text-gray-700">{fmtPeso(w.amount)}</td>
+                      <tr key={w.serviceDate} className="border-t border-white/50">
+                        <td className="py-1.5 pr-4 text-gray-700 dark:text-slate-200">{w.serviceDate}</td>
+                        <td className="py-1.5 pr-4 text-gray-700 dark:text-slate-200">{w.sugoName ?? "—"}</td>
+                        <td className="py-1.5 text-right tabular-nums text-gray-700 dark:text-slate-200">{fmtPeso(w.amount)}</td>
                       </tr>
                     ))}
-                    <tr className="border-t-2 border-gray-200 font-semibold text-gray-900">
+                    <tr className="border-t-2 border-white/60 font-semibold text-gray-900 dark:text-slate-50">
                       <td className="py-1.5 pr-4" colSpan={2}>Kabuuan ng local</td>
                       <td className="py-1.5 text-right tabular-nums">{fmtPeso(l.total)}</td>
                     </tr>
@@ -96,7 +96,7 @@ export default async function AbuluyanBuwananPage({
               </div>
             ))}
 
-            <div className="flex items-center justify-between border-t-2 border-gray-300 pt-3 text-base font-bold text-gray-900">
+            <div className="flex items-center justify-between border-t-2 border-gray-300 pt-3 text-base font-bold text-gray-900 dark:text-slate-50">
               <span>Pangkalahatang kabuuan</span>
               <span className="tabular-nums">{fmtPeso(summary.grandTotal)}</span>
             </div>
@@ -122,7 +122,7 @@ export default async function AbuluyanBuwananPage({
             <button type="submit" className={btnCls}>
               Submit
             </button>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 dark:text-slate-300">
               Isusumite ang ulat na ito bilang liham sa Admin.
             </p>
           </form>

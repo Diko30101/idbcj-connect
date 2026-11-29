@@ -24,14 +24,14 @@ export default async function PrayerPage({
 
   const Item = ({ p, showAuthor }: { p: any; showAuthor: boolean }) => (
     <li className="py-4 first:pt-0 last:pb-0">
-      <div className="flex items-center justify-between gap-2 text-xs text-gray-400">
+      <div className="flex items-center justify-between gap-2 text-xs text-gray-400 dark:text-slate-300">
         <span>
-          {showAuthor ? <strong className="text-gray-700">{p.profiles?.full_name || "Member"}</strong> : null}{" "}
+          {showAuthor ? <strong className="text-gray-700 dark:text-slate-200">{p.profiles?.full_name || "Member"}</strong> : null}{" "}
           {fmtDate(p.created_at)}
         </span>
         <span className="rounded-full bg-gray-100 px-2 py-0.5 font-semibold text-gray-600">{STATUS_TEXT[p.status]}</span>
       </div>
-      <p className="mt-1 whitespace-pre-line text-sm text-gray-800">{p.body}</p>
+      <p className="mt-1 whitespace-pre-line text-sm text-gray-800 dark:text-slate-100">{p.body}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {admin && p.status !== "answered" && (
           <form action={setPrayerStatus}>
@@ -74,7 +74,7 @@ export default async function PrayerPage({
               placeholder="Isulat ang iyong kahilingan sa panalangin…"
             />
             <button className={btnCls}>Ipadala</button>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-400 dark:text-slate-300">
               Hindi ito ipapakita sa ibang members. Huwag isulat ang impormasyon ng ibang tao nang wala nilang pahintulot.
             </p>
           </form>
@@ -85,7 +85,7 @@ export default async function PrayerPage({
             {mine.length === 0 ? (
               <Empty>Wala ka pang ipinapadala.</Empty>
             ) : (
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-y divide-white/50">
                 {mine.map((p) => <Item key={p.id} p={p} showAuthor={false} />)}
               </ul>
             )}
@@ -96,7 +96,7 @@ export default async function PrayerPage({
               {others.length === 0 ? (
                 <Empty>Wala pang kahilingan mula sa iba.</Empty>
               ) : (
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-white/50">
                   {others.map((p) => <Item key={p.id} p={p} showAuthor />)}
                 </ul>
               )}

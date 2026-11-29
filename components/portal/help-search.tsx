@@ -36,33 +36,33 @@ export function HelpSearch({ guides, faq }: { guides: GuideSection[]; faq: Faq[]
     <div>
       <label className="relative block">
         <span className="sr-only">Maghanap sa Help</span>
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-slate-300" aria-hidden="true" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder='I-type ang gusto mong itanong (hal. "paano magpalit ng password")...'
-          className="w-full rounded-lg border border-gray-200 py-2.5 pl-9 pr-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          className="w-full rounded-lg border border-gray-200 py-2.5 pl-9 pr-3 text-sm text-gray-800 dark:text-slate-100 placeholder:text-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
         />
       </label>
 
       {query.trim() !== "" && (
         <div className="mt-3 space-y-2">
           {results.length === 0 ? (
-            <p className="rounded-lg bg-gray-50 px-3 py-3 text-sm text-gray-500">
+            <p className="rounded-lg bg-white/50 dark:bg-white/10 px-3 py-3 text-sm text-gray-500 dark:text-slate-300 backdrop-blur-sm">
               Walang nahanap na tugma sa &ldquo;{query.trim()}&rdquo;. Subukan ibang salita, o gamitin ang{" "}
               <span className="font-semibold">Inbox</span> para direktang tanungin ang Admin.
             </p>
           ) : (
             results.map((r) => (
-              <div key={r.key} className="rounded-lg border border-gray-100 bg-gray-50 p-3">
-                <p className="text-sm font-semibold text-gray-800">{r.kind === "faq" ? r.q : r.title}</p>
+              <div key={r.key} className="rounded-lg border border-white/50 bg-white/50 dark:bg-white/10 p-3 backdrop-blur-sm">
+                <p className="text-sm font-semibold text-gray-800 dark:text-slate-100">{r.kind === "faq" ? r.q : r.title}</p>
                 {r.kind === "faq" ? (
-                  <p className="mt-1 text-sm text-gray-600">{r.a}</p>
+                  <p className="mt-1 text-sm text-gray-600 dark:text-slate-300">{r.a}</p>
                 ) : (
                   <div className="mt-1 space-y-1">
                     {r.body.map((p, i) => (
-                      <p key={i} className="text-sm text-gray-600">
+                      <p key={i} className="text-sm text-gray-600 dark:text-slate-300">
                         {p}
                       </p>
                     ))}

@@ -55,7 +55,7 @@ export default async function InboxPage({
         {list.length === 0 ? (
           <Empty>Wala pang liham.</Empty>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-white/50">
             {list.map((l) => {
               const readAt = myMap.has(l.id) ? myMap.get(l.id) : undefined;
               const unread = myMap.has(l.id) && !readAt;
@@ -63,12 +63,12 @@ export default async function InboxPage({
                 <li key={l.id} className="flex items-center justify-between gap-3 py-3">
                   <Link href={`/portal/inbox/${l.id}`} className="flex-1 hover:opacity-80">
                     <div className="flex items-center gap-2">
-                      <span className={`font-semibold ${unread ? "text-gray-900" : "text-gray-700"}`}>{l.subject}</span>
+                      <span className={`font-semibold ${unread ? "text-gray-900 dark:text-slate-50" : "text-gray-700 dark:text-slate-200"}`}>{l.subject}</span>
                       {unread && (
                         <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">Bago</span>
                       )}
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-gray-500 dark:text-slate-300">
                       Mula kay {l.profiles?.full_name ?? "Staff"} · {fmtDate(l.created_at)}
                     </div>
                   </Link>

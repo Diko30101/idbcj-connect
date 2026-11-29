@@ -449,6 +449,23 @@ export default async function PortalHome({
   const todayMonth = today.slice(5, 7);
   const todayDay = today.slice(8, 10);
   const monthName = new Date(today + "T00:00:00Z").toLocaleDateString("en-US", { month: "long", timeZone: "UTC" });
+  // Hero greeting (tulad ng design preview): araw + petsa sa Tagalog at
+  // pagbati ayon sa oras sa Pilipinas (Asia/Manila).
+  const TAGALOG_DAYS = ["Linggo", "Lunes", "Martes", "Miyerkules", "Huwebes", "Biyernes", "Sabado"];
+  const TAGALOG_MONTHS = ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setyembre", "Oktubre", "Nobyembre", "Disyembre"];
+  const todayDate = new Date(today + "T00:00:00Z");
+  const dateLine = `${TAGALOG_DAYS[todayDate.getUTCDay()]} · ${TAGALOG_MONTHS[Number(todayMonth) - 1]} ${Number(todayDay)}, ${today.slice(0, 4)}`;
+  const phHour =
+    Number(new Date().toLocaleString("en-US", { timeZone: "Asia/Manila", hour: "numeric", hour12: false })) % 24;
+  const greeting =
+    phHour >= 5 && phHour < 12
+      ? "Magandang umaga"
+      : phHour >= 12 && phHour < 14
+        ? "Magandang tanghali"
+        : phHour >= 14 && phHour < 18
+          ? "Magandang hapon"
+          : "Magandang gabi";
+  const firstName = (profile.full_name || "Kapatid").trim().split(/\s+/)[0];
   const birthdaysThisMonth = ((birthdays.data ?? []) as any[])
     .filter((p) => p.birthday && p.birthday.slice(5, 7) === todayMonth)
     .sort((a, b) => a.birthday.slice(8, 10).localeCompare(b.birthday.slice(8, 10)));
@@ -466,29 +483,71 @@ export default async function PortalHome({
 
   return (
     <>
-      {/* Welcome banner — istilo mula sa aprubadong sidebar mockup */}
-      <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-gray-900">
-            Welcome, {profile.full_name || "Member"}
-          </h1>
-          <p className="mt-1 text-[15px] text-gray-500">Maligayang pagdating sa IDBCJ Connect.</p>
+      {/* Hero greeting -- istilo mula sa aprubadong design preview:
+          deep emerald glass, petsa sa Tagalog, pagbati ayon sa oras, at gold
+          na CTA papunta sa Pananalapi (o sa mga Anunsyo kung walang finance
+          access). Malinaw sa light at dark mode: puting text sa emerald. */}
+      <section className="glass-fade-up mb-6 overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-br from-emerald-700/80 via-emerald-800/80 to-emerald-900/85 shadow-xl backdrop-blur-xl">
+        <div className="p-5 sm:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">{dateLine}</p>
+              <h1 className="mt-2 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl">
+                {greeting}, {firstName}.<br />
+                <span className="italic text-amber-300">Buong portal, isang tingin.</span>
+              </h1>
+              <p className="mt-3 text-[15px] text-[#dceae4]">Maligayang pagdating sa IDBCJ Connect.</p>
+              <div className="mt-4">
+                <Link
+                  href={financeAccess ? "/portal/finance" : "/portal/announcements"}
+                  className="inline-flex items-center rounded-full bg-[#eda100] px-5 py-2.5 text-sm font-bold text-[#3a2a00] shadow-sm transition hover:bg-[#f5b81e]"
+                >
+                  {financeAccess ? "Tingnan ang Pananalapi" : "Tingnan ang mga Anunsyo"}
+                </Link>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <NotificationBell dark />
+              <RoleBadge role={profile.role} />
+              <StatusBadge status={profile.status} />
+              <Link
+                href="/portal/help"
+                aria-label="Help"
+                title="Help"
+                className="rounded-full p-2 text-[#b7d2c4] transition hover:bg-white/10 hover:text-white"
+              >
+                <HelpCircle className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <NotificationBell />
-          <RoleBadge role={profile.role} />
-          <StatusBadge status={profile.status} />
-          <Link
-            href="/portal/help"
-            aria-label="Help"
-            title="Help"
-            className="rounded-full p-2 text-gray-500 transition hover:bg-emerald-50 hover:text-emerald-700"
-          >
-            <HelpCircle className="h-5 w-5" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
+      </section>
       <Notice ok={ok} error={error} />
+
+      {/* Kailangang aksyon (Admin) -- dati nang kinukuwenta ang mga item na ito
+          pero hindi ipinapakita; tulad ng action queue sa design preview. */}
+      {isAdmin && actionItems.length > 0 && (
+        <section className="mb-6">
+          <Panel title="Kailangang aksyon" subtitle="Mga dapat asikasuhin">
+            <ul className="space-y-2 text-sm">
+              {actionItems.map((a, i) => (
+                <li key={i} className="flex items-start justify-between gap-3">
+                  <span className="text-gray-700 dark:text-slate-200">
+                    <span aria-hidden="true">{a.icon} </span>
+                    {a.text}
+                  </span>
+                  <Link
+                    href={a.href}
+                    className="shrink-0 text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
+                  >
+                    {a.linkText}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        </section>
+      )}
 
       {isAdmin && (
         <section className="mb-6">
@@ -498,29 +557,29 @@ export default async function PortalHome({
                 <FinanceCategoryPie year={financeYear} title="Koleksyon ayon sa kategorya" slices={pieSlices} />
               </div>
               <div className="grid flex-1 grid-cols-2 gap-3">
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-emerald-700">{fmtPeso(financeIncome)}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Pumasok</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-300">{fmtPeso(financeIncome)}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Pumasok</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-red-700">{fmtPeso(financeExpense)}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Lumabas</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-red-700 dark:text-red-300">{fmtPeso(financeExpense)}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Lumabas</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-blue-700">{fmtPeso(financeIncome - financeExpense)}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Balanse</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-blue-700 dark:text-blue-300">{fmtPeso(financeIncome - financeExpense)}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Balanse</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-emerald-800">{stat("active")}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Active na kaanib</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-emerald-800 dark:text-emerald-200">{stat("active")}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Active na kaanib</div>
               </div>
             </div>
             </div>
 
-            <h3 className="mb-2 text-sm font-bold text-gray-900">
+            <h3 className="mb-2 text-sm font-bold text-gray-900 dark:text-slate-50">
               Paghahambing sa nakaraang buwan ({prevMonthLabel})
             </h3>
-            <div className="mb-5 divide-y divide-gray-100 rounded-xl border border-gray-200">
+            <div className="mb-5 glass-panel divide-y divide-white/50">
               {FINANCE_CATEGORIES.map((c) => {
                 const cur = catMonth.get(`${curMM}_${c}`) ?? 0;
                 const prev = prevYear === financeYear ? (catMonth.get(`${prevMM}_${c}`) ?? 0) : null;
@@ -528,15 +587,15 @@ export default async function PortalHome({
                 const pct = prev === null ? null : prev > 0 ? (diff! / prev) * 100 : cur > 0 ? 100 : 0;
                 return (
                   <div key={c} className="flex items-center justify-between px-4 py-2 text-sm">
-                    <span className="text-gray-700">{FINANCE_CATEGORY_LABEL[c]}</span>
+                    <span className="text-gray-700 dark:text-slate-200">{FINANCE_CATEGORY_LABEL[c]}</span>
                     <span className="flex items-center gap-2">
-                      <span className="font-semibold text-gray-900">{fmtPeso(cur)}</span>
+                      <span className="font-semibold text-gray-900 dark:text-slate-50">{fmtPeso(cur)}</span>
                       {pct === null ? (
-                        <span className="text-xs text-gray-400">—</span>
+                        <span className="text-xs text-gray-400 dark:text-slate-300">—</span>
                       ) : (
                         <span
-                          className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                            diff! > 0 ? "bg-emerald-100 text-emerald-800" : diff! < 0 ? "bg-red-100 text-red-800" : "bg-gray-100 text-gray-600"
+                          className={`rounded-full px-2 py-0.5 text-xs font-semibold${
+                            diff! > 0 ? "bg-emerald-100/80 text-emerald-800" : diff! < 0 ? "bg-red-100/80 text-red-800" : "bg-white/60 text-gray-600"
                           }`}
                         >
                           {diff! > 0 ? "+" : ""}{fmtPeso(diff!)}{" "}({pct! > 0 ? "+" : ""}{pct!.toFixed(1)}%)
@@ -548,15 +607,15 @@ export default async function PortalHome({
               })}
             </div>
 
-            <h3 className="mb-2 text-sm font-bold text-gray-900">Abuluyan ngayong buwan — lingguhang tracker</h3>
-            <p className="mb-2 text-xs text-gray-500">L1 = araw 1–7, L2 = 8–14, L3 = 15–21, L4 = 22–28, L5 = 29–31</p>
+            <h3 className="mb-2 text-sm font-bold text-gray-900 dark:text-slate-50">Abuluyan ngayong buwan — lingguhang tracker</h3>
+            <p className="mb-2 text-xs text-gray-500 dark:text-slate-300">L1 = araw 1–7, L2 = 8–14, L3 = 15–21, L4 = 22–28, L5 = 29–31</p>
             {trackerRows.length === 0 ? (
               <Empty>Wala pang local na naitala.</Empty>
             ) : (
-              <div className="mb-5 overflow-x-auto rounded-xl border border-gray-200">
+              <div className="mb-5 glass-panel overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <tr className="bg-white/50 dark:bg-white/10 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                       <th className="px-4 py-2">Local</th>
                       {weekCols.map((w) => (
                         <th key={w} className="px-2 py-2 text-center">L{w}</th>
@@ -564,20 +623,20 @@ export default async function PortalHome({
                       <th className="px-4 py-2 text-right">Kabuuan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/50">
                     {trackerRows.map((r) => (
                       <tr key={r.name}>
-                        <td className="px-4 py-2 font-medium text-gray-900">{r.name}</td>
+                        <td className="px-4 py-2 font-medium text-gray-900 dark:text-slate-50">{r.name}</td>
                         {r.weeks.map((has, i) => (
                           <td key={i} className="px-2 py-2 text-center">
                             {has ? (
-                              <span className="font-bold text-emerald-600">✓</span>
+                              <span className="font-bold text-emerald-600 dark:text-emerald-300">✓</span>
                             ) : (
                               <span className="text-gray-300">—</span>
                             )}
                           </td>
                         ))}
-                        <td className="px-4 py-2 text-right font-semibold text-gray-900">{fmtPeso(r.total)}</td>
+                        <td className="px-4 py-2 text-right font-semibold text-gray-900 dark:text-slate-50">{fmtPeso(r.total)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -585,14 +644,14 @@ export default async function PortalHome({
               </div>
             )}
 
-            <h3 className="mb-2 text-sm font-bold text-gray-900">Koleksyon ayon sa local</h3>
+            <h3 className="mb-2 text-sm font-bold text-gray-900 dark:text-slate-50">Koleksyon ayon sa local</h3>
             {localRows.length === 0 ? (
               <Empty>Wala pang naitatalang koleksyon para sa {financeYear}.</Empty>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-gray-200">
+              <div className="glass-panel overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <tr className="bg-white/50 dark:bg-white/10 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                       <th className="px-4 py-2">Local</th>
                       {FINANCE_CATEGORIES.map((c) => (
                         <th key={c} className="px-4 py-2 text-right">
@@ -602,16 +661,16 @@ export default async function PortalHome({
                       <th className="px-4 py-2 text-right">Kabuuan</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/50">
                     {localRows.map((r) => (
                       <tr key={r.name}>
-                        <td className="px-4 py-2 font-medium text-gray-900">{r.name}</td>
+                        <td className="px-4 py-2 font-medium text-gray-900 dark:text-slate-50">{r.name}</td>
                         {FINANCE_CATEGORIES.map((c) => (
-                          <td key={c} className="px-4 py-2 text-right text-gray-700">
+                          <td key={c} className="px-4 py-2 text-right text-gray-700 dark:text-slate-200">
                             {fmtPeso(r.cats.get(c) ?? 0)}
                           </td>
                         ))}
-                        <td className="px-4 py-2 text-right font-bold text-gray-900">{fmtPeso(r.total)}</td>
+                        <td className="px-4 py-2 text-right font-bold text-gray-900 dark:text-slate-50">{fmtPeso(r.total)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -621,7 +680,7 @@ export default async function PortalHome({
             <div className="mt-4 text-right">
               <Link
                 href="/portal/finance/report"
-                className="text-sm font-semibold text-emerald-700 hover:underline"
+                className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline"
               >
                 Tingnan ang buong ulat →
               </Link>
@@ -634,38 +693,38 @@ export default async function PortalHome({
         <section className="mb-6">
           <Panel title="Attendance — Huling Pagtitipon" subtitle={fmtDate(attMaxDate)}>
             <div className="mb-5 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                <div className="text-2xl font-bold text-emerald-800">{attPresent}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Dumalo</div>
+              <div className="glass-panel glass-panel-hover p-4">
+                <div className="text-2xl font-bold text-emerald-800 dark:text-emerald-200">{attPresent}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Dumalo</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                <div className="text-2xl font-bold text-emerald-800">{attLocalsRecorded}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Local na naitala</div>
+              <div className="glass-panel glass-panel-hover p-4">
+                <div className="text-2xl font-bold text-emerald-800 dark:text-emerald-200">{attLocalsRecorded}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Local na naitala</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                <div className="text-2xl font-bold text-emerald-800">{attTrend.length > 0 ? attTrend[attTrend.length - 1].count : 0}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Ngayong linggo</div>
+              <div className="glass-panel glass-panel-hover p-4">
+                <div className="text-2xl font-bold text-emerald-800 dark:text-emerald-200">{attTrend.length > 0 ? attTrend[attTrend.length - 1].count : 0}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Ngayong linggo</div>
               </div>
             </div>
-            <h3 className="mb-2 text-sm font-bold text-gray-900">Trend — huling 8 linggo</h3>
+            <h3 className="mb-2 text-sm font-bold text-gray-900 dark:text-slate-50">Trend — huling 8 linggo</h3>
             <div className="flex h-28 items-end gap-2">
               {attTrend.map((t, i) => {
                 const max = Math.max(1, ...attTrend.map((x) => x.count));
                 return (
                   <div key={i} className="flex flex-1 flex-col items-center gap-1">
-                    <span className="text-xs font-semibold text-gray-700">{t.count}</span>
+                    <span className="text-xs font-semibold text-gray-700 dark:text-slate-200">{t.count}</span>
                     <div
                       className="w-full rounded-t bg-emerald-500"
                       style={{ height: `${Math.max(4, (t.count / max) * 72)}px` }}
                       title={`${t.label}: ${t.count}`}
                     />
-                    <span className="text-[10px] text-gray-400">{t.label}</span>
+                    <span className="text-[10px] text-gray-400 dark:text-slate-300">{t.label}</span>
                   </div>
                 );
               })}
             </div>
             <div className="mt-4 text-right">
-              <Link href="/portal/attendance-record" className="text-sm font-semibold text-emerald-700 hover:underline">
+              <Link href="/portal/attendance-record" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">
                 Buksan ang Attendance Record →
               </Link>
             </div>
@@ -679,23 +738,23 @@ export default async function PortalHome({
         {(ann.data ?? []).length === 0 ? (
           <Empty>Wala pang anunsyo.</Empty>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-white/50">
             {(ann.data as any[]).map((a) => (
               <li key={a.id} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-semibold text-gray-900">{a.title}</h3>
-                  <span className="shrink-0 text-xs text-gray-400">{fmtDate(a.publish_at)}</span>
+                  <h3 className="font-semibold text-gray-900 dark:text-slate-50">{a.title}</h3>
+                  <span className="shrink-0 text-xs text-gray-400 dark:text-slate-300">{fmtDate(a.publish_at)}</span>
                 </div>
                 {a.ministries?.name && (
-                  <span className="text-xs font-medium text-purple-700">{a.ministries.name}</span>
+                  <span className="text-xs font-medium text-purple-700 dark:text-purple-300">{a.ministries.name}</span>
                 )}
-                <p className="mt-1 whitespace-pre-line text-sm text-gray-600 line-clamp-4">{a.body}</p>
+                <p className="mt-1 whitespace-pre-line text-sm text-gray-600 dark:text-slate-300 line-clamp-4">{a.body}</p>
               </li>
             ))}
           </ul>
         )}
         <div className="mt-4 text-right">
-          <Link href="/portal/announcements" className="text-sm font-semibold text-emerald-700 hover:underline">
+          <Link href="/portal/announcements" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">
             Lahat ng anunsyo →
           </Link>
         </div>
@@ -703,7 +762,7 @@ export default async function PortalHome({
 
       {suhayAccess && (
       <Panel title="📚 SUHAY — Pag-aaral ng Biblia" subtitle="Programa para sa mga estudyanteng ministro" className="mb-6">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-gray-600 dark:text-slate-300">
           Ang 22 aralin ng SUHAY sa 6 na yugto, kasama ang mga gabay sa pag-aaral
           at ang narasyon (audio) ng bawat aralin — nasa loob na ng portal.
         </p>
@@ -711,10 +770,10 @@ export default async function PortalHome({
           <Link href="/portal/suhay" className="rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-800">
             Buksan ang SUHAY →
           </Link>
-          <Link href="/portal/suhay/panimula" className="rounded-lg border border-emerald-200 px-4 py-2 font-semibold text-emerald-800 hover:bg-emerald-50">
+          <Link href="/portal/suhay/panimula" className="rounded-lg border border-emerald-200 px-4 py-2 font-semibold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50">
             Panimula
           </Link>
-          <Link href="/portal/suhay/gabay-sa-mapagkakatiwalaang-salin-ng-biblia" className="rounded-lg border border-emerald-200 px-4 py-2 font-semibold text-emerald-800 hover:bg-emerald-50">
+          <Link href="/portal/suhay/gabay-sa-mapagkakatiwalaang-salin-ng-biblia" className="rounded-lg border border-emerald-200 px-4 py-2 font-semibold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50">
             Gabay sa Salin ng Biblia
           </Link>
         </div>
@@ -734,23 +793,23 @@ export default async function PortalHome({
             <div className="space-y-2 text-sm">
               {balances.map((b) => (
                 <div key={b.account_key} className="flex items-center justify-between gap-2">
-                  <span className="text-gray-700">{b.account_label}</span>
-                  <span className="font-semibold text-gray-900">{fmtPeso(b.balance)}</span>
+                  <span className="text-gray-700 dark:text-slate-200">{b.account_label}</span>
+                  <span className="font-semibold text-gray-900 dark:text-slate-50">{fmtPeso(b.balance)}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-gray-200 pt-3">
-              <span className="text-sm font-semibold text-gray-800">KABUUAN</span>
-              <span className="text-base font-bold text-emerald-800">{fmtPeso(balancesTotal)}</span>
+            <div className="mt-3 flex items-center justify-between border-t border-white/50 pt-3">
+              <span className="text-sm font-semibold text-gray-800 dark:text-slate-100">KABUUAN</span>
+              <span className="text-base font-bold text-emerald-800 dark:text-emerald-200">{fmtPeso(balancesTotal)}</span>
             </div>
             {latestBalance && (
-              <div className="mt-2 text-xs text-gray-400">
+              <div className="mt-2 text-xs text-gray-400 dark:text-slate-300">
                 Huling na-update: {fmtDate(latestBalance.created_at)}
                 {latestBalance.updatedByName ? ` · ni ${latestBalance.updatedByName}` : ""}
               </div>
             )}
             <div className="mt-3 text-right">
-              <Link href="/portal/finance/balances" className="text-sm font-semibold text-emerald-700 hover:underline">
+              <Link href="/portal/finance/balances" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">
                 Buksan ang Balanse →
               </Link>
             </div>
@@ -762,15 +821,15 @@ export default async function PortalHome({
             <ul className="space-y-2 text-sm">
               {auditItems.map((a, i) => (
                 <li key={i} className="flex items-start justify-between gap-2">
-                  <span className="text-gray-700">
-                    <span className="font-medium text-gray-900">{a.actor}</span> {a.text}
+                  <span className="text-gray-700 dark:text-slate-200">
+                    <span className="font-medium text-gray-900 dark:text-slate-50">{a.actor}</span> {a.text}
                   </span>
-                  <span className="shrink-0 text-xs text-gray-400">{fmtDate(a.at)}</span>
+                  <span className="shrink-0 text-xs text-gray-400 dark:text-slate-300">{fmtDate(a.at)}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-3 text-right">
-              <Link href="/portal/audit" className="text-sm font-semibold text-emerald-700 hover:underline">
+              <Link href="/portal/audit" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">
                 Buksan ang Audit Log →
               </Link>
             </div>
@@ -784,7 +843,7 @@ export default async function PortalHome({
                 <Link
                   key={href}
                   href={href}
-                  className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-center text-sm font-medium text-emerald-800 hover:border-emerald-300 hover:bg-emerald-50"
+                  className="rounded-lg border border-white/60 bg-white/60 px-3 py-2 text-center text-sm font-medium text-emerald-800 backdrop-blur-sm hover:border-emerald-300 hover:bg-emerald-100/70 dark:border-white/25 dark:bg-white/10 dark:text-emerald-200 dark:hover:border-emerald-400/40 dark:hover:bg-white/15"
                 >
                   {label}
                 </Link>
@@ -807,10 +866,10 @@ export default async function PortalHome({
                 });
                 return (
                   <li key={p.id} className="flex items-center justify-between gap-2">
-                    <span className={isToday ? "font-semibold text-emerald-800" : "text-gray-700"}>
+                    <span className={isToday ? "font-semibold text-emerald-800 dark:text-emerald-200" : "text-gray-700 dark:text-slate-200"}>
                       {p.full_name || "Member"}
                     </span>
-                    <span className={isToday ? "font-semibold text-emerald-700" : "text-gray-400"}>
+                    <span className={isToday ? "font-semibold text-emerald-700 dark:text-emerald-300" : "text-gray-400 dark:text-slate-300"}>
                       {isToday ? "Ngayon! 🎉" : day}
                     </span>
                   </li>
@@ -822,7 +881,7 @@ export default async function PortalHome({
 
         {isAdmin && (
           <Panel title="Paalala sa Seguridad">
-            <ul className="list-disc space-y-1 pl-5 text-sm text-gray-600">
+            <ul className="list-disc space-y-1 pl-5 text-sm text-gray-600 dark:text-slate-300">
               <li>Huwag ibahagi ang iyong login kahit kanino.</li>
               <li>Ang mga resibo at talaan ng kaloob ay para sa Finance Ministry lamang.</li>
               <li>Iulat agad kung may kahina-hinalang aktibidad sa Audit Log.</li>
@@ -844,10 +903,10 @@ export default async function PortalHome({
                   : `/portal/ministries/${m.ministries?.id}`;
                 return (
                   <li key={m.ministries?.id} className="flex items-center justify-between">
-                    <Link href={href} className="font-medium text-emerald-800 hover:underline">
+                    <Link href={href} className="font-medium text-emerald-800 dark:text-emerald-200 hover:underline">
                       {m.ministries?.name}
                     </Link>
-                    {m.is_leader && <span className="text-xs text-purple-700">Leader</span>}
+                    {m.is_leader && <span className="text-xs text-purple-700 dark:text-purple-300">Leader</span>}
                   </li>
                 );
               })}
@@ -862,9 +921,9 @@ export default async function PortalHome({
             <ul className="space-y-2 text-sm">
               {(sched.data as any[]).map((s) => (
                 <li key={s.id}>
-                  <span className="font-medium text-gray-900">{fmtDate(s.service_date)}</span>
-                  <span className="text-gray-600"> · {s.title}</span>
-                  <div className="text-xs text-gray-400">{s.ministries?.name}</div>
+                  <span className="font-medium text-gray-900 dark:text-slate-50">{fmtDate(s.service_date)}</span>
+                  <span className="text-gray-600 dark:text-slate-300"> · {s.title}</span>
+                  <div className="text-xs text-gray-400 dark:text-slate-300">{s.ministries?.name}</div>
                 </li>
               ))}
             </ul>
@@ -876,16 +935,16 @@ export default async function PortalHome({
             <Empty>Wala pang naka-tala.</Empty>
           ) : (
             <>
-              <p className="mb-2 text-sm text-gray-600">
+              <p className="mb-2 text-sm text-gray-600 dark:text-slate-300">
                 Dumalo ka sa {presentCount} sa huling {myAtt.length} na naka-tala.
               </p>
               <ul className="space-y-1 text-sm">
                 {myAtt.map((a, i) => (
                   <li key={i} className="flex justify-between">
-                    <span className="text-gray-600">
+                    <span className="text-gray-600 dark:text-slate-300">
                       {fmtDate(a.services.service_date)} · {KIND_LABEL[a.services.kind] ?? a.services.kind}
                     </span>
-                    <span className={a.present ? "font-semibold text-emerald-700" : "text-gray-400"}>
+                    <span className={a.present ? "font-semibold text-emerald-700 dark:text-emerald-300" : "text-gray-400 dark:text-slate-300"}>
                       {a.present ? "Dumalo" : "Wala"}
                     </span>
                   </li>
@@ -900,48 +959,48 @@ export default async function PortalHome({
         <section className="mb-6">
           <Panel title="💰 Tulong Financial — Buod" subtitle="Pangkalahatang tanaw ng mga hiram at bayad">
             <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-amber-700">{fmtPeso(tulongTotalLent)}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Kabuuang Ipinahiram</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-amber-700 dark:text-amber-300">{fmtPeso(tulongTotalLent)}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Kabuuang Ipinahiram</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-emerald-700">{fmtPeso(tulongTotalPaid)}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Kabuuang Nabayaran</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-300">{fmtPeso(tulongTotalPaid)}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Kabuuang Nabayaran</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-red-700">{fmtPeso(tulongTotalLent - tulongTotalPaid)}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">Balanseng Natitira</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-red-700 dark:text-red-300">{fmtPeso(tulongTotalLent - tulongTotalPaid)}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">Balanseng Natitira</div>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm">
-                <div className="text-2xl font-bold text-blue-700">{tulongActiveBorrowers}</div>
-                <div className="text-xs font-medium uppercase tracking-wide text-gray-500">May Hiram Pa</div>
+              <div className="glass-panel glass-panel-hover p-4 text-center">
+                <div className="text-2xl font-bold text-blue-700 dark:text-blue-300">{tulongActiveBorrowers}</div>
+                <div className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-slate-300">May Hiram Pa</div>
               </div>
             </div>
-            <h3 className="mb-2 text-sm font-bold text-gray-900">Huling mga transaksyon</h3>
+            <h3 className="mb-2 text-sm font-bold text-gray-900 dark:text-slate-50">Huling mga transaksyon</h3>
             {tulongRecent.length === 0 ? (
               <Empty>Wala pang transaksyon.</Empty>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-gray-200">
+              <div className="glass-panel overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+                    <tr className="bg-white/50 dark:bg-white/10 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                       <th className="px-4 py-2">Petsa</th>
                       <th className="px-4 py-2">Kaanib</th>
                       <th className="px-4 py-2">Uri</th>
                       <th className="px-4 py-2 text-right">Halaga</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/50">
                     {tulongRecent.map((t, i) => (
                       <tr key={i}>
-                        <td className="px-4 py-2 text-gray-700">{fmtDate(t.date)}</td>
-                        <td className="px-4 py-2 font-medium text-gray-900">{t.name}</td>
+                        <td className="px-4 py-2 text-gray-700 dark:text-slate-200">{fmtDate(t.date)}</td>
+                        <td className="px-4 py-2 font-medium text-gray-900 dark:text-slate-50">{t.name}</td>
                         <td className="px-4 py-2">
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${t.kind === "hiram" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold${t.kind === "hiram" ? "bg-amber-100 text-amber-800" : "bg-emerald-100/80 text-emerald-800"}`}>
                             {t.kind === "hiram" ? "Hiram" : "Bayad"}
                           </span>
                         </td>
-                        <td className="px-4 py-2 text-right font-semibold text-gray-900">{fmtPeso(t.amount)}</td>
+                        <td className="px-4 py-2 text-right font-semibold text-gray-900 dark:text-slate-50">{fmtPeso(t.amount)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -949,7 +1008,7 @@ export default async function PortalHome({
               </div>
             )}
             <div className="mt-4 text-right">
-              <Link href="/portal/finance/tulong-financial" className="text-sm font-semibold text-emerald-700 hover:underline">
+              <Link href="/portal/finance/tulong-financial" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:underline">
                 Buksan ang Tulong Financial →
               </Link>
             </div>

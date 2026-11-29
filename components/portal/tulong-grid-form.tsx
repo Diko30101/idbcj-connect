@@ -50,12 +50,12 @@ export function TulongGridForm({
   }, 0);
 
   const th = "border border-gray-300 bg-gray-100 px-2 py-1.5 text-center text-xs font-semibold uppercase tracking-wide text-gray-600";
-  const td = "border border-gray-200 px-1.5 py-1 text-sm text-gray-800";
+  const td = "border border-gray-200 px-1.5 py-1 text-sm text-gray-800 dark:text-slate-100";
   const tdInput = "border border-gray-200 p-0.5";
-  const tdRight = "border border-gray-200 px-2 py-1 text-right text-sm tabular-nums text-gray-800";
+  const tdRight = "border border-gray-200 px-2 py-1 text-right text-sm tabular-nums text-gray-800 dark:text-slate-100";
 
   if (members.length === 0) {
-    return <p className="text-sm text-gray-500">Walang kaanib na tumatanggap ng Tulong sa Klase Ministeryal sa local na ito.</p>;
+    return <p className="text-sm text-gray-500 dark:text-slate-300">Walang kaanib na tumatanggap ng Tulong sa Klase Ministeryal sa local na ito.</p>;
   }
 
   return (
@@ -65,7 +65,7 @@ export function TulongGridForm({
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
 
       <label className="block max-w-xs text-sm">
-        <span className="mb-1 block font-medium text-gray-700">Petsa ng pagtanggap</span>
+        <span className="mb-1 block font-medium text-gray-700 dark:text-slate-200">Petsa ng pagtanggap</span>
         <input type="date" name="date_received" defaultValue={defaultDate} required className={inputCls} />
       </label>
 
@@ -86,7 +86,7 @@ export function TulongGridForm({
                   <td className={td}>{m.full_name}</td>
                   <td className={tdInput}>
                     {locked ? (
-                      <div className="px-1.5 py-1 text-right text-sm tabular-nums text-gray-500" title="Naipadala na — hindi na mababago dito">
+                      <div className="px-1.5 py-1 text-right text-sm tabular-nums text-gray-500 dark:text-slate-300" title="Naipadala na — hindi na mababago dito">
                         {fmtPeso(e!.amount)}
                       </div>
                     ) : (
@@ -107,7 +107,7 @@ export function TulongGridForm({
               );
             })}
             <tr>
-              <td className={`${td} bg-gray-50 font-semibold`}>TOTAL</td>
+              <td className={`${td} bg-white/50 dark:bg-white/10 font-semibold`}>TOTAL</td>
               <td className="border border-gray-200 bg-emerald-100 px-2 py-1 text-right text-sm font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]">
                 {fmtPeso(grandTotal)}
               </td>
@@ -120,7 +120,7 @@ export function TulongGridForm({
         <button type="submit" className={btnCls}>
           I-save ang mga Draft
         </button>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-gray-500 dark:text-slate-300">
           Blangko = walang record. Ang naka-lock na cell (kulay-abo) ay naipadala na — hindi na ito mababago dito.
         </p>
       </div>

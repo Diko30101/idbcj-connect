@@ -91,8 +91,8 @@ export default async function TulongPage({
             <Link
               key={l.id}
               href={pagePath(buwan, l.id)}
-              className={`rounded-full border px-3 py-1 text-sm font-medium ${
-                l.id === selected?.id ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              className={`rounded-full border px-3 py-1 text-sm font-medium${
+                l.id === selected?.id ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm" : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
               }`}
             >
               {l.name}
@@ -114,7 +114,7 @@ export default async function TulongPage({
                 existing={gridExisting}
                 hidden={ctx.isChurch ? { local_id: selected.id } : undefined}
               />
-              <p className="mt-3 text-xs text-gray-500">
+              <p className="mt-3 text-xs text-gray-500 dark:text-slate-300">
                 Kaanib lang ang lumalabas dito: kumpirmado ng Admin at Active (o Inactive na may aktibong pahintulot ng Pastoral Ministry).
               </p>
             </Panel>

@@ -52,7 +52,7 @@ export default async function AttendanceReportPage({
     if (section.names.length === 0) return null;
     return (
       <div className="mt-6 overflow-x-auto">
-        <h3 className="mb-2 text-base font-semibold text-gray-800">{title}</h3>
+        <h3 className="mb-2 text-base font-semibold text-gray-800 dark:text-slate-100">{title}</h3>
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
@@ -75,7 +75,7 @@ export default async function AttendanceReportPage({
                   <td className={td}>{name}</td>
                   {sheet.gatherings.map((g, gi) => (
                     <td key={g.serviceDate} className={`${td} text-center`}>
-                      {attended.has(gi) ? <span className="font-bold text-emerald-700">✓</span> : ""}
+                      {attended.has(gi) ? <span className="font-bold text-emerald-700 dark:text-emerald-300">✓</span> : ""}
                     </td>
                   ))}
                   <td className={`${tdRight} font-bold`}>{attended.size}</td>
@@ -101,8 +101,8 @@ export default async function AttendanceReportPage({
 
   const th = "border border-gray-400 bg-emerald-700 px-2 py-1.5 text-left font-semibold text-white";
   const thRight = "border border-gray-400 bg-emerald-700 px-2 py-1.5 text-right font-semibold text-white";
-  const td = "border border-gray-400 px-2 py-1.5 text-gray-800";
-  const tdRight = "border border-gray-400 px-2 py-1.5 text-right tabular-nums text-gray-800";
+  const td = "border border-gray-400 px-2 py-1.5 text-gray-800 dark:text-slate-100";
+  const tdRight = "border border-gray-400 px-2 py-1.5 text-right tabular-nums text-gray-800 dark:text-slate-100";
   const totalTd = "border border-gray-400 bg-emerald-100 px-2 py-1.5 font-bold text-emerald-950 [print-color-adjust:exact]";
   const totalTdRight = "border border-gray-400 bg-emerald-100 px-2 py-1.5 text-right font-bold tabular-nums text-emerald-950 [print-color-adjust:exact]";
 
@@ -132,10 +132,10 @@ export default async function AttendanceReportPage({
             <Link
               key={l.id}
               href={pagePath(buwan, l.id)}
-              className={`rounded-full border px-3 py-1 text-sm font-medium ${
+              className={`rounded-full border px-3 py-1 text-sm font-medium${
                 l.id === selected.id
-                  ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                  : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                  ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm"
+                  : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
               }`}
             >
               {l.name}
@@ -156,7 +156,7 @@ export default async function AttendanceReportPage({
               {renderSheetSection("Mga Kaanib", sheet.members)}
               {renderSheetSection("Mga Bisita", sheet.visitors)}
               {renderSheetSection("Mula sa Ibang Lokal", sheet.otherLocal)}
-              <p className="mt-4 text-sm text-gray-600">
+              <p className="mt-4 text-sm text-gray-600 dark:text-slate-300">
                 Kabuuan sa buwan: {summary.grandTotal} na dumalo sa {summary.gatheringCount} na pagkakatipon.
               </p>
             </>
@@ -176,7 +176,7 @@ export default async function AttendanceReportPage({
               <ul className="mt-2 divide-y divide-gray-200 text-sm">
                 {drafts.map((d) => (
                   <li key={`${d.serviceDate}|${d.serviceType}`} className="flex items-center justify-between py-2">
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-gray-800 dark:text-slate-100">
                       {d.serviceDate} · {d.typeLabel}
                     </span>
                     <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
@@ -198,7 +198,7 @@ export default async function AttendanceReportPage({
             <button type="submit" className={btnCls}>
               Ipadala sa Administrative Ministry
             </button>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 dark:text-slate-300">
               Isusumite ang ulat na ito bilang liham sa Administrative Ministry.
             </p>
           </form>

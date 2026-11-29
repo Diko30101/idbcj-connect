@@ -89,8 +89,8 @@ export default async function SugoPage({
             <Link
               key={l.id}
               href={`${SUGO_BASE}?${monthQs}&local=${l.id}`}
-              className={`rounded-full border px-3 py-1 text-sm font-medium ${
-                l.id === selected?.id ? "border-emerald-600 bg-emerald-50 text-emerald-800" : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              className={`rounded-full border px-3 py-1 text-sm font-medium${
+                l.id === selected?.id ? "border-emerald-600 bg-emerald-50/80 text-emerald-800 backdrop-blur-sm" : "border-white/70 bg-white/70 text-gray-700 backdrop-blur-sm hover:bg-white/90 dark:border-white/25 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15"
               }`}
             >
               {l.name}
@@ -106,7 +106,7 @@ export default async function SugoPage({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="text-xs uppercase tracking-wide text-gray-400">
+                <thead className="text-xs uppercase tracking-wide text-gray-400 dark:text-slate-300">
                   <tr>
                     <th className="py-2 pr-3">Petsa</th>
                     <th className="py-2 pr-3">Session</th>
@@ -115,7 +115,7 @@ export default async function SugoPage({
                     <th className="py-2">Panauhin</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-white/50">
                   {dates.map((date) => {
                     // Laging may pangunahing/default session ("") kahit wala pang naka-save.
                     const sessions = sessionsByDate.get(date) ?? [{ id: "", local_id: selected.id, service_date: date, session_label: "", sugo_id: null, notes: null } as PagsambaRecord];
@@ -124,13 +124,13 @@ export default async function SugoPage({
                     return sessions.map((rec, i) => (
                       <tr key={`${date}-${rec.session_label}`}>
                         {i === 0 && (
-                          <td className="py-2 pr-3 align-top font-medium text-gray-800" rowSpan={sessions.length}>
+                          <td className="py-2 pr-3 align-top font-medium text-gray-800 dark:text-slate-100" rowSpan={sessions.length}>
                             {fmtDate(date)}
                           </td>
                         )}
                         <td className="py-2 pr-3 align-top">
                           {rec.session_label === "" ? (
-                            <span className="text-xs text-gray-400">Pangunahin · 9:00 AM</span>
+                            <span className="text-xs text-gray-400 dark:text-slate-300">Pangunahin · 9:00 AM</span>
                           ) : (
                             <span className="inline-flex items-center gap-1">
                               {rec.session_label}
@@ -139,7 +139,7 @@ export default async function SugoPage({
                                   <input type="hidden" name="id" value={rec.id} />
                                   <input type="hidden" name="buwan" value={buwan} />
                                   <input type="hidden" name="local" value={selected.id} />
-                                  <button className="text-xs text-red-500 hover:underline" title="Tanggalin ang session na ito">
+                                  <button className="text-xs text-red-500 hover:underline dark:text-red-300" title="Tanggalin ang session na ito">
                                     ✕
                                   </button>
                                 </form>
@@ -184,7 +184,7 @@ export default async function SugoPage({
                   })}
                   {ctx.canWriteSugo &&
                     dates.map((date) => (
-                      <tr key={`${date}-add`} className="bg-gray-50/60">
+                      <tr key={`${date}-add`} className="bg-white/40">
                         <td className="py-2 pr-3"></td>
                         <td className="py-2 pr-3" colSpan={3}>
                           <form action={saveSugo} className="flex flex-wrap items-center gap-2">
@@ -208,7 +208,7 @@ export default async function SugoPage({
                     ))}
                 </tbody>
               </table>
-              <p className="mt-3 text-xs text-gray-400">
+              <p className="mt-3 text-xs text-gray-400 dark:text-slate-300">
                 Ang Dumalo at Panauhin ay mula sa attendance na naka-encode na ng Local Admin Ministry (regular na Linggo lang, hindi Pasalamat) —
                 kabuuan ng buong araw, hindi hiwalay per session.
               </p>

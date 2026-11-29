@@ -65,7 +65,7 @@ export function AbuluyanList({
   const toggleAll = () => setSelected(allSelected ? [] : submittable.map((d) => d.id));
   const toggleOne = (id: string) => setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
 
-  if (records.length === 0) return <p className="text-sm text-gray-500 py-4 text-center">Wala pang naitatalang Abuluyan.</p>;
+  if (records.length === 0) return <p className="text-sm text-gray-500 dark:text-slate-300 py-4 text-center">Wala pang naitatalang Abuluyan.</p>;
 
   function confirmSubmit(e: FormEvent<HTMLFormElement>) {
     if (!window.confirm("Sigurado ka bang ipapadala? Hindi na ito puwedeng i-edit pagkatapos.")) {
@@ -100,7 +100,7 @@ export function AbuluyanList({
           onSubmit={confirmBulk}
           className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-emerald-50/70 px-3 py-2.5"
         >
-          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700">
+          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
             <input
               type="checkbox"
               checked={allSelected}
@@ -110,7 +110,7 @@ export function AbuluyanList({
             />
             Piliin lahat ({submittable.length})
           </label>
-          <span className="text-xs text-gray-500">{selected.length} napili</span>
+          <span className="text-xs text-gray-500 dark:text-slate-300">{selected.length} napili</span>
           {selected.map((id) => (
             <input key={id} type="hidden" name="ids" value={id} />
           ))}
@@ -120,7 +120,7 @@ export function AbuluyanList({
           </button>
         </form>
       )}
-    <div className="divide-y divide-gray-100">
+    <div className="divide-y divide-white/50">
       {records.map((r) => {
         const isReplacement = r.replaces_id !== null;
         const canEdit = r.status === "draft" && (mode === "church" || !isReplacement);
@@ -154,14 +154,14 @@ export function AbuluyanList({
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-gray-800">{fmtDatePH(r.service_date)}</p>
-                    <p className="text-sm text-gray-600">Sugo: {r.sugo_name ?? "—"}</p>
-                    <p className="text-sm text-gray-500">
+                    <p className="font-semibold text-gray-800 dark:text-slate-100">{fmtDatePH(r.service_date)}</p>
+                    <p className="text-sm text-gray-600 dark:text-slate-300">Sugo: {r.sugo_name ?? "—"}</p>
+                    <p className="text-sm text-gray-500 dark:text-slate-300">
                       {r.total_amount === null ? "Wala pang halaga" : fmtPeso(r.total_amount)}
                       {isReplacement && " · Kapalit ng na-void na record"}
                     </p>
                     {r.status === "void" && r.void_reason && (
-                      <p className="text-sm text-red-600">Dahilan ng void: {r.void_reason}</p>
+                      <p className="text-sm text-red-600 dark:text-red-300">Dahilan ng void: {r.void_reason}</p>
                     )}
                     {r.status === "draft" && r.decision_notes && <NeedsFixBanner notes={r.decision_notes} />}
                   </div>
@@ -196,13 +196,13 @@ export function AbuluyanList({
                   </div>
                 </div>
                 {r.status === "draft" && isReplacement && mode === "local" && (
-                  <p className="text-sm text-gray-500">Church-wide Finance ang nag-e-edit at nagpapadala ng kapalit na record.</p>
+                  <p className="text-sm text-gray-500 dark:text-slate-300">Church-wide Finance ang nag-e-edit at nagpapadala ng kapalit na record.</p>
                 )}
                 {r.status === "void" && !activeAt(r) && (
                   <div>
                     {mode === "church" ? (
                       <details>
-                        <summary className="cursor-pointer text-sm font-medium text-emerald-700">Gumawa ng kapalit na record</summary>
+                        <summary className="cursor-pointer text-sm font-medium text-emerald-700 dark:text-emerald-300">Gumawa ng kapalit na record</summary>
                         <div className="mt-3">
                           <AbuluyanForm
                             action={createAbuluyan}
@@ -217,7 +217,7 @@ export function AbuluyanList({
                         </div>
                       </details>
                     ) : (
-                      <p className="text-sm text-gray-500">Na-void ang record na ito. Hintayin ang church-wide Finance para sa kapalit.</p>
+                      <p className="text-sm text-gray-500 dark:text-slate-300">Na-void ang record na ito. Hintayin ang church-wide Finance para sa kapalit.</p>
                     )}
                   </div>
                 )}
