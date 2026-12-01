@@ -142,7 +142,7 @@ export function AbuluyanGridForm({
                         onChange={(ev) => setAmounts((prev) => ({ ...prev, [d]: ev.target.value }))}
                         placeholder="—"
                         autoComplete="off"
-                        className="w-full rounded border-0 bg-transparent px-1.5 py-1 text-right text-sm tabular-nums focus:bg-emerald-50 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                        className="w-full rounded border-0 bg-transparent px-1.5 py-1 text-right text-sm tabular-nums text-gray-900 placeholder:text-gray-400 focus:bg-emerald-50 focus:text-gray-900 focus:outline-none focus:ring-1 focus:ring-emerald-600 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:text-emerald-950"
                       />
                     )}
                   </td>
